@@ -675,6 +675,18 @@ function buildChecklist(config: ConfigGroup[], mobileBuild = false): ChecklistSe
       ],
     },
     {
+      section: 'The app\'s nav bar is a little less transparent: paper at about 45% over a 6px blur (it was 35% over 4px). No migration',
+      items: [
+        { label: 'Owner, 2026-12-02: "make the currrent nav bar on the app a little less transparent"', status: 'done' },
+        { label: 'Now (iosAppBroadsheet.jsx BSTabBar): the capsule\'s glass is the paper at about 45% (`${t.PAPER}73`) over `blur(6px) saturate(170%)`, on every paper and in the member and coach apps, bottom or upright. It was 35% over 4px since 2026-11-09 ("make the nav bar on app more transparent"), and 60% over 10px before that, so this sits between the two. Nothing else about the bar changed: its height, the gem, the icons, the border and the shadow', status: 'done' },
+        { label: 'Chosen by eye on the live preview in Chromium at phone width, the dark paper, with the bar over bright content (the goal plate\'s figures): at 35% over 4px the figures read through the icons; at 45% over 6px they are dimmer and softer and the page still shows; 50% over 6px and 50% over 8px were also looked at and are a step further', status: 'done' },
+        { label: 'Checked: tests/app-chrome-magazine-tabbar.test.mjs, which pins the glass on every paper, moved to the new values', status: 'done' },
+        { label: 'Riding in this PR: the copy of @capacitor/android kept in git under mobile-app/node_modules (so the Android Studio project opens without Node) was 7.6.9 while package.json and package-lock.json pin 7.6.10, so every install left six files changed. It is the install\'s own output now, with no hand edits', status: 'done' },
+        { label: 'Not checked: a phone or the installed app, a light paper, and the upright bar on the left or right edge (the same style object draws all three)', status: 'pending' },
+        { label: 'OWNER: open the app, scroll Home so the goal\'s big figures pass under the nav bar, and say if the glass should go a step further (50%) or back', status: 'manual' },
+      ],
+    },
+    {
       section: 'Home adjusts to who the member has hired: no coach, one coach, or a team (a trainer and a nutritionist), drawn as the approved Home. No migration',
       items: [
         { label: 'Owner, 2026-11-17, of the Home mockups for care teams: "ok make new home screens live", "build those. Please make it look like the preview", "on the app", "just make sure look and design is same as preview"; and of its parts: "keep the week calendar towards the top", "remove the rainbow font color on home page, keep it neutral", "keep this" (the Next · Halfway row), "incorporate shortcuts still on home", "keep habits", "keep chat page", and of the invitation plate, "i like this"', status: 'done' },

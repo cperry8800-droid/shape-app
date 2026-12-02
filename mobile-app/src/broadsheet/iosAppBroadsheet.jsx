@@ -1996,15 +1996,16 @@ function BSTabBar({ tabs, active, onChange }) {
       <nav data-bs-tabbar="" aria-orientation={upright ? 'vertical' : undefined} style={{
         position: 'relative', flex: '0 0 auto', width: '100%', height: upright ? '100%' : BS_DOCK_H, pointerEvents: 'auto',
         borderRadius: 999,
-        // Clear glass: paper at about 35% over a light blur, so what scrolls under it shows through,
-        // its shapes still readable, without competing with the icons (owner, 2026-11-09: "make the nav
-        // bar on app more transparent"; it was 60% over a 10px blur, and three-quarters before 2026-10-24).
-        // 25% over 3px let a card's labels run into the icons.
-        background: `${t.PAPER}59`,
+        // Clear glass: paper at about 45% over a light blur, so what scrolls under it shows through,
+        // its shapes still readable, without competing with the icons (owner, 2026-12-02: "make the
+        // current nav bar on the app a little less transparent"; it was 35% over 4px since 2026-11-09,
+        // "make the nav bar on app more transparent", 60% over a 10px blur before that, and
+        // three-quarters before 2026-10-24). 25% over 3px let a card's labels run into the icons.
+        background: `${t.PAPER}73`,
         color: t.INK,
         border: `1px solid rgba(${t.inkRGB},${t.isLight ? 0.1 : 0.16})`,
-        backdropFilter: 'blur(4px) saturate(170%)',
-        WebkitBackdropFilter: 'blur(4px) saturate(170%)',
+        backdropFilter: 'blur(6px) saturate(170%)',
+        WebkitBackdropFilter: 'blur(6px) saturate(170%)',
         boxShadow: t.isLight
           ? '0 6px 22px rgba(15,14,12,0.12), 0 1px 3px rgba(15,14,12,0.06)'
           : '0 8px 26px rgba(0,0,0,0.5), 0 1px 3px rgba(0,0,0,0.3)',
