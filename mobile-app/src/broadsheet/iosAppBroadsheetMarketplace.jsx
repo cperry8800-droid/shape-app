@@ -1080,12 +1080,14 @@ function BSMarketplaceScreen({ onBack = null, onProfile, initialRole, goChat, in
   const [openViaNav, setOpenViaNav] = useStateBSM2(false);
   useEffectBSM2(() => {
     if (!initialCoach) return;
-    // An example coach (the signed-out preview's two, opened from Home's goal): found in the example
-    // roster by its id there, with no live listing to wait for.
+    // An example coach (the signed-out preview's two, opened from Home's goal; or one a Back returns
+    // to): found in the example roster by its id there, with no live listing to wait for. A signed-in
+    // account has no such coach, so the roster's "your coach" badges come off, as the directory's do.
     if (typeof initialCoach.exampleId === 'string') {
       const examples = initialCoach.role === 'nutritionist' ? (BSM_MARKETPLACE_COACHES.Nutritionist || []) : (BSM_MARKETPLACE_COACHES.Trainer || []);
-      const example = examples.find((c) => c.id === initialCoach.exampleId);
-      if (example) { setOpen(example); setOpenNo(null); setOpenIntro(false); setOpenListing(false); setOpenViaNav(initialCoach.back === 'nav'); setDeepMiss(false); } else setDeepMiss(true);
+      const found = examples.find((c) => c.id === initialCoach.exampleId);
+      const example = found && bsmSignedIn() && (found.tag === 'YOUR COACH' || found.tag === 'YOUR NUTRITIONIST') ? { ...found, tag: undefined } : found;
+      if (example) { setOpen(example); setOpenNo(null); setOpenIntro(false); setOpenListing(!!initialCoach.listing); setOpenViaNav(initialCoach.back === 'nav'); setDeepMiss(false); } else setDeepMiss(true);
       if (onCoachConsumed) onCoachConsumed();
       return;
     }
@@ -1099,10 +1101,15 @@ function BSMarketplaceScreen({ onBack = null, onProfile, initialRole, goChat, in
   // What Coaches has open rides on the nav history (owner, 2026-11-10: Back goes "to previous page and
   // location user was on"). A live coach's profile, or its listing, is announced, so a jump out of it
   // (Message → the thread) comes back to it through the deep-open above; the role picked rides along, as
-  // the shell's own location carries it. A sample coach has no listing id to find it by again, so a Back
-  // to one lands on the directory.
+  // the shell's own location carries it. An example coach has no listing id, and is found again by its
+  // id in the example roster (`exampleId`, as Home's jump to one sends it): a Back to one landed on the
+  // directory (Copilot on #2756: Home, Jordan, Message, then ← left the page the member had opened).
+  const openExampleId = open && bsmIsDemoCoach(open) && typeof open.id === 'string' ? open.id : null;
   const openCoachLoc = open && open.provider_id != null && (open.provider_role === 'trainer' || open.provider_role === 'nutritionist')
-    ? { role: open.provider_role, providerId: open.provider_id, ...(openListing ? { listing: true } : null), ...(openViaNav ? { back: 'nav' } : null) } : null;
+    ? { role: open.provider_role, providerId: open.provider_id, ...(openListing ? { listing: true } : null), ...(openViaNav ? { back: 'nav' } : null) }
+    : openExampleId
+      ? { role: getPublicProfileKind(open) === 'nutritionist' ? 'nutritionist' : 'trainer', exampleId: openExampleId, ...(openListing ? { listing: true } : null), ...(openViaNav ? { back: 'nav' } : null) }
+      : null;
   useEffectBSM2(() => {
     window.ShapeNav?.announce?.(openCoachLoc ? { detail: { ...(initialRole ? { role: initialRole } : null), coach: openCoachLoc } } : null, 'coaches');
     return () => window.ShapeNav?.announce?.(null, 'coaches');
