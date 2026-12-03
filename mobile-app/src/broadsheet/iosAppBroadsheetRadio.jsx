@@ -1,12 +1,8 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
-import { boothLabel, exampleAllowed, boothTier, webgl2Available, NORA_MODEL, noraAssetUrl, crowdPackPath, skylinePath, CLUB_SHAPE_MODEL, clubShapeModelUrl, wallLoopUrls } from '../../../public/newdesign/booth/noraBoothState.mjs';
-import { createBoothKeeper } from '../../../public/newdesign/booth/noraBoothKeeper.mjs';
 import { bsSetsNow } from '../../../public/newdesign/noraSets.mjs';
 import { BS_CLEAN_HEAD, BS_CLEAN_SANS } from './bsCleanType.jsx';
 import { BSPaidLock, BSLockGlyph, useBSPaidLock, bsPaidGo, bsPaidActionLabel, bsPaidFeatureLine } from './BSPaidLock.jsx';
-import { clubViewUrl } from '../../../public/newdesign/booth/clubViews.mjs';
-import { BSClubShape, bsClubBase } from './BSClubShape.jsx';
 import {
   BANDS, BAND_BINS, hasSignal, bandsFromBins, smoothBand, peakBand, barHeight, capVisible,
   fieldBin, fieldK, fieldAlpha, fieldRadius,
@@ -2325,220 +2321,6 @@ function BSRadioSignalField({ paused, matching, heartBpm, teal, hot, heart, pape
     </div>
   );
 }
-// ═══════════════════════════════════════════════════════════
-// Nora's booth
-// ═══════════════════════════════════════════════════════════
-// The booth is public/newdesign/booth/noraBooth.mjs, the same module the website's Radio page
-// mounts. It is IMPORTED ON DEMAND: three, three-vrm and the booth are megabytes, and a member who
-// never opens it never downloads them (they rode the app's boot chunk while the old stage was a
-// static import).
-//
-// ⚠ ONE BOOTH FOR THE SESSION, NOT ONE PER VISIT. Leaving the Radio tab unmounts this screen, and
-// the old stage was disposed with it, so every return re-downloaded the 10.8 MB model. The keeper
-// (noraBoothKeeper.mjs) holds the booth and its canvas between visits and disposes it only after a
-// few minutes with nobody looking, and `bsNoraWanted` remembers that it was open.
-let bsBoothKeeperRef = null;
-let bsNoraWanted = false;
-// The club screen is a drill-in held in the Radio screen's state, so it is remembered the same way:
-// a member who left the tab inside Club Shape comes back inside it.
-let bsClubWanted = false;
-function bsBoothKeeper() {
-  if (bsBoothKeeperRef) return bsBoothKeeperRef;
-  bsBoothKeeperRef = createBoothKeeper({
-    create: async (progress) => {
-      const { createNoraBooth } = await import('../../../public/newdesign/booth/noraBooth.mjs');
-      const sc = (typeof window !== 'undefined' && window.screen) || {};
-      const tier = boothTier({ screenW: sc.width, screenH: sc.height });
-      const canvas = document.createElement('canvas');
-      canvas.style.cssText = 'display:block;width:100%;height:100%';
-      canvas.setAttribute('aria-hidden', 'true');
-      const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      return createNoraBooth({
-        canvas,
-        modelUrl: noraAssetUrl(NORA_MODEL.path, import.meta.env.BASE_URL),
-        crowdUrl: noraAssetUrl(crowdPackPath(NORA_MODEL, tier.quality), import.meta.env.BASE_URL),
-        skylineUrl: noraAssetUrl(skylinePath(NORA_MODEL, tier.quality), import.meta.env.BASE_URL),
-        portrait: NORA_MODEL.portrait,
-        venueUrl: clubShapeModelUrl(CLUB_SHAPE_MODEL, import.meta.env.BASE_URL, tier.quality),
-        wallLoops: wallLoopUrls(tier.quality, { reducedMotion: reduced }),
-        quality: tier.quality, cinematic: tier.cinematic, fps: tier.fps,
-        reducedMotion: reduced, onProgress: progress,
-      });
-    },
-  });
-  return bsBoothKeeperRef;
-}
-
-// The label, in the member's language. One literal call per key so the catalog tooling can see
-// every one; boothLabel (noraBoothState.mjs) decides WHICH.
-function bsBoothLabelText(tr, label) {
-  switch (label.key) {
-    case 'example': return tr('radio:booth.label.example', { defaultValue: 'Preview · example set' });
-    case 'visualised': return tr('radio:booth.label.visualised', { defaultValue: 'Visualised mix' });
-    case 'norasMix': return tr('radio:booth.label.norasMix', { defaultValue: 'Nora’s mix' });
-    case 'guest': return tr('radio:booth.label.guest', { dj: label.dj, defaultValue: `Guest set · ${label.dj}` });
-    case 'noBeat': return tr('radio:booth.label.noBeat', { defaultValue: 'No beat to follow' });
-    default: return tr('radio:booth.label.offAir', { defaultValue: 'Off air' });
-  }
-}
-
-function BSNoraBooth({ on, prospect, stationConfigured, stationPlaying, guestDj, noraNow = null, TEAL, CREAM, CREAM50, CREAM25 }) {
-  const t = useBS();
-  const tr = useShapeTr();
-  const hostRef = useRefBR(null);
-  const boothRef = useRefBR(null);
-  const [status, setStatus] = useStateBR('idle');   // idle | loading | ready | unsupported | failed
-  const [progress, setProgress] = useStateBR(null);
-  const [snap, setSnap] = useStateBR(null);
-  const [attempt, setAttempt] = useStateBR(0);
-
-  useEffectBR(() => {
-    if (!on) { setStatus('idle'); return undefined; }
-    if (!webgl2Available()) { setStatus('unsupported'); return undefined; }
-    let alive = true;
-    let booth = null;
-    let unsub = null;
-    const keeper = bsBoothKeeper();
-    setStatus('loading');
-    setProgress(null);
-    const offProgress = keeper.onProgress((f) => { if (alive) setProgress(f); });
-    keeper.acquire().then((b) => {
-      if (!alive) return;
-      booth = b;
-      boothRef.current = b;
-      if (hostRef.current) hostRef.current.appendChild(b.canvas);
-      b.resize();
-      b.start();
-      unsub = b.subscribe((s) => { if (alive) setSnap(s); });
-      window.__shapeBooth = b;   // diagnostics: frames, draw calls and the measured refresh (stats())
-      setStatus('ready');
-    }).catch((e) => {
-      if (!alive) return;
-      console.warn('[nora] booth failed', e);
-      setStatus(e && e.name === 'BoothUnsupportedError' ? 'unsupported' : 'failed');
-    });
-    return () => {
-      alive = false;
-      offProgress();
-      if (unsub) unsub();
-      if (booth && booth.canvas.parentNode) booth.canvas.parentNode.removeChild(booth.canvas);
-      if (booth && window.__shapeBooth === booth) window.__shapeBooth = null;
-      boothRef.current = null;
-      setSnap(null);
-      keeper.release();
-    };
-  }, [on, attempt]);
-
-  // Who hears the example set (ruling 4): nobody while the station plays; a prospect always; a
-  // member only while the station is not configured. The moment that turns false, it stops.
-  const allowed = exampleAllowed({ prospect, stationConfigured, stationPlaying });
-  useEffectBR(() => {
-    if (!allowed && boothRef.current) boothRef.current.stopExample();
-  }, [allowed, status]);
-
-  // The station's own analyser — read only while the stream is actually playing, the same graph the
-  // Signal Field above draws from. During a live Shape Set Nora steps off the decks.
-  useEffectBR(() => {
-    const b = boothRef.current;
-    if (!b || status !== 'ready') return;
-    const an = stationPlaying && window.ShapeRadioLive?.analyser ? window.ShapeRadioLive.analyser() : null;
-    b.setStation({ analyser: an, playing: stationPlaying, guest: !!guestDj });
-  }, [status, stationPlaying, guestDj]);
-
-  const label = boothLabel({ example: !!(snap && snap.example), station: { playing: stationPlaying, bpm: snap && snap.bpm != null ? snap.bpm : (noraNow ? noraNow.bpm : null), guest: guestDj, cueSheet: !!noraNow } });
-  const labelText = bsBoothLabelText(tr, label);
-  const live = label.key !== 'offAir';
-  const playing = !!(snap && snap.example);
-  const free = !!(snap && snap.camera === 'free');
-  // the side rooms' views (the venue's lounge and bar), each a camera of its own
-  const room = snap && (snap.camera === 'lounge' || snap.camera === 'bar') ? snap.camera : null;
-  const MONO = t.MONO;
-  // The booth's box is a fixed dark surface on either paper, so its overlays use fixed inks.
-  const INK = '#f4ede0', INK60 = 'rgba(244,237,224,0.62)';
-  const chip = (active) => ({
-    background: active ? `${TEAL}1a` : 'transparent', color: active ? TEAL : CREAM,
-    border: `1px solid ${active ? TEAL : CREAM25}`, borderRadius: 8, padding: '9px 12px', cursor: 'pointer',
-    fontFamily: MONO, fontSize: 9.5, letterSpacing: '0.16em', textTransform: 'uppercase', fontWeight: 700, whiteSpace: 'nowrap',
-  });
-
-  if (!on) return null;
-  return (
-    <div style={{ marginBottom: 12 }}>
-      <div style={{ position: 'relative', width: '100%', aspectRatio: '4 / 5', maxHeight: '62vh', borderRadius: 14, overflow: 'hidden', background: '#07080a' }}>
-        <div ref={hostRef} style={{ position: 'absolute', inset: 0 }}
-          role="img" aria-label={tr('radio:booth.alt', { defaultValue: 'Nora at the decks in Club Shape: two media players and a mixer on a stage, with lights and a crowd' })} />
-        {(status === 'failed' || status === 'unsupported') && (
-          <img src={`${import.meta.env.BASE_URL}nora-avatar.png`} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.55 }} />
-        )}
-        {/* The label: what the booth is showing, from what this device can check right now. */}
-        <div aria-live="polite" style={{ position: 'absolute', top: 10, left: 10, right: 92, display: 'flex', alignItems: 'center', gap: 7,
-          fontFamily: MONO, fontWeight: 700, fontSize: 9.5, letterSpacing: '0.16em', textTransform: 'uppercase', color: live ? TEAL : INK60 }}>
-          <span aria-hidden style={{ width: 6, height: 6, borderRadius: 3, flex: '0 0 auto', background: live ? TEAL : 'transparent', border: `1px solid ${live ? TEAL : INK60}` }} />
-          <span>{labelText}</span>
-        </div>
-        {/* The tempo: measured, or a dash. */}
-        {status === 'ready' && (
-          <div style={{ position: 'absolute', top: 8, right: 10, textAlign: 'right', fontFamily: MONO, color: INK }}>
-            <div style={{ fontSize: 18, fontWeight: 800, fontVariantNumeric: 'tabular-nums', color: snap && snap.bpm ? TEAL : INK60 }}>{snap && snap.bpm ? snap.bpm.toFixed(1) : '—'}</div>
-            <div style={{ fontSize: 7.5, letterSpacing: '0.16em', textTransform: 'uppercase', color: INK60 }}>{tr('radio:booth.bpmMeasured', { defaultValue: 'BPM · measured' })}</div>
-          </div>
-        )}
-        {/* What is on the decks — only once it can be heard. */}
-        {status === 'ready' && snap && snap.track && (
-          <div style={{ position: 'absolute', left: 10, right: 10, bottom: 10, fontFamily: MONO, fontSize: 10, color: INK, letterSpacing: '0.04em' }}>
-            <span style={{ fontWeight: 700 }}>{snap.track.name}</span>
-            {snap.track.synthesized && <span style={{ color: INK60 }}> · {tr('radio:booth.synthesized', { defaultValue: 'Synthesized example' })}</span>}
-          </div>
-        )}
-        {status === 'loading' && (
-          <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', fontFamily: MONO, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: INK60 }}>
-            {progress != null
-              ? tr('radio:booth.loadingPct', { pct: Math.round(progress * 100), defaultValue: `Loading Nora… ${Math.round(progress * 100)}%` })
-              : tr('radio:booth.loading', { defaultValue: 'Loading Nora…' })}
-          </div>
-        )}
-        {(status === 'failed' || status === 'unsupported') && (
-          <div style={{ position: 'absolute', left: 12, right: 12, bottom: 12, fontFamily: MONO, fontSize: 10, letterSpacing: '0.1em', color: INK }}>
-            {status === 'unsupported'
-              ? tr('radio:booth.unsupported', { defaultValue: 'This device can’t run the booth: it needs WebGL 2.' })
-              : tr('radio:booth.failed', { defaultValue: 'The booth couldn’t start on this device.' })}
-          </div>
-        )}
-      </div>
-      {status === 'ready' && (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
-          {allowed && (playing
-            ? <button type="button" onClick={() => boothRef.current && boothRef.current.stopExample()} style={chip(true)}>■ {tr('radio:booth.stopExample', { defaultValue: 'Stop the example set' })}</button>
-            : <button type="button" onClick={() => boothRef.current && boothRef.current.playExample()} style={chip(false)}>▶ {tr('radio:booth.playExample', { defaultValue: 'Play the example set' })}</button>)}
-          {playing && (
-            <button type="button" onClick={() => boothRef.current && boothRef.current.nextTrack()} style={chip(false)}>{tr('radio:booth.nextTrack', { defaultValue: 'Next track' })} ⇄</button>
-          )}
-          <button type="button" aria-pressed={!free && !room} onClick={() => boothRef.current && boothRef.current.setCamera('auto')} style={chip(!free && !room)}>
-            {tr('radio:booth.autoCamera', { defaultValue: 'Auto camera' })}
-          </button>
-          <button type="button" aria-pressed={free} onClick={() => boothRef.current && boothRef.current.setCamera('free')} style={chip(free)}>
-            {tr('radio:booth.lookAround', { defaultValue: 'Look around' })}
-          </button>
-          <button type="button" aria-pressed={room === 'lounge'} onClick={() => boothRef.current && boothRef.current.setCamera('lounge')} style={chip(room === 'lounge')}>
-            {tr('radio:booth.lounge', { defaultValue: 'Lounge' })}
-          </button>
-          <button type="button" aria-pressed={room === 'bar'} onClick={() => boothRef.current && boothRef.current.setCamera('bar')} style={chip(room === 'bar')}>
-            {tr('radio:booth.bar', { defaultValue: 'Bar' })}
-          </button>
-        </div>
-      )}
-      {status === 'failed' && (
-        <button type="button" onClick={() => setAttempt((n) => n + 1)} style={{ ...chip(false), marginTop: 10 }}>{tr('radio:booth.retry', { defaultValue: 'Try again' })}</button>
-      )}
-      {status === 'ready' && allowed && (
-        <div style={{ marginTop: 9, fontFamily: t.BODY, fontSize: 11.5, lineHeight: 1.45, color: CREAM50 }}>
-          {tr('radio:booth.exampleNote', { defaultValue: 'The example set’s tracks are synthesized on your device and Nora’s mix is choreographed on their beat. It is not the Shape Radio stream.' })}
-        </div>
-      )}
-    </div>
-  );
-}
-
 function BSRadioScreen({ onBack }) {
   const t = useBS();
   const r = useBSRadio();
@@ -2582,8 +2364,6 @@ function BSRadioScreen({ onBack }) {
   const [liveHr, setLiveHr] = useStateBR(null); // real strap/watch reading (window.ShapeHRM)
   const [matching, setMatching] = useStateBR(false);
   const [showSets, setShowSets] = useStateBR(false);
-  const [showClub, setShowClubState] = useStateBR(() => bsClubWanted);
-  const setShowClub = (v) => { bsClubWanted = !!v; setShowClubState(!!v); };
   const [commentsOpen, setCommentsOpen] = useStateBR(false);
   // The figure block the canvas measures and draws inside. See the comment at
   // its own element, and the one at `measureFigure` in the field.
@@ -2669,19 +2449,6 @@ function BSRadioScreen({ onBack }) {
       return hh > 0 ? `${hh}:${two(mm)}:${two(ss)}` : `${two(mm)}:${two(ss)}`;
     })();
 
-  // ── Nora's booth ─────────────────────────────────────────────────────────────
-  // Open or closed survives leaving the tab (the booth itself is kept by bsBoothKeeper).
-  const [noraOn, setNoraOnState] = useStateBR(() => bsNoraWanted);
-  const toggleNora = () => setNoraOnState((v) => { bsNoraWanted = !v; return !v; });
-  const stationPlaying = r.playingSince != null;
-  const stationConfigured = !!(r.sets && r.sets.real);
-  // A live Shape Set on a real stream: Nora steps off the decks and the label names the DJ.
-  // ⚠ NOT HER OWN SET: its row names her as the DJ, and read as a guest it took her off the decks
-  // during it. Her set is hers on the label only while the server says her engine is on the air.
-  const noraSet = !!(r.sets && r.sets.live && r.sets.live.host_kind === 'nora');
-  const guestDj = stationConfigured && r.sets && r.sets.live && r.sets.live.dj && !noraSet ? String(r.sets.live.dj) : null;
-  const noraNow = r.nowPlaying && r.nowPlaying.isNora === true && r.nowPlaying.nora ? r.nowPlaying.nora : null;
-
   // Section accent — follows the global Appearance accent so Radio's
   // colored highlights (kicker, italic "Radio.", EQ, beat ring, play button,
   // NEW pills, channel rules) recolor with the rest of the app.
@@ -2733,20 +2500,6 @@ function BSRadioScreen({ onBack }) {
   const GLASS = { borderRadius: 14, border: `1px solid ${EDGE}`, background: PANEL, backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)' };
 
   if (showSets) return <BSShapeSetsScreen onBack={() => setShowSets(false)} />;
-  // Club Shape: the door, the rooms as pictures, and the live 3D room under Look around
-  // (BSClubShape.jsx). The booth is this module's (three loads only when it opens), so it is handed
-  // in to draw; `noraOn` is whether the live room is showing, remembered across a tab away and back
-  // as it always was. Back leaves the club, live room and all: the next visit starts at the door,
-  // not inside a 3D room nobody asked for. Shape Sets opened from inside the club returns to it.
-  if (showClub) return (
-    <BSClubShape onBack={() => { if (noraOn) toggleNora(); setShowClub(false); }} onSets={() => setShowSets(true)}
-      stationPlaying={stationPlaying} bpm={noraNow ? noraNow.bpm : null}
-      live={noraOn} onLive={(on) => { if (!!on !== noraOn) toggleNora(); }}
-      renderLive={() => (
-        <BSNoraBooth on={noraOn} prospect={previewSim} stationConfigured={stationConfigured} stationPlaying={stationPlaying}
-          guestDj={guestDj} noraNow={noraNow} TEAL={TEAL} CREAM="#f4ede0" CREAM50="rgba(244,237,224,0.55)" CREAM25="rgba(244,237,224,0.25)" />
-      )} />
-  );
 
   return (
     <div className="bs-scroll" style={{
@@ -3009,7 +2762,6 @@ function BSRadioScreen({ onBack }) {
             {[
               { key: 'live', on: true, label: tr('radio:strip.live', { defaultValue: 'Live' }), go: () => r.setChannel('live') },
               { key: 'sets', on: false, label: tr('radio:strip.sets', { defaultValue: 'Shape Sets' }), go: () => setShowSets(true) },
-              { key: 'club', on: false, label: tr('radio:strip.club', { defaultValue: 'Club Shape' }), go: () => setShowClub(true) },
             ].map(s => (
               <button key={s.key} aria-pressed={s.on} onClick={s.go} style={{ flex: 1, minWidth: 0, minHeight: 44, padding: '0 6px', border: 0, borderRadius: 0, cursor: 'pointer', background: 'transparent',
                 boxShadow: s.on ? `inset 0 -2px 0 ${TEAL}, 0 8px 16px -12px ${TEAL}` : 'none',
@@ -3043,28 +2795,6 @@ function BSRadioScreen({ onBack }) {
           its background fills all the way down (no color step / "border" above the nav). */}
       <div style={{ background: GROUND, borderTop: `1px solid ${HAIR}`, paddingBottom: 80 + 28 }}>
 
-        {/* ── CLUB SHAPE ────────────────────────────────────────────────────── */}
-        {/* The club's door. It was a box called Nora with the 3D room inside it; the club is a
-            screen of its own now, and this is the way in: the club from the street. */}
-        <DarkSection title="Club Shape" meta={tr('radio:club.sectionMeta', { defaultValue: 'Virtual venue' })} cream={CREAM} cream50={CREAM50} rule={RULE_DK} t={t} />
-        <div style={{ padding: `12px ${t.padX}px 0` }}>
-          <button type="button" data-radio-club-door onClick={() => setShowClub(true)} style={{
-            position: 'relative', display: 'block', width: '100%', aspectRatio: '16 / 9', boxSizing: 'border-box', padding: 0, cursor: 'pointer',
-            border: 0, borderRadius: 14, overflow: 'hidden', textAlign: 'left',
-            background: `#05070a url('${clubViewUrl('arrival', { base: bsClubBase(), format: 'landscape', small: true })}') center / cover no-repeat`,
-          }}>
-            <span aria-hidden style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(5,7,10,0) 40%, rgba(5,7,10,0.82))' }} />
-            <span style={{ position: 'absolute', left: 14, right: 14, bottom: 12, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12 }}>
-              <span style={{ minWidth: 0, fontFamily: t.BODY || t.DISPLAY, fontSize: 12.5, fontWeight: 500, lineHeight: 1.4, color: 'rgba(244,237,224,0.92)', textShadow: '0 1px 2px rgba(0,0,0,0.7)' }}>
-                {tr('radio:club.cardLine', { defaultValue: 'Nora in the main room, the tables and booths, the bar, and the pools and courts outside.' })}
-              </span>
-              <span style={{ flex: '0 0 auto', padding: '10px 16px', borderRadius: 999, background: TEAL, color: '#04110f', fontFamily: t.MONO, fontSize: 9.5, letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: 800, whiteSpace: 'nowrap' }}>
-                {tr('radio:club.enter', { defaultValue: 'Step inside' })} →
-              </span>
-            </span>
-          </button>
-        </div>
-
         {/* CHANNEL */}
         <DarkSection title={tr('radio:screen.channel', { defaultValue: 'Channel' })} meta={tr('radio:screen.liveChannel', { defaultValue: 'Live channel' })} cream={CREAM} cream50={CREAM50} rule={RULE_DK} t={t} />
         {/* Schedule state — the ON AIR tag appears only over a real stream. */}
@@ -3092,7 +2822,7 @@ function BSRadioScreen({ onBack }) {
 
         {/* SHAPE SETS — its own section (header like CHANNEL) + a full-width row that
             matches the Shape Radio Station row width. Links to the about page. */}
-        <DarkSection title="Shape Sets" meta="Club Shape" cream={CREAM} cream50={CREAM50} rule={RULE_DK} t={t} />
+        <DarkSection title="Shape Sets" meta="Shape Radio" cream={CREAM} cream50={CREAM50} rule={RULE_DK} t={t} />
         <button data-radio-sets-row onClick={() => setShowSets(true)} style={{
           width: '100%', boxSizing: 'border-box', textAlign: 'left', cursor: 'pointer',
           background: 'transparent', color: CREAM, border: 0, borderRadius: 0, padding: `0 ${t.padX}px`,
@@ -3102,9 +2832,11 @@ function BSRadioScreen({ onBack }) {
             {/* ⚠ GATED ON A REAL SCHEDULE. This said "Live from Club Shape"
                 unconditionally, over a series whose own page reads COMING SOON.
                 `BSSetsLine` already gates its ON AIR tag on `sets.real`; this
-                row now uses the same fact rather than asserting one. */}
+                row now uses the same fact rather than asserting one.
+                It names the station now, not the club: Club Shape left the app and the
+                website (owner, 2026-12-03: "remove club shape from website and app"). */}
             <div style={{ fontFamily: t.MONO, fontSize: 9, letterSpacing: '0.22em', textTransform: 'uppercase', fontWeight: 700, color: TEAL }}>
-              {r.sets && r.sets.real ? `${tr('radio:sets.liveFrom', { defaultValue: 'Live from' })} Club Shape` : 'Club Shape'}
+              {r.sets && r.sets.real ? `${tr('radio:sets.liveFrom', { defaultValue: 'Live from' })} Shape Radio` : 'Shape Radio'}
             </div>
             <div style={{ fontFamily: t.DISPLAY, fontSize: 18, fontWeight: 600, letterSpacing: '-0.01em', color: CREAM, marginTop: 4, lineHeight: 1.1 }}>Shape Sets</div>
             <div style={{ fontFamily: t.MONO, fontSize: 9, letterSpacing: '0.14em', textTransform: 'uppercase', color: CREAM50, marginTop: 4, fontWeight: 600 }}>{tr('radio:screen.setsSubtitle', { defaultValue: 'What Shape Radio is · concert series · coach playlists' })}</div>
@@ -3175,8 +2907,9 @@ function DarkChannelRow({ active, onClick, eyebrow, eyebrowColor, title, meta, r
 
 
 // ── Shape Sets — an editorial "about Shape Radio + Shape Sets" page (mirrors the
-// website's Shape Radio page), reached from the Radio screen. Sits on the Club
-// Shape venue background (the same image the website radio page uses).
+// website's Shape Radio page), reached from the Radio screen. Sits on the series'
+// own background, a concert venue from the air at night (club-shape-bg.jpg, named for
+// the virtual club it was drawn as; Club Shape itself left the app, 2026-12-03).
 // Schedule times render in the MEMBER's selected UI language, not the device
 // locale (the #1595 rule) — window.ShapeI18n.intlLocale() maps catalog codes
 // Intl doesn't know. Falls back to 'en' rather than throwing on a bad tag.
@@ -3259,7 +2992,7 @@ function BSShapeSetsScreen({ onBack }) {
   );
   return (
     <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', backgroundColor: '#0a0d0c' }}>
-      {/* Club Shape backdrop + light scrim — absolute (NOT fixed) so they stay inside
+      {/* The venue backdrop + light scrim — absolute (NOT fixed) so they stay inside
           the phone frame. The image is pre-cropped to the frame ratio, so center/cover
           fills it cleanly; a light scrim keeps it visible (not washed out). */}
       <div aria-hidden style={{ position: 'absolute', inset: 0, zIndex: 0, background: `#0a0d0c url('${BG}') center / cover no-repeat`, pointerEvents: 'none' }} />
@@ -3295,15 +3028,14 @@ function BSShapeSetsScreen({ onBack }) {
           </div>
 
           {/* HERO — centered in the remaining space; no box, just the content over
-              the Club Shape backdrop (title lives in the page header above). A soft
+              the venue backdrop (title lives in the page header above). A soft
               local vignette keeps the text readable without darkening the whole image. */}
           <div style={{ flex: 1, display: 'flex', alignItems: 'center', padding: `8px ${t.padX}px`, background: 'radial-gradient(120% 60% at 50% 50%, rgba(8,10,9,0.62), rgba(8,10,9,0.18) 72%, transparent 88%)' }}>
             <div style={{ textAlign: 'center', width: '100%' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 9, marginBottom: 18 }}>
-                <span style={{ width: 7, height: 7, borderRadius: 999, background: TEAL, animation: 'bs-blink 1.6s ease-in-out infinite' }} />
-                <span style={{ fontFamily: t.DISPLAY, fontSize: 22, fontWeight: 700, letterSpacing: '-0.01em', color: CREAM }}>{tr('radio:sets.liveFrom', { defaultValue: 'Live from' })} <span style={{ color: TEAL }}>Club Shape</span></span>
-              </div>
-              <p style={{ fontFamily: t.BODY || t.DISPLAY, fontSize: 14.5, fontWeight: 500, color: 'rgba(244,237,224,0.92)', margin: '0 auto', maxWidth: 360, lineHeight: 1.55 }}>{tr('radio:sets.introA', { defaultValue: 'A virtual concert series broadcast straight from' })} <strong style={{ color: CREAM, fontWeight: 700 }}>Club Shape</strong>{tr('radio:sets.introB', { defaultValue: ', our flagship venue. DJs and live acts, captured on the floor and streamed through Shape Radio.' })}</p>
+              {/* The line above this read "Live from Club Shape" beside a blinking dot, over the
+                  series' own COMING SOON: the club left the app (owner, 2026-12-03: "remove club
+                  shape from website and app"), and a dot is a claim no schedule backs yet. */}
+              <p style={{ fontFamily: t.BODY || t.DISPLAY, fontSize: 14.5, fontWeight: 500, color: 'rgba(244,237,224,0.92)', margin: '0 auto', maxWidth: 360, lineHeight: 1.55 }}>{tr('radio:sets.intro', { defaultValue: 'A virtual concert series. DJs and live acts, streamed through Shape Radio.' })}</p>
               <div style={{ marginTop: 24, fontFamily: t.MONO, fontSize: 14, letterSpacing: '0.26em', textTransform: 'uppercase', color: TEAL, fontWeight: 700 }}>{tr('radio:sets.comingSoon', { defaultValue: 'Coming soon' })}</div>
             </div>
           </div>

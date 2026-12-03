@@ -179,9 +179,5 @@ test('the loops load on desktops only, and never under reduced motion, where the
   assert.deepEqual(wallLoopUrls('low'), [], 'a phone keeps the drawn looks');
   assert.deepEqual(wallLoopUrls('high', { reducedMotion: true }), [], 'reduced motion holds the dawn, so no download');
   assert.deepEqual(wallLoopUrls('high', { loops: ['http://x/a.mp4', 'https://x/b.mp4'] }), ['https://x/b.mp4']);
-  // both pages hand it their reduced-motion setting
-  const site = stripComments(readFileSync('public/newdesign/radio.jsx', 'utf8'));
-  assert.match(site, /wallLoops: S\.wallLoopUrls\(tier\.quality, \{ reducedMotion: RD_REDUCED \}\)/);
-  const app = stripComments(readFileSync('mobile-app/src/broadsheet/iosAppBroadsheetRadio.jsx', 'utf8'));
-  assert.match(app, /wallLoops: wallLoopUrls\(tier\.quality, \{ reducedMotion: reduced \}\)/);
+  // (the two pages no longer mount the booth (Club Shape left the website and the app, 2026-12-03), so nothing hands it a reduced-motion setting now.)
 });

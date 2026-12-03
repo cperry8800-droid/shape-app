@@ -113,13 +113,9 @@ test('the station card\'s actions check the admin first', () => {
 });
 
 test('⚠ her own set is hers, not a guest’s, and "Nora’s mix" only while her engine is on the air', () => {
-  for (const f of ['public/newdesign/radio.jsx', 'mobile-app/src/broadsheet/iosAppBroadsheetRadio.jsx']) {
-    const src = read(f);
-    assert.match(src, /host_kind === ["']nora["']/, `${f}: a Nora set is recognised`);
-    assert.match(src, /\.dj && !noraSet \? String\(/, `${f}: …and never read as a guest`);
-    assert.match(src, /nowPlaying\.isNora === true && [\w.]*nowPlaying\.nora \?/, `${f}: hers only on the server's word`);
-    assert.match(src, /cueSheet: !!noraNow/, `${f}: the label follows it`);
-  }
+  // The two pages read a Nora set off the schedule for the booth's label (host_kind 'nora', never a
+  // guest, hers only on the server's word). They no longer mount the booth (Club Shape left the
+  // website and the app, 2026-12-03), so what is held here is the label's own rule.
   // The label: on the air with her set's tempo, "Nora's mix"; the same set with the engine
   // stopped (no noraNow) is the station's, and with no measured beat says so.
   assert.equal(boothLabel({ station: { playing: true, bpm: 124, guest: null, cueSheet: true } }).key, 'norasMix');

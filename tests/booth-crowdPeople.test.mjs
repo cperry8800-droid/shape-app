@@ -161,7 +161,7 @@ test('a desktop loads the desktop crowd, a phone the lighter one', () => {
   assert.equal(crowdPackPath(null, 'high'), null);
 });
 
-test('the club, the venue and both pages use the people crowd', () => {
+test('the club and the venue use the people crowd', () => {
   const club = stripComments(readFileSync('public/newdesign/booth/club.mjs', 'utf8'));
   assert.match(club, /import \{ loadCrowd, createCrowd \} from '\.\/crowdPeople\.mjs';/);
   assert.match(club, /loadCrowd\(crowdUrl, fetchFn\)/);
@@ -169,10 +169,7 @@ test('the club, the venue and both pages use the people crowd', () => {
   const venue = stripComments(readFileSync('public/newdesign/booth/clubVenue.mjs', 'utf8'));
   assert.match(venue, /if \(!crowdHasLod\(pack, stand\) \|\| !crowdHasLod\(pack, 'seat'\)\) return;/);
   assert.match(venue, /venueCrowd = createCrowd\(\{/);
-  const web = stripComments(readFileSync('public/newdesign/radio.jsx', 'utf8'));
-  assert.match(web, /crowdUrl: S\.noraAssetUrl\(S\.crowdPackPath\(S\.NORA_MODEL, tier\.quality\), "\/"\)/);
-  const app = stripComments(readFileSync('mobile-app/src/broadsheet/iosAppBroadsheetRadio.jsx', 'utf8'));
-  assert.match(app, /crowdUrl: noraAssetUrl\(crowdPackPath\(NORA_MODEL, tier\.quality\), import\.meta\.env\.BASE_URL\)/);
+  // (the two pages no longer mount the booth (Club Shape left the website and the app, 2026-12-03).)
 });
 
 test('hair, the brows and the eyes\' clear shells are alpha-tested; nothing else is', () => {

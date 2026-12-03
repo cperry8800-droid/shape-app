@@ -222,10 +222,7 @@ test('until a venue model is set, the booth does not fly in: no url, no arrival'
   assert.match(HOST, /mode !== 'arrival' \|\| exterior/, 'a viewer can lock the arrival with no outside');
   assert.match(HOST, /const out = !!exterior && director\.mode !== 'free' && director\.shot === 'arrival';/);
   assert.match(HOST, /if \(venueUrl\) \{[^}]*loadAsync\(venueUrl\)/);
-  for (const [name, file] of [['website', 'public/newdesign/radio.jsx'], ['app', 'mobile-app/src/broadsheet/iosAppBroadsheetRadio.jsx']]) {
-    const src = readFileSync(file, 'utf8');
-    assert.match(src, /venueUrl: S?\.?clubShapeModelUrl\(S?\.?CLUB_SHAPE_MODEL, [^,]+, tier\.quality\)/, `${name} does not pass the venue model`);
-  }
+  // (the two pages no longer mount the booth (Club Shape left the website and the app, 2026-12-03), so no page passes the venue model.)
 });
 
 // ── the brief tells the modeller the numbers the booth flies by ───────────────────────────────

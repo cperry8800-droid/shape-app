@@ -414,15 +414,12 @@ test('an excluded shot never comes up in the automatic rotation, and can still b
   assert.equal(d.shot, 'face');
 });
 
-test('the placeholder model never takes the full-face close-up, on either page', () => {
+test('the placeholder model never takes the full-face close-up', () => {
   if (/placeholder/i.test(NORA_MODEL.path)) assert.equal(NORA_MODEL.portrait, false);
   assert.match(HOST, /exclude: portrait \? \[\] : \['face'\]/);
+  // (the two pages no longer mount the booth: Club Shape left the website and the app, 2026-12-03.)
   const app = stripComments(readFileSync('mobile-app/src/broadsheet/iosAppBroadsheetRadio.jsx', 'utf8'));
   const web = stripComments(readFileSync('public/newdesign/radio.jsx', 'utf8'));
-  assert.match(app, /portrait: NORA_MODEL\.portrait/);
-  assert.match(app, /modelUrl: noraAssetUrl\(NORA_MODEL\.path, import\.meta\.env\.BASE_URL\)/);
-  assert.match(web, /portrait: S\.NORA_MODEL\.portrait/);
-  assert.match(web, /modelUrl: S\.noraAssetUrl\(S\.NORA_MODEL\.path, "\/"\)/);
   for (const src of [app, web]) assert.ok(!/placeholder\.vrm/.test(src), 'a page names the model file itself');
 });
 
