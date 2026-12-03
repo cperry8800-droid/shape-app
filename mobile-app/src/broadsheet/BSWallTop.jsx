@@ -14,7 +14,8 @@ import { BS_CLEAN_HEAD, BS_CLEAN_SANS, BSCleanType, useBSClean } from './bsClean
 //     with a soft shadow: their face, their first name, and what they are doing (training, cooking or
 //     online), small enough that four and more fit across (owner, 2026-11-04: "reduce the size of these
 //     individual boxes are online members");
-//   · the types in one rounded track, the type shown a flat teal pill.
+//   · the types in one rounded track, the type shown a flat teal pill; all of them on one line, never
+//     scrolled sideways.
 // Colour is a signal only: the live dot, the ring on a face mid-activity, a coach's ring, the lens shown
 // and the type shown. No tinted panel, no gradient, no glow round a chip.
 // A member is the facet and a coach a circle in a ring of the coach's colour (owner, 2026-11-04: "keep the
@@ -29,7 +30,7 @@ import { BS_CLEAN_HEAD, BS_CLEAN_SANS, BSCleanType, useBSClean } from './bsClean
 // ⚠ NOTHING MOVES FOR A READER WHO ASKED FOR LESS MOTION: every resting style is the finished state, and
 // the sheet below switches every animation and transition off under prefers-reduced-motion.
 
-const { useState, useEffect } = React;
+const { useState, useEffect, useLayoutEffect, useRef } = React;
 
 function useShapeTr() {
   const [, force] = useState(0);
@@ -167,17 +168,51 @@ function bsWtStatus(t, tr, person) {
   return { c: null, label: tr('feed:rail.statusOnline', { defaultValue: 'Online' }) };
 }
 
-// The types in one rounded track, the type shown a flat teal pill in it.
+// The types in one raised track, the type shown a flat teal pill in it. The track never scrolls sideways
+// (owner, 2026-12-03, of the six chips running off its right edge: "these need to fit on one line or need
+// to eliminate side scrolling on chat page"). The chips share one line and fill it, at the largest of
+// BS_WALL_TYPE_SIZES at which they fit; where a language's words are too long for the smallest (Hausa's
+// and Turkish's on a narrow phone), they stand in two even rows, their words wrapping inside a chip
+// before anything is cut. What fits is measured, on the track's own width and again once the fonts land.
+export const BS_WALL_TYPE_SIZES = [13.5, 12.75, 12];
 function BSWallTypeTrack({ t, types, type, onType, typesLabel }) {
+  const navRef = useRef(null);
+  const [box, setBox] = useState('0');
+  const key = `${box}|${types.map(([, label]) => label).join('|')}`;
+  const [fit, setFit] = useState({ key: '', step: 0 });
+  const step = fit.key === key ? fit.step : 0;
+  const rows = step >= BS_WALL_TYPE_SIZES.length;
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return undefined;
+    let on = true, fonts = 0;
+    const read = () => { if (on) setBox(`${Math.round(nav.clientWidth)}.${fonts}`); };
+    const landed = () => { fonts += 1; read(); };
+    read();
+    const ro = typeof window.ResizeObserver === 'function' ? new window.ResizeObserver(read) : null;
+    if (ro) ro.observe(nav);
+    const faces = typeof document !== 'undefined' ? document.fonts : null;
+    try { faces?.ready?.then(landed).catch(() => {}); faces?.addEventListener?.('loadingdone', landed); } catch (e) {}
+    return () => { on = false; if (ro) ro.disconnect(); try { faces?.removeEventListener?.('loadingdone', landed); } catch (e) {} };
+  }, []);
+  // The type shown is bolder, so a little wider: picking one is measured too. A size only ever steps down
+  // for the same track and words, so the chips never change size back and forth as one is picked.
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    if (!nav || rows) return;
+    if (nav.scrollWidth > nav.clientWidth + 1) setFit({ key, step: step + 1 });
+  }, [key, step, rows, type]);
   return (
-    <div style={{ ...bsWallRaised(t, 999), margin: '0 12px', overflow: 'hidden' }}>
-      <nav data-bs-wall-types="" data-bswt-scroll="" aria-label={typesLabel} style={{ display: 'flex', gap: 2, overflowX: 'auto', padding: '0 3px' }}>
+    <div style={{ ...bsWallRaised(t, 22), margin: '0 12px', overflow: 'hidden' }}>
+      <nav ref={navRef} data-bs-wall-types="" data-bs-wall-types-fit={rows ? 'rows' : 'line'} aria-label={typesLabel}
+        style={{ padding: '0 3px', overflow: 'hidden', ...(rows ? { display: 'grid', gridTemplateColumns: `repeat(${Math.max(1, Math.ceil(types.length / 2))}, minmax(0, 1fr))`, columnGap: 2 } : { display: 'flex', gap: 2 }) }}>
         {types.map(([k, label]) => {
           const on = k === type;
           return (
             <button key={k} type="button" aria-pressed={on} onClick={() => onType && onType(k)}
-              style={{ flex: 'none', minHeight: 44, padding: 0, border: 0, background: 'transparent', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}>
-              <span data-lit={on ? 'on' : 'off'} style={{ height: 36, padding: '0 14px', borderRadius: 999, display: 'inline-flex', alignItems: 'center', boxSizing: 'border-box', fontFamily: BS_CLEAN_HEAD, fontSize: 13.5, fontWeight: on ? 700 : 600, letterSpacing: '-0.005em', whiteSpace: 'nowrap',
+              style={{ flex: rows ? undefined : '1 0 auto', minWidth: 0, minHeight: 44, padding: 0, border: 0, background: 'transparent', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
+              <span data-lit={on ? 'on' : 'off'} style={{ flex: 1, minWidth: 0, minHeight: 36, padding: rows ? '3px 6px' : '0 6px', borderRadius: rows ? 18 : 999, display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box', fontFamily: BS_CLEAN_HEAD, fontSize: rows ? 12.75 : BS_WALL_TYPE_SIZES[step], fontWeight: on ? 700 : 600, letterSpacing: '-0.005em',
+                ...(rows ? { whiteSpace: 'normal', textAlign: 'center', lineHeight: 1.15, overflowWrap: 'anywhere' } : { whiteSpace: 'nowrap' }),
                 ...(on ? bsWallLit(t) : { background: 'transparent', color: inkA(t, 0.66) }) }}>
                 {label}
               </span>
