@@ -943,9 +943,13 @@ function BSClientAppInner({ onLogout, tweaks, setTweak, initialTab = 'home' }) {
       setMarketRole(typeof e?.detail?.role === 'string' ? e.detail.role : null);
       // `back: 'nav'`: this jump pushed where the member was, so that coach's ← steps back there (a chat's
       // coach card, a notification), not to Coaches' list (2026-11-10).
+      // `exampleId`: one of Coaches' example coaches (the signed-out preview's two, from Home), who has no
+      // listing id to be found by.
       setMarketCoach((typeof e?.detail?.role === 'string' && e?.detail?.coachId != null)
         ? { role: e.detail.role, providerId: Number(e.detail.coachId), back: 'nav' }
-        : null);
+        : (typeof e?.detail?.role === 'string' && typeof e?.detail?.exampleId === 'string')
+          ? { role: e.detail.role, exampleId: e.detail.exampleId, back: 'nav' }
+          : null);
       setTab('market');
     };
     window.addEventListener('shape:openMarket', open);
@@ -4070,15 +4074,20 @@ function BSClientHome({ onProfile, sheet, goCalendar, goRadio, goTrain, goEat = 
   // Preview is a member with a team. Signed in, only the coaches the member pays.
   const sample = !bsHomeSignedIn;
   const teamCoaches = sample
-    ? [{ role: 'trainer', name: 'Jordan Chen', conversationId: null, providerId: 'sample-trainer', photo: bsDemoFace('Jordan Chen') }, { role: 'nutritionist', name: 'Dr. Maya Patel', conversationId: null, providerId: 'sample-nutritionist', photo: bsDemoFace('Dr. Maya Patel') }]
+    ? [{ role: 'trainer', name: 'Jordan Chen', conversationId: null, providerId: 'sample-trainer', exampleId: 't1', photo: bsDemoFace('Jordan Chen') }, { role: 'nutritionist', name: 'Dr. Maya Patel', conversationId: null, providerId: 'sample-nutritionist', exampleId: 'n1', photo: bsDemoFace('Dr. Maya Patel') }]
     : planCoaches;
   const homeCare = bsHomeCare(teamCoaches);
-  // A coach's own page: Coaches, opened on their listing. The sample's two, and a coach whose listing
-  // could not be read, open Coaches itself, where Your team lists them.
+  // A coach's own page: Coaches, opened on their listing. The sample's two open their example pages
+  // (owner, 2026-12-03, of Jordan and Maya on the goal: "these should link to coaches profile"; they
+  // opened Coaches' list): `exampleId` is their id in Coaches' example roster. A coach whose listing
+  // could not be read opens Coaches itself, where Your team lists them.
   const openCoach = (c) => {
     const id = c && c.providerId != null && Number.isFinite(Number(c.providerId)) ? Number(c.providerId) : null;
     if (id != null) {
       try { window.dispatchEvent(new CustomEvent('shape:openMarket', { detail: { role: c.role === 'nutritionist' ? 'nutritionist' : 'trainer', coachId: id } })); return; } catch (e) { /* Coaches below */ }
+    }
+    if (c && typeof c.exampleId === 'string') {
+      try { window.dispatchEvent(new CustomEvent('shape:openMarket', { detail: { role: c.role === 'nutritionist' ? 'nutritionist' : 'trainer', exampleId: c.exampleId } })); return; } catch (e) { /* Coaches below */ }
     }
     goMarket?.();
   };

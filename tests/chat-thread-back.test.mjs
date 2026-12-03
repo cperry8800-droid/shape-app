@@ -163,6 +163,13 @@ test('a coach opened straight from a chat card or a notification goes back there
   assert.match(CLIENT, /\? \{ role: e\.detail\.role, providerId: Number\(e\.detail\.coachId\), back: 'nav' \}/);
   const mk = between(MARKET, 'function BSMarketplaceScreen({', '\n}\n');
   assert.match(mk, /setOpenListing\(!!initialCoach\.listing\); setOpenViaNav\(initialCoach\.back === 'nav'\);/);
+  // An example coach (the Preview's two, from Home's goal) is the same jump: found in the example roster by
+  // its id, with no live listing to wait for, and its ← goes back to where the member was.
+  assert.match(CLIENT, /: \(typeof e\?\.detail\?\.role === 'string' && typeof e\?\.detail\?\.exampleId === 'string'\)\n\s+\? \{ role: e\.detail\.role, exampleId: e\.detail\.exampleId, back: 'nav' \}\n\s+: null\);/);
+  const deep = mk.slice(mk.indexOf('if (!initialCoach) return;'), mk.indexOf('}, [initialCoach, remoteCoaches]);'));
+  assert.ok(deep.indexOf("typeof initialCoach.exampleId === 'string'") < deep.indexOf('if (!remoteCoaches) return;'), 'an example coach waits for the live listings it is not in');
+  assert.match(deep, /const examples = initialCoach\.role === 'nutritionist' \? \(BSM_MARKETPLACE_COACHES\.Nutritionist \|\| \[\]\) : \(BSM_MARKETPLACE_COACHES\.Trainer \|\| \[\]\);\n\s+const example = examples\.find\(\(c\) => c\.id === initialCoach\.exampleId\);/);
+  assert.match(deep, /if \(example\) \{ setOpen\(example\); setOpenNo\(null\); setOpenIntro\(false\); setOpenListing\(false\); setOpenViaNav\(initialCoach\.back === 'nav'\); setDeepMiss\(false\); \} else setDeepMiss\(true\);\n\s+if \(onCoachConsumed\) onCoachConsumed\(\);\n\s+return;/);
   assert.match(mk, /const closeOpen = \(\) => \{\n\s+const viaNav = openViaNav;\n\s+setOpen\(null\); setOpenNo\(null\); setOpenIntro\(false\); setOpenListing\(false\); setOpenViaNav\(false\);\n\s+if \(viaNav && window\.ShapeNav\?\.canPop\?\.\(\)\) window\.ShapeNav\.back\(\);\n\s+\};/);
   // A Back to it keeps the way back.
   assert.match(mk, /\.\.\.\(openViaNav \? \{ back: 'nav' \} : null\) \} : null;/);

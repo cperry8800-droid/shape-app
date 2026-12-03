@@ -496,6 +496,17 @@ test('Home reads top to bottom as the approved Home: Shape Radio, This week, the
   const sample = home.slice(home.indexOf('const teamCoaches = sample'), home.indexOf(': planCoaches;'));
   assert.match(sample, /\{ role: 'trainer', name: 'Jordan Chen'/);
   assert.match(sample, /\{ role: 'nutritionist', name: 'Dr\. Maya Patel'/);
+  // The sample's two have no listing, so they open their example pages (owner, 2026-12-03: "these should
+  // link to coaches profile"; they opened Coaches' list): each names its id in Coaches' example roster,
+  // and that roster still holds those two under those ids.
+  assert.match(sample, /name: 'Jordan Chen', conversationId: null, providerId: 'sample-trainer', exampleId: 't1'/);
+  assert.match(sample, /name: 'Dr\. Maya Patel', conversationId: null, providerId: 'sample-nutritionist', exampleId: 'n1'/);
+  assert.match(home, /if \(c && typeof c\.exampleId === 'string'\) \{\n\s+try \{ window\.dispatchEvent\(new CustomEvent\('shape:openMarket', \{ detail: \{ role: c\.role === 'nutritionist' \? 'nutritionist' : 'trainer', exampleId: c\.exampleId \} \}\)\); return; \}/);
+  assert.ok(home.indexOf("coachId: id } })); return; }") < home.indexOf("exampleId: c.exampleId } })); return; }"), 'a coach with a listing opens it first');
+  const market = readFileSync(join(ROOT, 'mobile-app/src/broadsheet/iosAppBroadsheetMarketplace.jsx'), 'utf8');
+  const roster = market.slice(market.indexOf('const BSM_MARKETPLACE_COACHES = {'), market.indexOf('// ── Your team ──'));
+  assert.match(roster, /Trainer: \[\n\s+\{ id: 't1', name: 'Jordan Chen',/);
+  assert.match(roster, /Nutritionist: \[\n\s+\{ id: 'n1', name: 'Dr\. Maya Patel',/);
   // The shortcuts keep their four, then the member's coach (their page) or their team.
   const list = home.slice(home.indexOf('<BSHomeShortcutList'), home.indexOf(']} />', home.indexOf('<BSHomeShortcutList')));
   assert.deepEqual([...list.matchAll(/\{ key: '([a-z]+)'/g)].map((m) => m[1]), ['score', 'progress', 'grocery', 'devices', 'coach', 'team']);

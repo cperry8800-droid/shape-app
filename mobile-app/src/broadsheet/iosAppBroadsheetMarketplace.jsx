@@ -1079,7 +1079,17 @@ function BSMarketplaceScreen({ onBack = null, onProfile, initialRole, goChat, in
   // the member was, through the nav history, not to the list behind it they never saw (2026-11-10).
   const [openViaNav, setOpenViaNav] = useStateBSM2(false);
   useEffectBSM2(() => {
-    if (!initialCoach || !remoteCoaches) return;
+    if (!initialCoach) return;
+    // An example coach (the signed-out preview's two, opened from Home's goal): found in the example
+    // roster by its id there, with no live listing to wait for.
+    if (typeof initialCoach.exampleId === 'string') {
+      const examples = initialCoach.role === 'nutritionist' ? (BSM_MARKETPLACE_COACHES.Nutritionist || []) : (BSM_MARKETPLACE_COACHES.Trainer || []);
+      const example = examples.find((c) => c.id === initialCoach.exampleId);
+      if (example) { setOpen(example); setOpenNo(null); setOpenIntro(false); setOpenListing(false); setOpenViaNav(initialCoach.back === 'nav'); setDeepMiss(false); } else setDeepMiss(true);
+      if (onCoachConsumed) onCoachConsumed();
+      return;
+    }
+    if (!remoteCoaches) return;
     const pool = initialCoach.role === 'nutritionist' ? (remoteCoaches.Nutritionist || []) : (remoteCoaches.Trainer || []);
     const hit = pool.find((c) => Number(c.provider_id) === Number(initialCoach.providerId));
     if (hit) { setOpen(hit); setOpenNo(null); setOpenIntro(false); setOpenListing(!!initialCoach.listing); setOpenViaNav(initialCoach.back === 'nav'); setDeepMiss(false); } else setDeepMiss(true);
