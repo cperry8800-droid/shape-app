@@ -84,7 +84,11 @@ test('the thread\'s ← steps the nav history only for the thread a jump opened'
 test('a Back reopens Coaches on the coach whose profile was open', () => {
   assert.match(CLIENT, /if \(loc\.tab === 'market'\) \{ setMarketRole\(\(loc\.detail && loc\.detail\.role\) \|\| null\); setMarketCoach\(\(loc\.detail && loc\.detail\.coach\) \|\| null\); \}/);
   const mk = between(MARKET, 'function BSMarketplaceScreen({', '\n}\n');
-  assert.match(mk, /const openCoachLoc = open && open\.provider_id != null && \(open\.provider_role === 'trainer' \|\| open\.provider_role === 'nutritionist'\)\n\s+\? \{ role: open\.provider_role, providerId: open\.provider_id, \.\.\.\(openListing \? \{ listing: true \} : null\), \.\.\.\(openViaNav \? \{ back: 'nav' \} : null\) \} : null;/);
+  assert.match(mk, /const openCoachLoc = open && open\.provider_id != null && \(open\.provider_role === 'trainer' \|\| open\.provider_role === 'nutritionist'\)\n\s+\? \{ role: open\.provider_role, providerId: open\.provider_id, \.\.\.\(openListing \? \{ listing: true \} : null\), \.\.\.\(openViaNav \? \{ back: 'nav' \} : null\) \}\n/);
+  // An example coach is announced too, by its id in the example roster, so a jump out of its page
+  // (Message, the thread) comes back to it and not to the directory (Copilot on #2756).
+  assert.match(mk, /const openExampleId = open && bsmIsDemoCoach\(open\) && typeof open\.id === 'string' \? open\.id : null;/);
+  assert.match(mk, /: openExampleId\n\s+\? \{ role: getPublicProfileKind\(open\) === 'nutritionist' \? 'nutritionist' : 'trainer', exampleId: openExampleId, \.\.\.\(openListing \? \{ listing: true \} : null\), \.\.\.\(openViaNav \? \{ back: 'nav' \} : null\) \}\n\s+: null;/);
   assert.match(mk, /window\.ShapeNav\?\.announce\?\.\(openCoachLoc \? \{ detail: \{ \.\.\.\(initialRole \? \{ role: initialRole \} : null\), coach: openCoachLoc \} \} : null, 'coaches'\);\n\s+return \(\) => window\.ShapeNav\?\.announce\?\.\(null, 'coaches'\);/);
   // The deep-open it rides back on reopens the listing when that was what was open.
   assert.match(mk, /if \(hit\) \{ setOpen\(hit\); setOpenNo\(null\); setOpenIntro\(false\); setOpenListing\(!!initialCoach\.listing\); setOpenViaNav\(initialCoach\.back === 'nav'\); setDeepMiss\(false\); \}/);
@@ -163,9 +167,20 @@ test('a coach opened straight from a chat card or a notification goes back there
   assert.match(CLIENT, /\? \{ role: e\.detail\.role, providerId: Number\(e\.detail\.coachId\), back: 'nav' \}/);
   const mk = between(MARKET, 'function BSMarketplaceScreen({', '\n}\n');
   assert.match(mk, /setOpenListing\(!!initialCoach\.listing\); setOpenViaNav\(initialCoach\.back === 'nav'\);/);
+  // An example coach (the Preview's two, from Home's goal) is the same jump: found in the example roster by
+  // its id, with no live listing to wait for, and its ← goes back to where the member was.
+  assert.match(CLIENT, /: \(typeof e\?\.detail\?\.role === 'string' && typeof e\?\.detail\?\.exampleId === 'string'\)\n\s+\? \{ role: e\.detail\.role, exampleId: e\.detail\.exampleId, back: 'nav' \}\n\s+: null\);/);
+  const deep = mk.slice(mk.indexOf('if (!initialCoach) return;'), mk.indexOf('}, [initialCoach, remoteCoaches]);'));
+  assert.ok(deep.indexOf("typeof initialCoach.exampleId === 'string'") < deep.indexOf('if (!remoteCoaches) return;'), 'an example coach waits for the live listings it is not in');
+  assert.match(deep, /const examples = initialCoach\.role === 'nutritionist' \? \(BSM_MARKETPLACE_COACHES\.Nutritionist \|\| \[\]\) : \(BSM_MARKETPLACE_COACHES\.Trainer \|\| \[\]\);\n\s+const found = examples\.find\(\(c\) => c\.id === initialCoach\.exampleId\);/);
+  // A signed-in account has no such coach: the roster's "your coach" badge never rides back in.
+  assert.match(deep, /const example = found && bsmSignedIn\(\) && \(found\.tag === 'YOUR COACH' \|\| found\.tag === 'YOUR NUTRITIONIST'\) \? \{ \.\.\.found, tag: undefined \} : found;/);
+  assert.match(deep, /if \(example\) \{ setOpen\(example\); setOpenNo\(null\); setOpenIntro\(false\); setOpenListing\(!!initialCoach\.listing\); setOpenViaNav\(initialCoach\.back === 'nav'\); setDeepMiss\(false\); \} else setDeepMiss\(true\);\n\s+if \(onCoachConsumed\) onCoachConsumed\(\);\n\s+return;/);
   assert.match(mk, /const closeOpen = \(\) => \{\n\s+const viaNav = openViaNav;\n\s+setOpen\(null\); setOpenNo\(null\); setOpenIntro\(false\); setOpenListing\(false\); setOpenViaNav\(false\);\n\s+if \(viaNav && window\.ShapeNav\?\.canPop\?\.\(\)\) window\.ShapeNav\.back\(\);\n\s+\};/);
-  // A Back to it keeps the way back.
-  assert.match(mk, /\.\.\.\(openViaNav \? \{ back: 'nav' \} : null\) \} : null;/);
+  // A Back to it keeps the way back, for a live coach and for an example one.
+  const loc = mk.slice(mk.indexOf('const openCoachLoc = '), mk.indexOf('useEffectBSM2(', mk.indexOf('const openCoachLoc = ')));
+  assert.equal((loc.match(/\.\.\.\(openViaNav \? \{ back: 'nav' \} : null\) \}\n/g) || []).length, 2);
+  assert.match(loc, /\n\s+: null;\n/);
 });
 
 // The audit's rest (2026-11-10, the second PR): a coach's client page, the cook and workout screens a jump
