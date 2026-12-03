@@ -1086,9 +1086,7 @@ test('Nora can be handed the analyser that did not exist when her booth opened',
   // station through `setStation`. Three files still have to agree, so all three are read and the
   // EVENT NAME IS DERIVED from the dispatcher rather than typed twice.
   const hostSrc = readFileSync(new URL('../public/newdesign/booth/noraBooth.mjs', import.meta.url), 'utf8');
-  const boothSrc = readFileSync(new URL('../public/newdesign/radio.jsx', import.meta.url), 'utf8');
   const hostAst = parse(hostSrc, { sourceType: 'module' });
-  const boothAst = parse(boothSrc, { sourceType: 'script', plugins: ['jsx'] });
 
   // 1. the booth can learn an analyser later at all, and reads whatever size it has
   const setter = collect(hostAst, (n) => n.type === 'FunctionDeclaration' && n.id && n.id.name === 'setStation');
@@ -1105,43 +1103,12 @@ test('Nora can be handed the analyser that did not exist when her booth opened',
   assert.equal(graphDispatch.length, 1, 'could not find the one dispatch that carries the graph');
   const channel = graphDispatch[0].arguments[0].value;
 
-  // 3. the booth listens on that same derived channel, and its handler hands the analyser on
-  const listeners = collect(boothAst, (n) => n.type === 'CallExpression'
-    && n.callee.type === 'MemberExpression' && n.callee.property.name === 'addEventListener'
-    && n.arguments[0] && n.arguments[0].type === 'StringLiteral' && n.arguments[0].value === channel);
-  assert.ok(listeners.length > 0, `the booth does not listen on ${channel}, the channel the instrument announces the graph on`);
-  // A named function resolves to its binding; a call to a named helper is followed ONE level,
-  // because the handler is `(e) => bindStation(e.detail)` and the hand-over lives in the helper.
-  const fnNamed = (name) => {
-    const decls = collect(boothAst, (n) => n.type === 'VariableDeclarator' && n.id.type === 'Identifier' && n.id.name === name && n.init);
-    if (!decls.length) return null;
-    let init = innermost(decls, `the binding ${name}`).init;
-    // React.useCallback(fn, deps) → fn
-    if (init.type === 'CallExpression' && init.arguments[0] && /Function/.test(init.arguments[0].type)) init = init.arguments[0];
-    return /Function/.test(init.type) ? init : null;
-  };
-  const resolveFn = (arg) => (!arg ? null : /Function/.test(arg.type) ? arg : arg.type === 'Identifier' ? fnNamed(arg.name) : null);
-  const handsOver = (fn) => {
-    if (!fn) return false;
-    const direct = collect(fn, (n) => n.type === 'CallExpression' && n.callee.type === 'MemberExpression' && n.callee.property.name === 'setStation');
-    if (direct.length) return true;
-    return collect(fn, (n) => calleeName(n)).some((c) => {
-      const f = fnNamed(calleeName(c));
-      return !!f && collect(f, (n) => n.type === 'CallExpression' && n.callee.type === 'MemberExpression' && n.callee.property.name === 'setStation').length > 0;
-    });
-  };
-  const handlers = listeners.map((l) => resolveFn(l.arguments[1]));
-  assert.ok(handlers.every(Boolean), 'a graph listener was registered with a handler this guard cannot resolve — it would pass without ever being read');
-  // ⚠ A CALL, NOT A MENTION: the hand-over has to HAPPEN in the handler's path.
-  assert.ok(handlers.some(handsOver), 'the booth hears the graph and never hands it to the booth — a graph built after she opened is lost');
+  assert.equal(channel, 'shape:radiograph');
 
-  // 4. ...and the graph is bound again once the booth is open, or one that arrived mid-download
-  //    was announced to a booth that did not exist yet.
-  const reopen = collect(boothAst, (n) => n.type === 'CallExpression' && n.callee.type === 'MemberExpression'
-    && n.callee.property.name === 'useEffect' && n.arguments[1] && n.arguments[1].type === 'ArrayExpression'
-    && n.arguments[1].elements.some((e) => e && e.type === 'Identifier' && e.name === 'state')
-    && handsOver(n.arguments[0]));
-  assert.ok(reopen.length > 0, 'nothing binds the graph when the booth reaches "open" — one that arrived while it loaded is lost');
+  // 3 and 4 held the Radio page to that channel: its booth component listened on it, handed the
+  // analyser to `setStation`, and bound the graph again once the booth was open. The page no longer
+  // mounts the booth (Club Shape left the website and the app, 2026-12-03), so there is no listener
+  // to hold; a page that mounts it again needs both back (git history has them).
 
   // 5. ...and a build that THROWS leaves nothing running (Codex, round 9). The renderer exists
   //    before the model loads, so a failed load must release it, context and all: browsers cap

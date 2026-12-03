@@ -554,6 +554,11 @@ function useRadioStation() {
   // the air), and it was never in it: on the website the label could not say her mix and the tour
   // never kept the music's count. It is this hook's own `nowPlaying`, so it is already null for a
   // simulated payload and for a poll that did not land: a tempo here is one the server sent.
+  //
+  // ⚠ NOTHING ON THIS PAGE READS IT NOW. The booth and Club Shape left the website and the app
+  // (owner, 2026-12-03: "remove club shape from website and app"); the booth's modules are still in
+  // public/newdesign/booth/, mounted by nothing, and this and `shape:radiograph` above are the two
+  // handoffs they would need again. They go with the booth if it is deleted.
   React.useEffect(() => {
     window.__shapeRadioState = { signedIn, configured, playing, nowPlaying };
     try { window.dispatchEvent(new CustomEvent("shape:radiostate", { detail: window.__shapeRadioState })); } catch (e) {}
@@ -1228,7 +1233,7 @@ function RadioInstrument() {
             </div>
 
             <div className="rd-strip" style={{ display: "flex", gap: 10, flex: "0 0 auto" }}>
-              {[["Live", null], ["Club Shape", "#club"], ["Shape Sets", "#sets"]].map(([label, href]) => (
+              {[["Live", null], ["Shape Sets", "#sets"]].map(([label, href]) => (
                 <a key={label} href={href || undefined}
                   style={{ ...eb, padding: "9px 13px", border: `1px solid ${href ? "rgba(238,243,240,0.18)" : RD_TEAL}`, color: href ? RD_CREAM50 : RD_TEAL, textDecoration: "none", clipPath: "polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%)" }}>
                   {label}

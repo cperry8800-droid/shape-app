@@ -20,26 +20,6 @@
   img{display:block;max-width:100%}
   ::selection{background:#34d6c5;color:#04110f}
 </style>
-<!-- ⚠ FOR NORA'S BOOTH, AND IT MUST PRECEDE EVERY MODULE SCRIPT — a document gets
-     one import map and it has to be parsed before the first import it serves.
-     ⚠ THESE TWO VERSIONS MUST EQUAL mobile-app/package.json's, AND THE BOOTH WAS DEAD
-     FOR WANT OF THAT. The booth (public/newdesign/booth/, noraStage.mjs before Phase 1)
-     is ONE set of modules compiled against TWO dependency pairs: Vite bundles it for the
-     app against mobile-app/node_modules, and this map resolves it for the web. A bump moved the app to three 0.185.1 / three-vrm 3.5.5
-     and left this map on 0.169.0 / 3.1.6 — so `VRMUtils.combineSkeletons`, added to
-     three-vrm AFTER 3.1.6 and called at noraStage.mjs:53, existed on the phone and
-     not here. load() threw a TypeError on every open, RadioNora's catch swallowed it,
-     and the page said "The booth could not start on this device" on every browser.
-     tests/nora-stage-version-parity.test.mjs now fails the build if they drift again. -->
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://esm.sh/three@0.186.1",
-    "three/addons/": "https://esm.sh/three@0.186.1/examples/jsm/",
-    "@pixiv/three-vrm": "https://esm.sh/@pixiv/three-vrm@3.5.5?deps=three@0.186.1"
-  }
-}
-</script>
 <script defer src="/consent-insights.js"></script></head><body>
 <script src="/newdesign/mobile-redirect.js"></script>
 <div id="root"></div>
@@ -50,18 +30,6 @@
      stale in silence. RdSetsComingUp in radio.jsx guards BOTH of this module's
      exports precisely because of that (#1772), which is the hazard, not the fix. -->
 <script type="module">import * as NS from "/newdesign/noraSets.mjs?v=85e91f8da4"; window.ShapeSetsLib = NS;</script>
-<!-- Nora's booth: the label and example-set rules, and the keeper that holds one booth while it is
-     hidden. Small and pure, so they load with the page; the booth itself (three.js and the scene,
-     megabytes) is imported by radio.jsx only when somebody opens it. Content-hashed like the rest. -->
-<script type="module">
-  import * as BS from "/newdesign/booth/noraBoothState.mjs?v=546f5c07e2";
-  import * as BK from "/newdesign/booth/noraBoothKeeper.mjs?v=673e8159eb";
-  window.ShapeBoothState = BS; window.ShapeBoothKeeper = BK;
-</script>
-<!-- Club Shape's rooms and the film that shows them (the pictures of the club, radio.jsx's
-     RadioClub). One small module with no imports, so the page loads it at once and under one
-     content hash; the stills themselves are fetched one at a time as a room is shown. -->
-<script type="module">import * as CV from "/newdesign/booth/clubViews.mjs?v=483ee74d15"; window.ShapeClubViews = CV;</script>
 <!-- ⚠ THE APP'S OWN MODULES, IMPORTED RATHER THAN PORTED. radioSignalField.mjs and
      radioTempo.mjs are the files iosAppBroadsheetRadio.jsx draws the Signal Field
      from; they are canonical here and the app imports them across the tree, so the

@@ -134,7 +134,7 @@ test('the crowd is lit where the beams land: pools at head height, in the beam\'
   assert.match(CLUB, /if \(avatars && avatars\.setPools\) avatars\.setPools\(pools\);/, 'the older avatar crowd has none');
 });
 
-test('the skyline is photographed: an atlas per tier, the same on the website and in the app, wired through both hosts', () => {
+test('the skyline is photographed: an atlas per tier, the same file for the website and for the app', () => {
   assert.equal(skylinePath(NORA_MODEL, 'high'), 'nora/skyline.webp');
   assert.equal(skylinePath(NORA_MODEL, 'low'), 'nora/skyline-lo.webp');
   assert.equal(skylinePath(null, 'high'), null);
@@ -145,8 +145,7 @@ test('the skyline is photographed: an atlas per tier, the same on the website an
     assert.equal(web.subarray(8, 12).toString('latin1'), 'WEBP');
     assert.ok(statSync(new URL('../public/nora/' + file, import.meta.url)).size < cap, `${file} over ${cap} bytes`);
   }
-  assert.match(read('public/newdesign/radio.jsx'), /skylineUrl: S\.noraAssetUrl\(S\.skylinePath\(S\.NORA_MODEL, tier\.quality\), "\/"\),/);
-  assert.match(read('mobile-app/src/broadsheet/iosAppBroadsheetRadio.jsx'), /skylineUrl: noraAssetUrl\(skylinePath\(NORA_MODEL, tier\.quality\), import\.meta\.env\.BASE_URL\),/);
+  // (the two pages no longer mount the booth (Club Shape left the website and the app, 2026-12-03), so there is no host wiring to hold.)
   assert.match(read('public/newdesign/booth/noraBooth.mjs'), /accent: CLUB_ACCENT, skylineUrl \}\);/);
   // the venue swaps the photographs in once loaded, and keeps the drawn windows if they never come
   assert.match(VENUE, /if \(skylineUrl && typeof Image !== 'undefined'\)/);

@@ -65,23 +65,20 @@ test('the Radio station\'s deck (option E, "the horizon"): one long key, the vot
   assert.doesNotMatch(deck, /volume/i);
 });
 
-test('the Radio page below the deck: magazine heads, hairline rows, the club\'s door ("update the rest of the radio page to match")', () => {
+test('the Radio page below the deck: magazine heads and hairline rows ("update the rest of the radio page to match")', () => {
   const below = between(RADIO, 'paddingBottom: 80 + 28 }}>', '@keyframes bs-blink');
-  // The club's door (owner, 2026-11-16: "improve the graphics and flow of club shape"): where Nora's
-  // square preview key and the 3D box under it were, one picture of the club from the street that
-  // opens the Club Shape screen. The 3D room is inside that screen now, so nothing below the deck
-  // toggles Nora or mounts the booth.
-  const door = between(below, '<button type="button" data-radio-club-door', '</button>');
-  assert.match(door, /onClick=\{\(\) => setShowClub\(true\)\}/);
-  assert.match(door, /aspectRatio: '16 \/ 9'/);
-  assert.match(door, /clubViewUrl\('arrival', \{ base: bsClubBase\(\), format: 'landscape', small: true \}\)/);
-  assert.match(door, /radio:club\.enter/);
-  assert.doesNotMatch(below, /toggleNora|<BSNoraBooth/, 'the booth is mounted on the Radio screen again, outside the club');
+  // The club's door stood here (one picture of the club from the street, opening the Club Shape
+  // screen with the 3D room inside it). Club Shape left the app and the website (owner, 2026-12-03:
+  // "remove club shape from website and app"), so nothing below the deck opens it, toggles Nora or
+  // mounts the booth.
+  assert.doesNotMatch(below, /data-radio-club-door|setShowClub|clubViewUrl|radio:club\./, 'the club\'s door is back below the deck');
+  assert.doesNotMatch(below, /toggleNora|<BSNoraBooth/, 'the booth is mounted on the Radio screen again');
   assert.doesNotMatch(below, /borderLeft: `3px solid \$\{TEAL\}`/, 'a teal spine is back below the deck');
   assert.doesNotMatch(below, /borderRadius: 10/);
-  // Each section opens on the magazine head: Club Shape, Channel, Shape Sets.
-  assert.equal((below.match(/<DarkSection /g) || []).length, 3);
-  assert.match(below, /<DarkSection title="Club Shape" /);
+  // Each section opens on the magazine head: Channel, Shape Sets.
+  assert.equal((below.match(/<DarkSection /g) || []).length, 2);
+  assert.doesNotMatch(below, /<DarkSection title="Club Shape" /);
+  assert.match(below, /<DarkSection title="Shape Sets" meta="Shape Radio" /);
   // Shape Sets is upright, as every head and title on the page.
   const sets = between(below, '<button data-radio-sets-row', '</button>');
   assert.doesNotMatch(sets, /fontStyle: 'italic'/);

@@ -49,7 +49,7 @@ test('first-hop imports are found', () => {
   // Both are imported directly by a mobile source with an explicit ../../../
   // specifier, so losing either means the walker stopped following plain
   // static imports.
-  for (const anchor of ['public/newdesign/booth/noraBoothState.mjs', 'src/lib/sentry-context.mjs']) {
+  for (const anchor of ['public/newdesign/noraSets.mjs', 'src/lib/sentry-context.mjs']) {
     assert.ok(
       inputs.includes(anchor),
       `${anchor} is imported directly by a mobile source but is missing from the derived set`,
@@ -70,17 +70,13 @@ test('TRANSITIVE imports are found, not just the first hop', () => {
       'Its absence means the deriver stopped following the graph past the first hop, so any ' +
       'change to a transitively-bundled module would skip the mobile build.',
   );
-  // And the deepest one: Nora's booth. Mobile reaches it through a DYNAMIC import (the radio
-  // screen loads noraBooth.mjs only when the booth opens), and the scene is several hops below
-  // that: mobile -> noraBooth.mjs -> club.mjs -> crowdAvatars.mjs. (Until Phase 1 this anchor was
-  // noraHologram.mjs, reached through the retired noraStage.mjs.) A change to the crowd that
-  // skipped the mobile build would ship a bundle whose club is whatever the last build drew.
-  for (const deep of ['public/newdesign/booth/noraBooth.mjs', 'public/newdesign/booth/club.mjs', 'public/newdesign/booth/crowdAvatars.mjs']) {
-    assert.ok(
-      inputs.includes(deep),
-      `${deep} is reached from mobile through the booth's dynamic import (mobile -> noraBooth.mjs -> club.mjs -> crowdAvatars.mjs) and is missing from the derived set`,
-    );
-  }
+  // The deepest chain was Nora's booth, reached through a DYNAMIC import (the radio screen loaded
+  // noraBooth.mjs only when the booth opened: mobile -> noraBooth.mjs -> club.mjs ->
+  // crowdAvatars.mjs). The app no longer mounts the booth (Club Shape left the website and the app,
+  // 2026-12-03), so none of it is an input of the mobile bundle now, and a change to it must not
+  // put a mobile build on the commit.
+  assert.deepEqual(inputs.filter((f) => f.startsWith('public/newdesign/booth/')), [],
+    'a booth module is an input of the mobile bundle again: if the app mounts the booth, restore the deep anchors this replaced (git history)');
 });
 
 test('every derived path actually exists', () => {

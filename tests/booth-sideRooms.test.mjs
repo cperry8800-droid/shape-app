@@ -189,22 +189,9 @@ test('the Lounge and Bar shots stand inside their rooms, aim into them, and have
   assert.ok(seen.has('lounge') && seen.has('bar'));
 });
 
-test('the website and the app each offer the two rooms as cameras, in every language', () => {
-  const web = read('public/newdesign/radio.jsx');
-  const app = read('mobile-app/src/broadsheet/iosAppBroadsheetRadio.jsx');
-  for (const [name, src, q] of [['website', web, '"'], ['app', app, "'"]]) {
-    for (const id of ['lounge', 'bar']) {
-      assert.ok(src.includes(`setCamera(${q}${id}${q})`), `${name}: a ${id} chip`);
-      assert.ok(src.includes(`aria-pressed={room === ${q}${id}${q}}`), `${name}: it shows when it is on`);
-    }
-    assert.ok(src.includes('aria-pressed={!free && !room}'), `${name}: Auto camera is off while a room is shown`);
-  }
-  assert.match(app, /tr\('radio:booth\.lounge', \{ defaultValue: 'Lounge' \}\)/);
-  assert.match(app, /tr\('radio:booth\.bar', \{ defaultValue: 'Bar' \}\)/);
-  for (const loc of ['de', 'en', 'es', 'fr', 'ha', 'id', 'it', 'pcm', 'pt-BR', 'ru', 'tr', 'uk', 'vi']) {
-    const cat = JSON.parse(readFileSync(`mobile-app/src/i18n/catalogs/${loc}/radio.json`, 'utf8'));
-    assert.ok(cat['booth.lounge'] && cat['booth.bar'], `${loc}: both strings`);
-  }
-  // the booth accepts any shot the director has, so the chips need nothing more from it
+test('the booth accepts any shot the director has, the two rooms among them', () => {
+  // The website and the app each offered the lounge and the bar as camera chips, in every language;
+  // the chips and their strings went with the booth's two mounts (Club Shape left the website and the
+  // app, 2026-12-03). What is the booth's own stays:
   assert.match(read('public/newdesign/booth/noraBooth.mjs'), /Object\.prototype\.hasOwnProperty\.call\(SHOTS, mode\)/);
 });

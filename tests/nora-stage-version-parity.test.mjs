@@ -44,40 +44,18 @@ const DEPS = { ...(PKG.dependencies || {}), ...(PKG.devDependencies || {}) };
 
 const VRM_MODULE = 'mobile-app/node_modules/@pixiv/three-vrm/lib/three-vrm.module.js';
 
-test('the Radio import map pins the same three / three-vrm the app installs', () => {
-  // The app's pins are the reference: that pair is what production traffic has been
-  // running through Vite, so it is the better-tested of the two.
-  const appThree = DEPS['three'];
-  const appVrm = DEPS['@pixiv/three-vrm'];
-  // ⚠ VACUITY: a package.json whose keys moved must FAIL here, not sail past with
-  // two undefineds that then "match" two undefineds below.
-  assert.match(String(appThree), /^\d+\.\d+\.\d+$/, 'mobile-app/package.json has no exact `three` pin');
-  assert.match(String(appVrm), /^\d+\.\d+\.\d+$/, 'mobile-app/package.json has no exact `@pixiv/three-vrm` pin');
-
-  const map = HTML.match(/<script type="importmap">([\s\S]*?)<\/script>/);
-  assert.ok(map, 'Radio.html has no import map — Nora’s booth cannot resolve three at all');
-  const imports = JSON.parse(map[1]).imports || {};
-
-  // ⚠ VACUITY: assert the three entries are PRESENT before asserting what they say,
-  // so a renamed/removed key fails rather than passing on an absent value.
-  for (const k of ['three', 'three/addons/', '@pixiv/three-vrm']) {
-    assert.ok(imports[k], `the import map lost its "${k}" entry`);
-  }
-
-  const three = imports['three'].match(/three@([\d.]+)/);
-  const addons = imports['three/addons/'].match(/three@([\d.]+)/);
-  const vrm = imports['@pixiv/three-vrm'].match(/three-vrm@([\d.]+)/);
-  const vrmDeps = imports['@pixiv/three-vrm'].match(/[?&]deps=three@([\d.]+)/);
-  assert.ok(three && addons && vrm && vrmDeps, 'an import-map URL no longer carries a readable version');
-
-  assert.equal(three[1], appThree,
-    `the import map pins three@${three[1]} while the app installs ${appThree} — noraBooth.mjs is compiled against both`);
-  assert.equal(addons[1], appThree,
-    `three/addons/ points at three@${addons[1]} while "three" points at ${appThree} — the addons would load against a different copy`);
-  assert.equal(vrm[1], appVrm,
-    `the import map pins three-vrm@${vrm[1]} while the app installs ${appVrm} — this is the exact drift that killed the booth`);
-  assert.equal(vrmDeps[1], appThree,
-    `three-vrm's ?deps= resolves three@${vrmDeps[1]}, not ${appThree} — three-vrm would bind a SECOND copy of three`);
+test('the Radio page carries no import map while nothing on it mounts the booth', () => {
+  // (b) above held the web's import map to the app's pins while the Radio page mounted the booth.
+  // Club Shape and its live 3D room left the website and the app (owner, 2026-12-03: "remove club
+  // shape from website and app"), and the map went with them: the page resolves no three at all.
+  // ⚠ A PAGE THAT MOUNTS THE BOOTH AGAIN NEEDS THE MAP BACK, AT THE APP'S PINS, and the parity
+  // test this one replaced with it (git history: "the Radio import map pins the same three /
+  // three-vrm the app installs"). Until then (a) below is the whole guard.
+  assert.doesNotMatch(HTML, /<script type="importmap">/, 'Radio.html has an import map again: restore the parity test with it');
+  assert.doesNotMatch(HTML, /newdesign\/booth\//, 'Radio.html loads a booth module again');
+  // The app still installs the pair the booth is compiled against, at exact pins.
+  assert.match(String(DEPS['three']), /^\d+\.\d+\.\d+$/, 'mobile-app/package.json has no exact `three` pin');
+  assert.match(String(DEPS['@pixiv/three-vrm']), /^\d+\.\d+\.\d+$/, 'mobile-app/package.json has no exact `@pixiv/three-vrm` pin');
 });
 
 test('every VRMUtils member the booth host calls exists in the installed three-vrm', async () => {
