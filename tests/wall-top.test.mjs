@@ -114,6 +114,74 @@ test('B on the Wall: the lens, the count with Hide, a card per person, then the 
   } finally { await r.done(); }
 });
 
+// What a browser would measure, stood in for (jsdom lays nothing out): the track is 300 wide, and its
+// chips need what `need` says for the size they are drawn at.
+async function withTrack(need, fn) {
+  const proto = dom.window.HTMLElement.prototype;
+  const isTrack = (el) => typeof el.hasAttribute === 'function' && el.hasAttribute('data-bs-wall-types');
+  Object.defineProperty(proto, 'clientWidth', { configurable: true, get() { return isTrack(this) ? 300 : 0; } });
+  Object.defineProperty(proto, 'scrollWidth', { configurable: true, get() { return isTrack(this) ? need(parseFloat(this.querySelector('button > span').style.fontSize), this) : 0; } });
+  try { await fn(); } finally { delete proto.clientWidth; delete proto.scrollWidth; }
+}
+const SIX = [...TYPES, ['nutrition', 'Nutrition'], ['milestones', 'Milestones']];
+
+test('the types never scroll sideways: one line at the largest size that fits, else two even rows', async () => {
+  // Owner, 2026-12-03, of the six chips running off the track's right edge: "these need to fit on one
+  // line or need to eliminate side scrolling on chat page".
+  assert.deepEqual(TOP.BS_WALL_TYPE_SIZES, [13.5, 12.75, 12]);
+  const track = SRC.slice(SRC.indexOf('function BSWallTypeTrack'), SRC.indexOf('// ── The top of the Wall'));
+  assert.doesNotMatch(track, /overflowX|data-bswt-scroll/, 'the types scroll sideways again');
+  const draw = async (need, types = SIX) => {
+    let out = null;
+    await withTrack(need, async () => {
+      const r = await render(React.createElement(TOP.BSWallTop, props({ types }).p));
+      try {
+        const nav = r.host.querySelector('nav[data-bs-wall-types]');
+        const pills = [...nav.querySelectorAll('button > span')];
+        out = { fit: nav.getAttribute('data-bs-wall-types-fit'), overflow: nav.style.overflow, display: nav.style.display, cols: nav.style.gridTemplateColumns,
+          sizes: [...new Set(pills.map((s) => s.style.fontSize))], wraps: [...new Set(pills.map((s) => s.style.whiteSpace))],
+          grow: [...new Set([...nav.querySelectorAll('button')].map((b) => b.style.flex))], targets: [...nav.querySelectorAll('button')].every(target) };
+      } finally { await r.done(); }
+    });
+    return out;
+  };
+  // They fit as drawn: one line, the chips sharing it, at the largest size.
+  assert.deepEqual(await draw(() => 300), { fit: 'line', overflow: 'hidden', display: 'flex', cols: '', sizes: ['13.5px'], wraps: ['nowrap'], grow: ['1 0 auto'], targets: true });
+  // Too long at the largest: a size down, and down again, still one line.
+  assert.deepEqual((await draw((px) => (px > 12.75 ? 340 : 300))).sizes, ['12.75px']);
+  const smallest = await draw((px) => (px > 12 ? 340 : 300));
+  assert.deepEqual([smallest.fit, smallest.sizes], ['line', ['12px']]);
+  // Too long at every size (a long language on a narrow phone): two even rows, the words wrapping inside
+  // a chip before anything is cut, each chip still a full target. Never a scroller.
+  assert.deepEqual(await draw(() => 400), { fit: 'rows', overflow: 'hidden', display: 'grid', cols: 'repeat(3, minmax(0, 1fr))', sizes: ['12.75px'], wraps: ['normal'], grow: [''], targets: true });
+  assert.equal((await draw(() => 400, TYPES)).cols, 'repeat(2, minmax(0, 1fr))');
+  // What fits is measured again when the words change (another language): the rows are not kept. And
+  // the type shown is bolder, so picking one is measured too; a size steps down, never back up, so the
+  // chips do not change size back and forth as one is picked.
+  const mount = async (fn) => {
+    const host = dom.window.document.createElement('div');
+    const saved = { window: globalThis.window, document: globalThis.document };
+    globalThis.window = dom.window; globalThis.document = dom.window.document; globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+    dom.window.useBS = () => DARK;
+    dom.window.document.body.appendChild(host);
+    const root = ReactDOMClient.createRoot(host);
+    const show = async (over) => { await React.act(async () => { root.render(React.createElement(TOP.BSWallTop, props(over).p)); }); return host.querySelector('nav[data-bs-wall-types]'); };
+    try { await fn(show); } finally { await React.act(async () => { root.unmount(); }); host.remove(); Object.assign(globalThis, saved); }
+  };
+  await withTrack((px, nav) => (nav.textContent.includes('Kilometre') ? 400 : 300), () => mount(async (show) => {
+    const long = SIX.map(([k, l]) => (k === 'milestones' ? [k, 'Kilometre taşları'] : [k, l]));
+    assert.equal((await show({ types: long })).getAttribute('data-bs-wall-types-fit'), 'rows');
+    assert.equal((await show({ types: SIX })).getAttribute('data-bs-wall-types-fit'), 'line', 'the rows outlived the long words');
+  }));
+  const shownIs = (nav, word) => nav.querySelector('[aria-pressed="true"]').textContent === word;
+  await withTrack((px, nav) => (shownIs(nav, 'Milestones') && px > 12.75 ? 302 : 300), () => mount(async (show) => {
+    const size = (nav) => nav.querySelector('button > span').style.fontSize;
+    assert.equal(size(await show({ types: SIX, type: 'all' })), '13.5px');
+    assert.equal(size(await show({ types: SIX, type: 'milestones' })), '12.75px', 'the bolder word ran off the track');
+    assert.equal(size(await show({ types: SIX, type: 'all' })), '12.75px', 'the chips changed size back');
+  }));
+});
+
 test('B: colour is a signal only, the cards and the track the paper\'s own, on both papers', async () => {
   for (const theme of [DARK, LIGHT]) {
     const { p } = props();

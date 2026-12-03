@@ -674,6 +674,19 @@ function buildChecklist(config: ConfigGroup[], mobileBuild = false): ChecklistSe
       ],
     },
     {
+      section: 'Chat\'s activity filter no longer scrolls sideways: its six chips share one line, or stand in two even rows where a language\'s words are too long. No migration',
+      items: [
+        { label: 'Owner, 2026-12-03, with a picture of the Wall\'s filter cut off after "Mil": "also these need to fit on one line or need to eliminate side scrolling on chat page"', status: 'done' },
+        { label: 'Found: the track (BSWallTop.jsx BSWallTypeTrack) drew All, Workouts, Runs, PRs, Nutrition and Milestones at 13.5px with 14px of padding a side in a row that scrolled. In English they needed 448px and the track is 364px wide on a 390px iPhone (324px in the framed preview at /m/), so Milestones was always off the edge', status: 'done' },
+        { label: 'Now: the chips share the line and fill it, at the largest of 13.5, 12.75 and 12px at which they fit, measured on the track itself and again when the fonts land, the width changes or the language does. Where the words are too long at 12px, the chips stand in two even rows of three and a long word wraps inside its chip, so nothing is cut. The track has no scroller in either case. Each chip is still 44px tall; the lit teal pill is unchanged', status: 'done' },
+        { label: 'Seen in Chromium on the app\'s dev server, full screen at 360, 375, 390 and 430px and in the framed preview: English is one line at each (12px at 360 and in the frame, 12.75 at 375, 13.5 from 390). All 13 languages at 390 and 360px: none scrolls and no word is cut. At 390px nine are one line and Hausa, Russian, Turkish and Ukrainian are two rows; at 360px German, Spanish, Italian and Vietnamese join them', status: 'done' },
+        { label: 'Checked: tests/wall-top.test.mjs (a new test stands in for the browser\'s measure: one line at each size, then two rows, and the rows are dropped when the words get shorter) and tests/chat-header-magazine.test.mjs; 49 of 49 across those two, wall-story and broadsheet-online-rail-pref', status: 'done' },
+        { label: 'Not checked: a phone or the installed app, a light paper, and the largest text size in Settings (the measure reads the zoomed widths, so it should step down a size or go to two rows sooner)', status: 'pending' },
+        { label: 'Left as it was: the row of people online above the filter still scrolls sideways (it holds as many cards as there are people)', status: 'pending' },
+        { label: 'OWNER: open the app, Chat, and look at the filter under the people online: all six on one line, nothing to drag', status: 'manual' },
+      ],
+    },
+    {
       section: 'Club Shape is off the website and the app: its section of the Radio page, its screen in the app, their doors, the pictures, the tour and the live 3D room, and its name in Shape Sets\' copy. No migration',
       items: [
         { label: 'Owner, 2026-12-03, with a picture of the app\'s Club Shape screen: "remove club shape from website and app"', status: 'done' },

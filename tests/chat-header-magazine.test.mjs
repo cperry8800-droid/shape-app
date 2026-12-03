@@ -89,7 +89,7 @@ test('the rail and the Wall\'s faces keep the faceted shape in the magazine\'s f
 
 test('no section strip and no role tabs: the title is the switch, on the Wall\'s 12px edge', () => {
   // The Wall's type chips keep the cards' 12px gutter (BSWallTop draws them; tests/wall-top.test.mjs).
-  assert.match(WALL_TOP, /<nav data-bs-wall-types="" data-bswt-scroll="" aria-label=\{typesLabel\}/);
+  assert.match(WALL_TOP, /<nav ref=\{navRef\} data-bs-wall-types="" data-bs-wall-types-fit=\{rows \? 'rows' : 'line'\} aria-label=\{typesLabel\}/);
   assert.match(WALL_TOP, /margin: '0 12px'/);
   // Owner, 2026-10-26: "go with B". The Feed / Team / Channels strip and the Wall / Client / Community
   // tabs are gone; where the strip stood is the gap under the rail and the auto-hide's anchor.
