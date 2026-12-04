@@ -9,7 +9,7 @@ const row = (items, startX = 0) => { let x = startX, tall = 0; for (const [name,
 const note = (id, text, maxW) => { notes[id] = { x: 0, y: y - NOTE, text, kind: 'title1', maxW }; };
 
 note('t0', 'Start here: the flow, then sign-up and log in', 6000);
-let tall = row([['Flow', 1910, 'Start here · The flow: who sees what'], ['Join', 900, 'Sign-up 1 · Join free, the member'], ['Apply', 1010, 'Sign-up 2 · Apply to coach'], ['Login', 800, 'Sign-up 3 · Log in']]);
+let tall = row([['Flow', 1980, 'Start here · The flow: who sees what'], ['Join', 900, 'Sign-up 1 · Join free, the member'], ['Apply', 1010, 'Sign-up 2 · Apply to coach'], ['Login', 800, 'Sign-up 3 · Log in']]);
 y += tall + ROWGAP + NOTE;
 note('t1', 'Shape Coach Board: click-through preview with example data', 4480);
 tall = row([['Main', 1200, '1 · The Board (website)'], ['Light', 1200, '2 · The Board, light'], ['Quiet', 1200, '3 · A quiet week, close to today']]);
@@ -22,6 +22,9 @@ tall = row([['Compare', 1200, '10 · Compare two coaches'], ['Calendar', 1250, '
 y += tall + ROWGAP + NOTE;
 note('t4', 'New: leaderboard, challenges, watchlist, and what a coach would earn', 6000);
 tall = row([['Leaderboard', 1260, '13 · Leaderboard'], ['Challenges', 1180, '14 · Challenges'], ['Watchlist', 940, '15 · Watchlist'], ['Earn', 1020, '16 · Coach on Shape: what you would earn']]);
+y += tall + ROWGAP + NOTE;
+note('t5', 'The member’s own pages in the new look: calm, the one thing to do first', 6000);
+tall = row([['MyToday', 1130, '17 · Member: Today'], ['MyWorkouts', 1260, '18 · Member: Workouts'], ['MyNutrition', 1080, '19 · Member: Nutrition'], ['MyProgress', 1280, '20 · Member: Progress'], ['MyTeam', 1000, '21 · Member: Team'], ['MyScore', 1180, '22 · Member: Score']]);
 y += tall + ROWGAP + NOTE;
 note('t3', 'The app: one phone you tap through, shown opened on eight screens', 3680);
 const phones = [['Phone', '5 · The app (start here)'], ['AppProfile', '5b · App: a coach’s page'], ['AppLeaderboard', '5c · App: leaderboard'], ['AppChallenges', '5d · App: challenges'], ['AppCompare', '5e · App: compare'], ['AppCalendar', '5f · App: calendar'], ['AppDash', '5g · App, coach side: Today'], ['AppMyPage', '5h · App, coach side: Make it yours']];

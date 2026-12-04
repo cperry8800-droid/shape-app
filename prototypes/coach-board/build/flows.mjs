@@ -161,4 +161,51 @@ console.log('flows ok');
   assert.equal(v.sources.reduce((s, b) => s + parseInt(b.v, 10), 0), 38); assert.equal(v.rank, '5');
   assert.equal(4080 - 612 + 1992, 5460); assert.equal(Math.round(4080 * 0.15), 612); assert.equal(Math.round(4 * 180 * 0.85), 612); assert.equal(380 - Math.round(22 * 10 * 0.15), 347); assert.equal(Math.round(8 * 180 * 0.85), 1224);
 }
+// The member's pages: Jo's numbers agree across them, and each page's buttons do what they say.
+{
+  const sum = (list) => list.reduce((x, y) => x + y, 0);
+  const a = load('MyToday'); let v = a.v();
+  assert.equal(v.mealsLine, '2 of 4 meals logged'); assert.equal(v.kcalLine, '950 kcal left today'); assert.equal(v.meters[1].v, '82 of 140 g'); assert.equal(v.mealDays, '4');
+  assert.equal(v.rows.filter((r) => r.isMeal).length, 4); assert.equal(v.rows.filter((r) => r.isNow).length, 1); assert.equal(v.rows.filter((r) => r.isWork).length, 1);
+  v.rows[3].log(); v = a.v(); assert.equal(v.kcalLine, '640 kcal left today'); assert.equal(v.mealsLine, '3 of 4 meals logged'); assert.equal(v.rows[3].label, '✓ Logged');
+  v.rows[5].log(); v = a.v(); assert.equal(v.kcalLine, 'Today’s meals are all logged'); assert.equal(v.mealDays, '5'); assert.equal(v.meters[0].w, '100%');
+  assert.equal(v.waterText, '1.5 of 2.5 L'); v.add250(); v = a.v(); assert.equal(v.waterText, '1.75 of 2.5 L'); v.add250(); v = a.v(); v.undo(); v = a.v(); assert.equal(v.waterText, '1.75 of 2.5 L');
+  assert.equal(v.spark.split(' ').length, 12);
+
+  const n = load('MyNutrition'); let w = n.v();
+  assert.equal(w.kcalLine, '950 kcal left today'); assert.equal(w.notToday, false); assert.ok(w.meals.every((m) => m.canLog && !m.fixed));
+  assert.deepEqual(w.meals.map((m) => m.slot + ' · ' + m.title), a.v().rows.filter((r) => r.isMeal).map((r) => r.title));
+  assert.equal(w.days[4].kcal, '2,150'); assert.equal(w.days[4].dow, 'Today'); assert.equal(w.days.filter((d) => d.dot !== 'transparent').length, 4);
+  w.meals[0].swap(); w = n.v(); assert.equal(w.meals[0].title, 'Eggs on sourdough with spinach'); assert.equal(w.meals[0].note, 'Swapped. Rae approved this one.'); assert.equal(w.days[4].kcal, '2,140'); assert.equal(w.meters[0].v, '1,190 of 2,140');
+  w.meals[0].swap(); w = n.v(); w.meals[0].swap(); w = n.v(); assert.equal(w.meals[0].title, 'Greek yogurt, oats and berries'); assert.equal(w.meals[0].note, '');
+  w.days[5].pick(); w = n.v(); assert.equal(w.notToday, true); assert.ok(w.meals.every((m) => !m.canLog && m.fixed && m.label === 'Planned')); assert.ok(w.kcalLine.startsWith('Sat’s plan')); assert.equal(w.mealsLine, '0 of 4 meals logged');
+  w.days[1].pick(); w = n.v(); assert.equal(w.kcalLine, 'Tue was logged in full'); assert.ok(w.meals.every((m) => m.label === '✓ Logged')); assert.equal(w.meters[0].w, '100%');
+  w.toToday(); w = n.v(); assert.equal(w.notToday, false);
+
+  const k = load('MyWorkouts'); let x = k.v();
+  assert.equal(x.moves.length, 5); assert.equal(x.w5.open, true); assert.equal(x.w4.open, false); assert.equal(x.w5.days.filter((d) => d.status === 'Done').length, 2);
+  assert.equal(sum([4, 3, 4, 4, 4, 4, 4, 4, 4, 3, 4].slice(-6)), 23); assert.equal(Math.round((23 / 24) * 100), 96); assert.equal(x.bars.length, 12);
+  x.w4.toggle(); x = k.v(); assert.equal(x.w4.open, true); assert.equal(x.w5.open, false); x.w4.toggle(); x = k.v(); assert.equal(x.w4.open, false); assert.equal(x.w5.open, false);
+
+  const p = load('MyProgress'); let y = p.v();
+  assert.equal(y.big, '110 kg'); assert.equal(y.line.split(' ').length, 12); assert.equal(y.open, true); assert.equal(y.sent, false); assert.equal(Math.round(100 * (1 + 3 / 30)), 110);
+  y.tabs[4].pick(); y = p.v(); assert.equal(y.big, '68.2 kg'); assert.ok(y.note.startsWith('No verdict')); y.wins[2].pick(); y = p.v(); assert.equal(y.fromLabel, 'Nine months ago');
+  y.ratings[2].up(); y = p.v(); assert.equal(y.ratings[2].v, '7'); for (let i = 0; i < 12; i++) { y.ratings[2].down(); y = p.v(); } assert.equal(y.ratings[2].v, '1');
+  y.send(); y = p.v(); assert.equal(y.sent, true); assert.equal(y.open, false);
+
+  const t = load('MyTeam'); let z = t.v();
+  assert.equal(z.maya.stats[1].v, '5'); assert.equal(z.maya.stats[2].v, '96%'); assert.equal(z.maya.picking, false); assert.equal(z.maya.hasReq, false); assert.ok(z.maya.slots.length >= 3 && z.rae.slots.length >= 3);
+  z.maya.book(); z = t.v(); assert.equal(z.maya.picking, true); assert.equal(z.rae.picking, false); assert.equal(z.maya.bookLabel, 'Close');
+  const slot = z.maya.slots[1].t; z.maya.slots[1].pick(); z = t.v(); assert.equal(z.maya.picking, false); assert.equal(z.maya.hasReq, true); assert.ok(z.maya.reqText.includes(slot) && z.maya.reqText.includes('2 h')); assert.equal(z.rae.hasReq, false);
+  assert.equal(z.ch.w, '64%'); assert.equal(z.watch.length, 2);
+
+  const c = load('MyScore'); let q = c.v();
+  assert.equal(sum(q.parts.map((b) => Number(b.v.replace(',', '')))), 2340); assert.equal(sum(q.ledger.map((e) => Number(e.v))), 31); assert.equal(q.chartGain, '+355 points');
+  assert.equal(q.ladder.filter((l) => l.state === 'You are here').length, 1); assert.equal(q.ladder[2].state, 'You are here'); assert.equal(q.ladder[3].state, '2,660 to go'); assert.equal(Math.round(((2340 - 2000) / 3000) * 100), 11);
+  assert.equal(q.standing[0].name, 'Jo R. · you'); assert.equal(q.standing[0].v, '+31');
+  q.scopes[2].pick(); q = c.v(); assert.equal(q.standing[4].rank, '212'); assert.equal(q.standing[3].v, '');
+  q.wins[2].pick(); q = c.v(); assert.equal(q.chartGain, '+2,340 points'); q.wins[0].pick(); q = c.v(); assert.equal(q.line.split(' ').length, 5);
+  q.accept(); q = c.v(); assert.equal(q.acceptLabel, '✓ Accepted');
+}
+console.log('member pages ok');
 console.log('flow pages ok');
