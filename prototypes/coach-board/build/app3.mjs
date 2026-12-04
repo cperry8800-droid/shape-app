@@ -372,10 +372,10 @@ export const LOGIC3 = `
       ['rae', 'Rae Lindqvist', 'Performance plate · $140 a month', 'Since June · renews Dec 9 · meal days 4 of 7', '3,120', 0, 'rank 6'],
     ].map(([id, name, plan, meta, score, d, rank]) => ({ ini: inits(name), name, plan, meta, score, mv: (d ? '▲ ' + d + ' · ' : '') + rank, tone: d ? T : G, open: go('coach', { coach: id }) }));
     const mw = { days: [['Mon', 30, 'done'], ['Tue', 1, 'rest'], ['Wed', 2, 'done'], ['Thu', 3, 'rest'], ['Fri', 4, 'today'], ['Sat', 5, 'next'], ['Sun', 6, 'rest']].map(([dow, day, s]) => ({ dow, day: String(day), mark: s === 'done' ? '✓' : s === 'today' ? '●' : s === 'next' ? '○' : '–', tone: s === 'rest' ? G : T, ink: s === 'today' ? T : G, bd: s === 'today' ? T : R, bg: s === 'today' ? 'var(--wash)' : 'transparent' })) };
-    const LIFTS = [['squat', 'Squat', 110, 2, 'Progressing', 'New best on Monday', '100 × 3'], ['deadlift', 'Deadlift', 135, 1, 'Progressing', 'Up a little each week', '120 × 4'], ['bench', 'Bench', 66, 0, 'Holding', 'Steady for three weeks', '57.5 × 5'], ['press', 'Press', 41, 1, 'Building', 'Early days on this lift', '35 × 5']];
+    const LIFTS = [['squat', 'Squat', 110, 2, 'Progressing', 'New best on Monday, from 97.5 × 3', '100 × 3'], ['deadlift', 'Deadlift', 135, 1, 'Progressing', 'Best set three weeks ago', '122.5 × 3'], ['bench', 'Bench', 66, 0, 'Holding', 'Best set five weeks ago', '60 × 3'], ['press', 'Press', 41, 1, 'Building', 'Best set seven weeks ago', '37.5 × 3']];
     const liftId = LIFTS.some((l) => l[0] === st.lift) ? st.lift : 'squat';
     const L = LIFTS.find((l) => l[0] === liftId);
-    const liftSeries = (() => { const r = rng(seed(L[0] + 'rm')); const out = new Array(12); let v = L[2]; out[11] = v; v -= L[3]; for (let i = 10; i >= 0; i--) { out[i] = Math.round(v * 2) / 2; v -= L[3] ? 0.3 + r() * 1.1 : r() * 0.5; } return out; })();
+    const liftSeries = liftId === 'squat' ? [101, 102, 102, 103, 104, 104, 105, 106, 107, 107, 108, 110] : (() => { const r = rng(seed(L[0] + 'rm')); const out = new Array(12); let v = L[2]; out[11] = v; v -= L[3]; for (let i = 10; i >= 0; i--) { out[i] = Math.round(v * 2) / 2; v -= L[3] ? 0.3 + r() * 1.1 : r() * 0.5; } return out; })();
     const lc = chartOf(liftSeries, 'ltf', [['1m', '1M', (v) => v.slice(7), '4 weeks ago', 'Change a week'], ['3m', '3M', (v) => v, '12 weeks ago', 'Change a week']], ' kg');
     const mt = {
       lifts: LIFTS.map(([id, label, v, d]) => Object.assign({ sym: label.toUpperCase(), v: v + ' kg', bd: id === liftId ? T : R, pick: () => set({ lift: id }) }, up(d))),
@@ -392,7 +392,7 @@ export const LOGIC3 = `
       big: (snack ? '3' : '2') + ' / 4', mv: snack ? 'filled · dinner is next' : 'filled · snack is next',
       left: fmt(2150 - ate), eaten: fmt(ate), protein: String(snack ? 92 : 82),
       stats: [['Target', '2,150', I], ['Filled', fmt(ate), T], ['Left', fmt(2150 - ate), I], ['Meal days', '4 of 7', I]].map(([k, v, tn]) => ({ k, v, tone: tn })),
-      book: [book('kcal', ate, 2150, ''), book('Protein', snack ? 92 : 82, 140, ' g'), book('Carbs', snack ? 178 : 140, 250, ' g'), book('Fat', snack ? 50 : 38, 70, ' g')],
+      book: [book('kcal', ate, 2150, ''), book('Protein', snack ? 92 : 82, 140, ' g'), book('Carbs', snack ? 178 : 140, 240, ' g'), book('Fat', snack ? 46 : 34, 70, ' g')],
       kicker: snack ? 'Filled · 4:30 pm · next: dinner 8:00 pm' : 'Next order · snack · 4:30 pm · 310 kcal',
       sub: snack ? 'Salmon, potatoes and broccoli · prepped' : 'Banana and peanut butter toast',
       log: () => set({ snack: !snack }), logLabel: snack ? 'Undo' : 'Log it →', logBg: snack ? 'var(--wash)' : T, logInk: snack ? T : '#04211e',
@@ -405,7 +405,7 @@ export const LOGIC3 = `
       tabs: [['pos', 'Positions'], ['ledger', 'Ledger'], ['stake', 'Stake']].map(([id, label]) => chip(label, id === meTab, () => set({ meTab: id }))),
       is: { pos: meTab === 'pos', ledger: meTab === 'ledger', stake: meTab === 'stake' },
       stake: [kv('Workouts', '2 of 3'), kv('Habits', '2 of 5'), kv('Weekly check-in', 'Due'), kv('If you make it', '+20 pts')],
-      accept: () => set({ accepted: !st.accepted }), acceptLabel: st.accepted ? '✓ Accepted for next week' : 'Accept the 25', acceptTone: st.accepted ? T : I, acceptBd: st.accepted ? T : R,
+      accept: () => set({ accepted: !st.accepted }), acceptLabel: st.accepted ? '✓ Accepted for next week' : 'Accept at 25 pts', acceptTone: st.accepted ? T : I, acceptBd: st.accepted ? T : R,
     };
 
     // ── Chat: the places, the Wall, Team threads, and the thread with Maya ──
