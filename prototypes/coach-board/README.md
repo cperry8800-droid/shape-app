@@ -18,6 +18,8 @@ not approved yet; no product code is written until the owner approves a design d
 - `build/app2.mjs` the phone's ways in (first open, create account, the first questions, sign in,
   apply to coach, review, getting listed) and the coach's Clients and Business; `app.mjs` pastes
   its markup and logic in.
+- `build/app3.mjs` the member's own tabs on the phone (Home, Train, Eat, Me), for Jo Rivera, who is
+  "Jo R." in Maya's client list. The Board's skin without its trading behaviour.
 - `build/app.mjs` the phone: ONE artboard with every app screen in it (state is shared), built
   once per start screen by `app(start, name)`. `SCREENS` lists the screens; the logic returns
   `is`, one flag per screen.
@@ -32,10 +34,10 @@ not approved yet; no product code is written until the owner approves a design d
 ## Run
 
 ```bash
-cd prototypes/coach-board/build && node build.mjs && node check.mjs Main Light Quiet Coaches Profile ProfileNew Dashboard Customize Compare Calendar Program Leaderboard Challenges Watchlist Earn Flow Join Apply Login Clients Business Phone AppProfile AppCompare AppCalendar AppLeaderboard AppChallenges AppDash AppMyPage AppWelcome AppJoin AppQuestions AppLogin AppCoachDoor AppApply AppReview AppReady AppClients AppBusiness && node flows.mjs && node canvas.mjs
+cd prototypes/coach-board/build && node build.mjs && node check.mjs Main Light Quiet Coaches Profile ProfileNew Dashboard Customize Compare Calendar Program Leaderboard Challenges Watchlist Earn Flow Join Apply Login Clients Business Phone AppProfile AppCompare AppCalendar AppLeaderboard AppChallenges AppDash AppMyPage AppWelcome AppJoin AppQuestions AppLogin AppCoachDoor AppApply AppReview AppReady AppClients AppBusiness AppHome AppTrain AppEat AppMe && node flows.mjs && node canvas.mjs
 ```
 
-Every artboard must print `ok`, and `flows.mjs` must end with `app ways in ok`. A new artboard
+Every artboard must print `ok`, and `flows.mjs` must end with `member tabs ok`. A new artboard
 goes in `build.mjs`, in the `check.mjs` list above, and in `canvas.mjs`.
 
 ## Publish

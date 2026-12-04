@@ -1,9 +1,10 @@
 // The app: one phone, every screen, one state. The coach you pick, who you watch, what you
 // booked and how the coach set up their page carry from screen to screen.
 import { page, PHONE_CSS, LIB } from './lib.mjs';
+import { SCREENS3, LOGIC3, RETURN3, more3 } from './app3.mjs';
 import { SCREENS2, CSS2, PRE2, LOGIC2, RETURN2, more } from './app2.mjs';
 
-export const SCREENS = ['board', 'coaches', 'coach', 'book', 'program', 'leaderboard', 'challenges', 'compare', 'calendar', 'watch', 'dash', 'mypage'].concat(SCREENS2);
+export const SCREENS = ['board', 'coaches', 'coach', 'book', 'program', 'leaderboard', 'challenges', 'compare', 'calendar', 'watch', 'dash', 'mypage'].concat(SCREENS2, SCREENS3);
 
 const IMG = {
   maya: '/_blob/cb080c4294d7003fe30d4b82c959c7cf',
@@ -37,14 +38,15 @@ ${AREA.map(([id, label]) => `<button class="c" onClick="{{nav.${id}}}"${id === a
 </nav>`;
 
 const TAB_ON = ' style="color: var(--teal); box-shadow: inset 0 2px 0 var(--teal)"';
-const memberTabs = `<nav aria-label="Shape" class="tb">
-<button aria-disabled="true">Home</button>
-<button aria-disabled="true">Train</button>
-<button aria-disabled="true">Eat</button>
-<button onClick="{{nav.board}}"${TAB_ON}>Coaches</button>
+const mTabs = (active) => `<nav aria-label="Shape" class="tb">
+<button onClick="{{nav.home}}"${active === 'home' ? TAB_ON : ''}>Home</button>
+<button onClick="{{nav.train}}"${active === 'train' ? TAB_ON : ''}>Train</button>
+<button onClick="{{nav.eat}}"${active === 'eat' ? TAB_ON : ''}>Eat</button>
+<button onClick="{{nav.board}}"${active === 'coaches' ? TAB_ON : ''}>Coaches</button>
 <button aria-disabled="true">Chat</button>
-<button aria-disabled="true">Me</button>
+<button onClick="{{nav.me}}"${active === 'me' ? TAB_ON : ''}>Me</button>
 </nav>`;
+const memberTabs = mTabs('coaches');
 const coachTabs = (active) => `<nav aria-label="Shape for coaches" class="tb">
 <button onClick="{{nav.dash}}"${active === 'today' ? TAB_ON : ''}>Today</button>
 <button onClick="{{nav.clients}}"${active === 'clients' ? TAB_ON : ''}>Clients</button>
@@ -597,7 +599,7 @@ ${EXAMPLE}
 </div>
 ${memberTabs}`;
 
-const MARKUP = Object.assign({ board, coaches, coach, book, program, leaderboard, challenges, compare, calendar, watch, dash, mypage }, more({ IF, FOR, title, backBar, CHIPS, SECTION, NOTE, EXAMPLE, KV, AVATAR, coachTabs }));
+const MARKUP = Object.assign({ board, coaches, coach, book, program, leaderboard, challenges, compare, calendar, watch, dash, mypage }, more({ IF, FOR, title, backBar, CHIPS, SECTION, NOTE, EXAMPLE, KV, AVATAR, coachTabs }), more3({ IF, FOR, CHIPS, NOTE, EXAMPLE, KV, AVATAR, mTabs }));
 
 const LOGIC = `${LIB}
     const set = (o) => this.setState(o);
@@ -606,11 +608,11 @@ const LOGIC = `${LIB}
     const go = (to, extra) => () => set(Object.assign({ scr: to, hist: hist.concat([scr]) }, extra || {}));
     const top = (to) => () => set({ scr: to, hist: [] });
     // Where Back goes when a screen is the one the phone opened on.
-    const HOME = { dash: 'dash', mypage: 'dash', clients: 'dash', client: 'clients', addclient: 'clients', business: 'mypage', ready: 'dash', welcome: 'welcome', join1: 'welcome', join2: 'join1', inbox: 'join2', intent: 'intent', coaching: 'intent', health: 'coaching', login: 'welcome', coachdoor: 'join1', apply: 'coachdoor', sent: 'welcome' };
+    const HOME = { dash: 'dash', mypage: 'dash', clients: 'dash', client: 'clients', addclient: 'clients', business: 'mypage', ready: 'dash', home: 'home', train: 'train', eat: 'eat', me: 'me', welcome: 'welcome', join1: 'welcome', join2: 'join1', inbox: 'join2', intent: 'intent', coaching: 'intent', health: 'coaching', login: 'welcome', coachdoor: 'join1', apply: 'coachdoor', sent: 'welcome' };
     const back = () => { if (scr === 'apply' && st.ap > 0) { set({ ap: st.ap - 1 }); return; } const h = hist.slice(); const to = h.length ? h.pop() : HOME[scr] || 'board'; set({ scr: to, hist: h }); };
     const is = {};
     /*SCREENS*/.forEach((k) => { is[k] = scr === k; });
-    const nav = { board: top('board'), coaches: top('coaches'), leaderboard: top('leaderboard'), challenges: top('challenges'), compare: top('compare'), calendar: top('calendar'), watch: top('watch'), dash: top('dash'), mypage: () => set({ scr: 'mypage', hist: ['dash'] }), clients: top('clients'), business: () => set({ scr: 'business', hist: ['dash', 'mypage'] }) };
+    const nav = { board: top('board'), coaches: top('coaches'), leaderboard: top('leaderboard'), challenges: top('challenges'), compare: top('compare'), calendar: top('calendar'), watch: top('watch'), dash: top('dash'), mypage: () => set({ scr: 'mypage', hist: ['dash'] }), clients: top('clients'), home: top('home'), train: top('train'), eat: top('eat'), me: top('me'), business: () => set({ scr: 'business', hist: ['dash', 'mypage'] }) };
     const chip = (label, on, pick) => ({ label, bd: on ? T : R, ink: on ? T : I2, bg: on ? 'var(--wash)' : 'transparent', pick });
     const kv = (k, v) => ({ k, v });
 /*PRE2*/
@@ -972,7 +974,8 @@ const LOGIC = `${LIB}
     };
 
 /*LOGIC2*/
-    return { acc, is, nav, back, canBack: hist.length > 0, watchN: watched.length, f, ticker, tape, sorts, list, pf, cov, por, bk, pg, cp, cal, wt, ds, my, lb, chl, /*RETURN2*/ };`;
+/*LOGIC3*/
+    return { acc, is, nav, back, canBack: hist.length > 0, watchN: watched.length, f, ticker, tape, sorts, list, pf, cov, por, bk, pg, cp, cal, wt, ds, my, lb, chl, /*RETURN2*/, /*RETURN3*/ };`;
 
 // One phone file, opening on `start`.
 export const app = (start, name) => {
@@ -984,6 +987,6 @@ ${MARKUP[k]}
 </div>
 </sc-if>`).join('\n')}
 </div>`;
-  const logic = LOGIC.replace(`/*S*/'board'`, () => `/*S*/'${start}'`).replace('/*SCREENS*/', () => JSON.stringify(SCREENS)).replace('/*PRE2*/', () => PRE2).replace('/*LOGIC2*/', () => LOGIC2).replace('/*RETURN2*/', () => RETURN2);
+  const logic = LOGIC.replace(`/*S*/'board'`, () => `/*S*/'${start}'`).replace('/*SCREENS*/', () => JSON.stringify(SCREENS)).replace('/*PRE2*/', () => PRE2).replace('/*LOGIC2*/', () => LOGIC2).replace('/*RETURN2*/', () => RETURN2).replace('/*LOGIC3*/', () => LOGIC3).replace('/*RETURN3*/', () => RETURN3);
   return page({ title: name, css: PHONE_CSS + CSS2, root, props: { $preview: { width: 390, height: 844 } }, logic });
 };

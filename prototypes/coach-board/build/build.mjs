@@ -50,3 +50,7 @@ out('AppReview', app('sent', 'Shape app, application sent'));
 out('AppReady', app('ready', 'Shape app, getting listed'));
 out('AppClients', app('clients', 'Shape app, the coach’s Clients'));
 out('AppBusiness', app('business', 'Shape app, the coach’s Business'));
+out('AppHome', app('home', 'Shape app, the member’s Home'));
+out('AppTrain', app('train', 'Shape app, the member’s Train'));
+out('AppEat', app('eat', 'Shape app, the member’s Eat'));
+out('AppMe', app('me', 'Shape app, the member’s Me'));
