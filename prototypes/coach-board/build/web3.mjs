@@ -86,8 +86,8 @@ const FIX = (title, now, then) => `<div style="flex: 1 1 320px; min-width: 0; pa
 export const flow = page({
   title: 'The flow: who sees what',
   css: WEB_CSS,
-  props: { $preview: { width: 1440, height: 1995 } },
-  root: `<div id="top" class="bd" style="${ROOT(1995)}">
+  props: { $preview: { width: 1440, height: 2013 } },
+  root: `<div id="top" class="bd" style="${ROOT(2013)}">
 
 <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; padding: 6px 20px; border-bottom: 1px solid var(--rule)">
 <a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 15px; letter-spacing: .34em">

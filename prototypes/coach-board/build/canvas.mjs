@@ -9,7 +9,7 @@ const row = (items, startX = 0) => { let x = startX, tall = 0; for (const [name,
 const note = (id, text, maxW) => { notes[id] = { x: 0, y: y - NOTE, text, kind: 'title1', maxW }; };
 
 note('t0', 'Start here: the flow, then sign-up and log in', 6000);
-let tall = row([['Flow', 1995, 'Start here · The flow: who sees what'], ['Join', 900, 'Sign-up 1 · Join free, the member'], ['Apply', 1010, 'Sign-up 2 · Apply to coach'], ['Login', 800, 'Sign-up 3 · Log in']]);
+let tall = row([['Flow', 2013, 'Start here · The flow: who sees what'], ['Join', 900, 'Sign-up 1 · Join free, the member'], ['Apply', 1010, 'Sign-up 2 · Apply to coach'], ['Login', 800, 'Sign-up 3 · Log in']]);
 y += tall + ROWGAP + NOTE;
 note('t1', 'Shape Coach Board: click-through preview with example data', 4480);
 tall = row([['Main', 1200, '1 · The Board (website)'], ['Light', 1200, '2 · The Board, light'], ['Quiet', 1200, '3 · A quiet week, close to today']]);
