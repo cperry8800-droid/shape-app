@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coach Board</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:var(--teal)}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.bd{--bg:#070d10;--panel:#0d161a;--panel2:#15242a;--rule:#213339;--ink:#eaf3f2;--ink2:#a9bcbb;--ink3:#8399a0;--teal:#34d6c5;--wash:rgba(52,214,197,.13);--amber:#e3a94a;--coral:#f0806e;--on:#04211e;--seat:#2b4047}
+.bd.lt{--bg:#eef2f2;--panel:#fff;--panel2:#f1f5f5;--rule:#d6e0e0;--ink:#0c1a1d;--ink2:#3d5055;--ink3:#5a6e73;--teal:#087a73;--wash:rgba(8,122,115,.1);--amber:#8a5a00;--coral:#b93a27;--on:#fff;--seat:#c3d0d0}
+.p{background:var(--panel);border:1px solid var(--rule);border-radius:8px}
+.l{font:500 10.5px/1.3 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.n{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+.c{border:1px solid var(--rule);background:transparent;border-radius:6px;min-height:36px;padding:0 12px;display:inline-flex;align-items:center;gap:8px}
+.c:hover{border-color:var(--teal)}
+.r{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--rule);padding:11px 14px;box-sizing:border-box}
+.r:hover{background:var(--panel2)}
+.k{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;font-weight:500;color:var(--ink2)}
+</style>
+</helmet>
+<div id="top" class="bd {{theme}}" style="min-height: 1040px; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: 'Saira', system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; padding: 6px 20px; border-bottom: 1px solid var(--rule)">
+<a href="#top" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 15px; letter-spacing: .34em">
+<svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M2 1l9 5-9 5z" style="fill: currentColor"></path><path d="M20 8l-8 4.5 8 4.5z" style="fill: var(--teal)"></path></svg>SHAPE</a>
+<nav style="display: flex; flex-wrap: wrap">
+<a class="k" href="#top" style="color: var(--ink); box-shadow: inset 0 -2px 0 var(--teal)">Board</a>
+<a class="k" href="Coaches.dc.html">Coaches</a>
+<a class="k" href="#top">Leaderboard</a>
+<a class="k" href="#top">Kitchen</a>
+<a class="k" href="#top">Community</a>
+<a class="k" href="#top">Pricing</a>
+</nav>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 8px">
+<button class="c" style="min-height: 40px">Log in</button>
+<button style="min-height: 40px; padding: 0 16px; border: 0; border-radius: 6px; background: var(--teal); color: var(--on); font-weight: 600">Get started</button>
+</div>
+</header>
+
+<div style="display: flex; align-items: center; gap: 14px; padding: 6px 20px; border-bottom: 1px solid var(--rule)">
+<span class="l" style="white-space: nowrap">{{tickerLabel}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ticker}}" as="c" hint-placeholder-count="8">
+<button class="c" onClick="{{c.pick}}" style="border-color: {{c.bd}}">
+<span style="font-weight: 600; letter-spacing: .08em">{{c.sym}}</span>
+<span class="n" style="font-size: 12px; color: {{c.tone}}">{{c.move}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<main style="flex: 1; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; padding: 12px 20px">
+
+<section class="p" style="flex: 1 1 300px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 14px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Live</h2>
+<span style="width: 7px; height: 7px; border-radius: 50%; background: var(--teal)" aria-hidden="true"></span>
+<span class="l" style="margin-left: auto">Every coach</span>
+</div>
+<sc-for list="{{tape}}" as="e" hint-placeholder-count="9">
+<button class="r" onClick="{{e.pick}}">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 6px; background: var(--panel2); display: grid; place-items: center; font-weight: 600; font-size: 12px">{{e.ini}}</span>
+<span style="flex: 1; min-width: 0">
+<span style="display: block; line-height: 1.35"><b style="font-weight: 600">{{e.who}}</b> {{e.what}}</span>
+<span class="l" style="display: block; margin-top: 5px; color: {{e.tone}}">{{e.tag}}</span>
+</span>
+<span class="n" style="flex: none; font-size: 11px; color: var(--ink3)">{{e.ago}}</span>
+</button>
+</sc-for>
+<sc-if value="{{tapeQuiet}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 16px 14px; border-top: 1px solid var(--rule); color: var(--ink2); line-height: 1.5">Quiet so far this week. New clients, reviews and client results show up here as they happen.</p>
+</sc-if>
+</section>
+
+<section style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+
+<div class="p" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 14px 16px">
+<span style="flex: none; width: 48px; height: 48px; border-radius: 8px; background: var(--wash); color: var(--teal); display: grid; place-items: center; font-weight: 700; font-size: 17px" aria-hidden="true">{{ini}}</span>
+<div style="flex: 1 1 240px; min-width: 0">
+<h1 style="margin: 0; font-size: 22px; font-weight: 600; line-height: 1.2">{{name}}</h1>
+<div style="margin-top: 3px; color: var(--ink2)">{{role}} · {{city}}</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
+<span class="l" style="color: var(--teal)">✓ Verified</span>
+<span class="l" style="padding: 5px 8px; border: 1px solid var(--rule); border-radius: 4px">{{tier}}</span>
+<span class="l" style="padding: 5px 8px; border: 1px solid var(--rule); border-radius: 4px">{{kind}}</span>
+<button class="c" onClick="{{toggleWatch}}" style="color: {{watchTone}}">{{watchLabel}}</button>
+</div>
+</div>
+
+<div class="p" style="display: flex; flex-wrap: wrap; overflow: hidden">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="6">
+<div style="flex: 1 1 118px; padding: 12px 14px; margin-left: -1px; border-left: 1px solid var(--rule)">
+<div class="l">{{s.k}}</div>
+<div class="n" style="margin-top: 6px; font-size: 18px; font-weight: 600; color: {{s.tone}}">{{s.v}}</div>
+<div style="margin-top: 2px; font-size: 12px; color: var(--ink3)">{{s.sub}}</div>
+</div>
+</sc-for>
+</div>
+
+<div class="p" style="padding: 14px 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<sc-for list="{{metrics}}" as="m" hint-placeholder-count="2">
+<button class="c" onClick="{{m.pick}}" style="border-color: {{m.bd}}; color: {{m.ink}}">{{m.label}}</button>
+</sc-for>
+<span class="l" style="margin-left: 6px">12 weeks</span>
+<span style="margin-left: auto"><span class="n" style="font-size: 20px; font-weight: 600">{{bigVal}}</span><span class="n" style="margin-left: 10px; font-size: 12px; color: {{bigTone}}">{{bigDelta}}</span></span>
+</div>
+<svg viewBox="0 0 600 170" preserveAspectRatio="none" role="img" aria-label="{{chartLabel}}" style="display: block; width: 100%; height: 190px; margin-top: 12px">
+<line x1="0" y1="32" x2="600" y2="32" style="stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke"></line>
+<line x1="0" y1="91" x2="600" y2="91" style="stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke"></line>
+<line x1="0" y1="150" x2="600" y2="150" style="stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke"></line>
+<polygon points="{{area}}" style="fill: var(--wash)"></polygon>
+<polyline points="{{line}}" style="fill: none; stroke: var(--teal); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke"></polyline>
+</svg>
+<div style="display: flex; align-items: flex-end; gap: 6px; height: 40px; margin-top: 6px" aria-hidden="true">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="12">
+<span style="flex: 1; height: {{b.h}}; background: {{b.bg}}; border-radius: 2px 2px 0 0"></span>
+</sc-for>
+</div>
+<div class="l" style="display: flex; justify-content: space-between; margin-top: 8px"><span>12 weeks ago</span><span>Bars: sessions coached each week</span><span>This week</span></div>
+<sc-if value="{{fresh}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 10px 0 0; color: var(--ink2)">{{first}} just listed. The line fills in from their first full week.</p>
+</sc-if>
+</div>
+
+<div class="p">
+<div style="display: flex; flex-wrap: wrap; gap: 4px; padding: 0 8px; border-bottom: 1px solid var(--rule)">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button onClick="{{t.pick}}" style="min-height: 44px; padding: 0 10px; border: 0; background: none; font-weight: 600; color: {{t.ink}}; box-shadow: inset 0 -2px 0 {{t.line}}">{{t.label}}</button>
+</sc-for>
+</div>
+<sc-for list="{{rows}}" as="x" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-bottom: 1px solid var(--rule)">
+<div style="flex: 1; min-width: 0"><div style="font-weight: 500">{{x.a}}</div><div style="margin-top: 2px; font-size: 12.5px; color: var(--ink3)">{{x.b}}</div></div>
+<span class="n" style="flex: none; font-size: 12px; color: var(--ink2)">{{x.c}}</span>
+</div>
+</sc-for>
+<p style="margin: 0; padding: 12px 16px; color: var(--ink2); line-height: 1.5">{{tabNote}}</p>
+</div>
+
+</section>
+
+<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+
+<section class="p">
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 12px 14px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Open intro times</h2>
+<span class="l" style="margin-left: auto">This week</span>
+</div>
+<sc-for list="{{slots}}" as="s" hint-placeholder-count="5">
+<button class="r" onClick="{{s.pick}}" style="align-items: center; min-height: 44px; padding: 0 14px; background: {{s.bg}}">
+<span style="width: 44px; font-weight: 600">{{s.day}}</span>
+<span class="n" style="flex: 1">{{s.time}}</span>
+<span class="l" style="color: {{s.tone}}">{{s.note}}</span>
+</button>
+</sc-for>
+<sc-if value="{{noSlots}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 14px; border-top: 1px solid var(--rule); color: var(--ink2); line-height: 1.5">No intro times while {{first}} is full.</p>
+</sc-if>
+<div style="padding: 14px; border-top: 1px solid var(--rule)">
+<div style="display: flex; align-items: baseline; gap: 10px">
+<span class="n" style="font-size: 30px; font-weight: 600; line-height: 1; color: {{spotTone}}">{{spotBig}}</span>
+<span style="color: var(--ink2)">{{spotLabel}}</span>
+</div>
+<div style="margin-top: 4px; font-size: 12.5px; color: var(--ink3)">{{spotSub}}</div>
+<div role="img" aria-label="{{seatLabel}}" style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 12px">
+<sc-for list="{{seats}}" as="q" hint-placeholder-count="40">
+<span style="width: 12px; height: 12px; border-radius: 3px; background: {{q.bg}}"></span>
+</sc-for>
+</div>
+<div class="l" style="display: flex; gap: 14px; margin-top: 10px">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: var(--seat)"></span>Taken</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: var(--teal)"></span>Open</span>
+</div>
+</div>
+</section>
+
+<section class="p" style="padding: 14px">
+<div style="display: flex; gap: 6px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+<button class="c" onClick="{{m.pick}}" style="flex: 1; justify-content: center; min-height: 44px; font-weight: 600; border-color: {{m.bd}}; color: {{m.ink}}; background: {{m.bg}}">{{m.label}}</button>
+</sc-for>
+</div>
+<div style="margin-top: 12px">
+<sc-for list="{{lines}}" as="x" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 6px 0"><span style="color: var(--ink2)">{{x.k}}</span><span class="n" style="font-size: 13px; text-align: right">{{x.v}}</span></div>
+</sc-for>
+</div>
+<button style="width: 100%; min-height: 48px; margin-top: 10px; border: 0; border-radius: 6px; background: var(--teal); color: var(--on); font-weight: 600; font-size: 15px">{{cta}}</button>
+<p style="margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink3)">{{fine}}</p>
+<button class="c" style="width: 100%; justify-content: center; min-height: 44px; margin-top: 10px">Tell me when a spot opens</button>
+</section>
+
+</aside>
+</main>
+
+<footer style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 20px; border-top: 1px solid var(--rule)">
+<button class="c" style="color: var(--teal)">Live</button>
+<button class="c">{{watchCount}}</button>
+<button class="c">Compare</button>
+<button class="c">Layout</button>
+<span class="l" style="margin-left: auto">{{footNote}}</span>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"light":{"editor":"boolean","default":false,"section":"Look"},"quiet":{"editor":"boolean","default":false,"section":"Data"},"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const light = this.props.light ?? /*L*/false;
+    const quiet = this.props.quiet ?? /*Q*/false;
+    const T = 'var(--teal)', A = 'var(--amber)', C = 'var(--coral)', G = 'var(--ink3)', R = 'var(--rule)', I = 'var(--ink)', I2 = 'var(--ink2)';
+    const fmt = (n) => Number(n).toLocaleString('en-US');
+    const row = (id, name, role, city, kind, focus, price, per, clients, cap, wk, rating, reviews, tier, score, reply, stay, more) =>
+      Object.assign({ id, name, role, city, kind, focus, price, per, clients, cap, wk, rating, reviews, tier, score, reply, stay, weeks: 12, waiting: 0, fresh: false }, more || {});
+    const busy = [
+      row('maya', 'Maya Okafor', 'Strength & Hypertrophy', 'Brooklyn, NY', 'Trainer', 'strength', 120, 'session', 38, 42, 3, 9.9, 284, 'Elite', 2480, '~2 h', '7 mo'),
+      row('diego', 'Diego Alvarez', 'Endurance · Marathon', 'Austin, TX', 'Trainer', 'endurance', 95, 'session', 26, 32, 2, 9.8, 201, 'Pro', 1640, '~3 h', '9 mo'),
+      row('rae', 'Rae Lindqvist', 'Sports nutrition & hydration', 'Stockholm', 'Nutritionist', 'nutrition', 140, 'month', 31, 33, 2, 10, 141, 'Elite', 3120, '~1 h', '11 mo'),
+      row('kenji', 'Kenji Watanabe', 'Triathlon coaching', 'San Francisco', 'Trainer', 'endurance', 150, 'session', 19, 24, 1, 9.8, 130, 'Pro', 1210, '~5 h', '8 mo'),
+      row('cal', 'Cal Redmond', '5K to marathon', 'Boulder, CO', 'Trainer', 'endurance', 90, 'session', 29, 36, 1, 9.9, 229, 'Elite', 2790, '~2 h', '10 mo'),
+      row('priya', 'Priya Natarajan', 'Yoga & mobility', 'Brooklyn, NY', 'Trainer', 'mobility', 90, 'session', 40, 40, 0, 9.9, 370, 'Master', 6450, '~4 h', '14 mo', { waiting: 5 }),
+      row('tomas', 'Tomás Reyes', 'CrossFit · Olympic lifts', 'Miami', 'Trainer', 'strength', 130, 'session', 44, 50, 0, 9.8, 442, 'Master', 7980, '~6 h', '12 mo'),
+      row('nadia', 'Nadia Chen', 'Gut health & functional', 'Toronto', 'Nutritionist', 'nutrition', 125, 'month', 3, 20, 2, null, 0, 'Certified', 120, '~1 h', '—', { fresh: true, weeks: 3 }),
+    ];
+    const still = [
+      row('nadia', 'Nadia Chen', 'Gut health & functional', 'Toronto', 'Nutritionist', 'nutrition', 125, 'month', 1, 10, 0, null, 0, 'Certified', 40, '—', '—', { fresh: true, weeks: 2 }),
+      row('cal', 'Cal Redmond', '5K to marathon', 'Boulder, CO', 'Trainer', 'endurance', 90, 'session', 0, 12, 0, null, 0, 'Certified', 0, '—', '—', { fresh: true, weeks: 1 }),
+    ];
+    const list = quiet ? still : busy;
+    const cur = list.find((c) => c.id === st.picked) || list[0];
+    const first = cur.name.split(' ')[0];
+    const inits = (n) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
+    const full = cur.clients >= cur.cap;
+    const seed = (s) => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
+    const rng = (s) => () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+
+    const ticker = list.map((c) => {
+      const isFull = c.clients >= c.cap;
+      return {
+        sym: c.name.split(' ')[0].toUpperCase(),
+        move: c.fresh ? 'New' : isFull ? 'Full' : c.wk ? '▲ ' + c.wk : '—',
+        tone: c.fresh ? A : isFull ? C : c.wk ? T : G,
+        bd: c.id === cur.id ? T : R,
+        pick: () => this.setState({ picked: c.id, slot: 0 }),
+      };
+    });
+
+    const ev = (id, who, what, tag, tone, ago) => ({ ini: inits(list.find((c) => c.id === id).name), who, what, tag, tone, ago, pick: () => this.setState({ picked: id, slot: 0 }) });
+    const tape = quiet ? [
+      ev('nadia', 'Nadia Chen', 'just listed', 'Just listed', A, '2 d'),
+      ev('cal', 'Cal Redmond', 'just listed', 'Just listed', A, '4 d'),
+    ] : [
+      ev('maya', 'Maya Okafor', 'took on a new client', 'New client', T, '2 min'),
+      ev('rae', 'Rae Lindqvist', 'got a 10/10 review', 'Review', G, '14 min'),
+      ev('diego', 'A client of Diego Alvarez', 'ran a 3:04 marathon', 'Client result', T, '31 min'),
+      ev('priya', 'Priya Natarajan', 'is full, 5 on the waiting list', 'Full', C, '1 h'),
+      ev('kenji', 'Kenji Watanabe', 'booked 3 intros today', 'Intros', T, '1 h'),
+      ev('maya', 'A client of Maya Okafor', 'squatted 100 kg', 'Client result', T, '2 h'),
+      ev('nadia', 'Nadia Chen', 'just listed', 'Just listed', A, '3 h'),
+      ev('cal', 'Cal Redmond', 'took on a new client', 'New client', T, '5 h'),
+      ev('diego', 'Diego Alvarez', 'got a 9/10 review', 'Review', G, '6 h'),
+    ];
+
+    const stats = [
+      { k: 'Price', v: '$' + cur.price, sub: 'per ' + cur.per, tone: I },
+      { k: 'Clients', v: String(cur.clients), sub: 'of ' + cur.cap + ' spots', tone: I },
+      { k: 'This week', v: cur.wk ? '▲ ' + cur.wk : '—', sub: cur.wk ? 'new clients' : 'no change', tone: cur.wk ? T : I },
+      { k: 'Rating', v: cur.rating == null ? 'New' : cur.rating + '/10', sub: cur.reviews ? fmt(cur.reviews) + ' reviews' : 'No reviews yet', tone: I },
+      { k: 'Replies in', v: cur.reply, sub: cur.reply === '—' ? 'Too early to say' : 'typically', tone: I },
+      { k: 'Clients stay', v: cur.stay, sub: cur.stay === '—' ? 'Too early to say' : 'on average', tone: I },
+    ];
+
+    const series = (c, key) => {
+      const r = rng(seed(c.id + key));
+      const end = key === 'clients' ? c.clients : c.score;
+      const step = key === 'clients' ? Math.max(0.6, c.clients / 16) : Math.max(4, c.score / 38);
+      const out = new Array(12).fill(null);
+      let v = end;
+      for (let i = 11; i >= 12 - c.weeks; i--) {
+        out[i] = Math.round(v);
+        v = Math.max(0, v - (i === 11 && key === 'clients' ? c.wk : step * (0.35 + r() * 1.1)));
+      }
+      return out;
+    };
+    const metric = st.metric || 'score';
+    const vals = series(cur, metric);
+    const live = vals.filter((v) => v != null);
+    const lo = Math.min.apply(null, live), hi = Math.max.apply(null, live);
+    const pts = [];
+    vals.forEach((v, i) => { if (v != null) pts.push([25 + i * 50, hi === lo ? 91 : Math.round(150 - ((v - lo) / (hi - lo)) * 118)]); });
+    const line = pts.map((p) => p.join(',')).join(' ');
+    const area = pts.length > 1 ? line + ' ' + pts[pts.length - 1][0] + ',170 ' + pts[0][0] + ',170' : '';
+    const rb = rng(seed(cur.id + 'bars'));
+    const sess = series(cur, 'clients').map((v) => (v == null ? 0 : Math.round(v * (1.2 + rb() * 0.7))));
+    const top = Math.max.apply(null, sess) || 1;
+    const bars = sess.map((v) => ({ h: Math.max(2, Math.round((v / top) * 38)) + 'px', bg: v ? 'var(--seat)' : R }));
+    const prev = vals[10] == null ? vals[11] : vals[10];
+    const delta = vals[11] - prev;
+    const metrics = [['score', 'Shape Score'], ['clients', 'Clients']].map(([id, label]) => ({ label, bd: id === metric ? T : R, ink: id === metric ? T : I2, pick: () => this.setState({ metric: id }) }));
+
+    const ALL = ['Sat 9:00 am', 'Sat 11:30 am', 'Mon 7:30 am', 'Mon 6:00 pm', 'Tue 12:15 pm', 'Wed 6:00 pm', 'Thu 7:00 am', 'Thu 5:30 pm'];
+    const rs = rng(seed(cur.id + 'slots'));
+    let times = full ? [] : ALL.filter(() => rs() < 0.66).slice(0, 5);
+    if (!full && times.length < 3) times = ALL.slice(1, 5);
+    const slotIx = Math.min(st.slot || 0, Math.max(0, times.length - 1));
+    const slots = times.map((t, i) => {
+      const sp = t.indexOf(' ');
+      return { day: t.slice(0, sp), time: t.slice(sp + 1), note: i === slotIx ? 'Picked ✓' : '20 min', tone: i === slotIx ? T : G, bg: i === slotIx ? 'var(--wash)' : 'transparent', pick: () => this.setState({ slot: i }) };
+    });
+    const left = cur.cap - cur.clients;
+    const seats = [];
+    for (let i = 0; i < cur.cap; i++) seats.push({ bg: i < cur.clients ? 'var(--seat)' : T });
+
+    const mode = st.mode || 'intro';
+    const modes = [['intro', 'Free intro'], ['start', 'Start coaching']].map(([id, label]) => ({ label, bd: id === mode ? T : R, ink: id === mode ? T : I2, bg: id === mode ? 'var(--wash)' : 'transparent', pick: () => this.setState({ mode: id }) }));
+    const kv = (k, v) => ({ k, v });
+    const lines = full ? [kv('Status', 'Full'), kv('Waiting list', cur.waiting + ' people'), kv('When a spot opens', 'You hear first')]
+      : mode === 'intro' ? [kv('Call', 'Free · 20 minutes'), kv('Time', times[slotIx]), kv('You pay', 'Nothing')]
+      : [kv(cur.per === 'month' ? 'Monthly coaching' : '1:1 session', '$' + cur.price + ' per ' + cur.per), kv('Shape account', 'Free'), kv('Membership', 'Included while coached')];
+    const cta = full ? 'Join the waiting list' : mode === 'intro' ? 'Book free intro' : 'Start with ' + first;
+    const fine = full ? first + ' is not taking new clients right now. Joining the list costs nothing.'
+      : mode === 'intro' ? 'A free call to see if you fit, before you pay anything.'
+      : 'The price is the coach’s own, not a Shape markup. Cancel any time.';
+
+    const RES = {
+      strength: [['A client squatted 100 kg for the first time', '12 weeks in', 'This week'], ['A client added 15 kg to their deadlift', 'Strength block', 'Last week'], ['A client logged 24 sessions in a row', 'No missed weeks', 'Last week']],
+      endurance: [['A client ran a 3:04 marathon', 'A best by 6 minutes', 'This week'], ['A client finished a first half marathon', '16-week plan', 'Last week'], ['A client held 4:20 per km for 10 km', 'Tempo block', '2 weeks ago']],
+      nutrition: [['A client hit their protein target 28 days running', 'Logged every day', 'This week'], ['A client raced with no stomach trouble', 'Race-week fueling plan', 'Last week'], ['A client cooked from the plan 5 nights a week', 'Meal prep', '2 weeks ago']],
+      mobility: [['A client touched their toes for the first time in years', '8 weeks in', 'This week'], ['A client went back to squatting after knee surgery', 'Planned with their physio', 'Last week'], ['A client sat a full day without back pain', 'Desk routine', '2 weeks ago']],
+    };
+    const PROG = {
+      strength: [['Strength Block 3', '2 days a week · barbells, machines, cables', '$59'], ['Hypertrophy 8', '1 day a week · machines and cables', '$49']],
+      endurance: [['First Marathon 16', '4 runs a week · 16 weeks', '$69'], ['Sub-50 10K', '3 runs a week · 8 weeks', '$39']],
+      nutrition: [['Two-week meal plan', 'Built to your macros and schedule', '$60'], ['Race-week fueling', '7 days, carb load to finish line', '$35']],
+      mobility: [['Desk Reset', '15 minutes a day · 4 weeks', '$29'], ['Hips & Hamstrings', '3 sessions a week · 6 weeks', '$39']],
+    };
+    const tab = st.tab || 'results';
+    const tabs = [['results', 'Client results'], ['reviews', 'Reviews'], ['programs', 'Programs']].map(([id, label]) => ({ label, ink: id === tab ? I : I2, line: id === tab ? T : 'transparent', pick: () => this.setState({ tab: id }) }));
+    const none = quiet || cur.fresh;
+    const pack = (a) => a.map(([x, y, z]) => ({ a: x, b: y, c: z }));
+    const rows = tab === 'programs' ? pack(PROG[cur.focus])
+      : none ? []
+      : tab === 'results' ? pack(RES[cur.focus])
+      : pack([['10/10', 'Client for 9 months', 'This week'], ['10/10', 'Client for 2 years', 'Last week'], ['9/10', 'Client for 4 months', '2 weeks ago']]);
+    const tabNote = tab === 'programs' ? 'Programs you can buy on their own, without coaching.'
+      : tab === 'results' ? (none ? 'No results logged yet. They show up here when a client logs one.' : 'Clients are never named here unless they choose to be.')
+      : (none ? 'No reviews yet. A coach is rated by their own clients, or not at all.' : 'Log in to read what they wrote.');
+
+    const watch = st.watch || {};
+    const watching = !!watch[cur.id];
+    const count = Object.keys(watch).filter((k) => watch[k]).length;
+
+    return {
+      theme: light ? 'lt' : '',
+      tickerLabel: quiet ? 'Just listed' : 'Trending this week',
+      ticker, tape, tapeQuiet: quiet,
+      ini: inits(cur.name), name: cur.name, role: cur.role, city: cur.city, tier: cur.tier, kind: cur.kind, first,
+      watchLabel: watching ? '★ Watching' : '☆ Watch', watchTone: watching ? T : I,
+      toggleWatch: () => this.setState({ watch: Object.assign({}, watch, { [cur.id]: !watching }) }),
+      watchCount: 'Watchlist ' + count,
+      stats, metrics, line, area, bars, fresh: cur.fresh,
+      bigVal: metric === 'score' ? fmt(cur.score) + ' pts' : cur.clients + ' clients',
+      bigDelta: delta > 0 ? '▲ ' + fmt(delta) + ' this week' : 'No change this week',
+      bigTone: delta > 0 ? T : G,
+      chartLabel: (metric === 'score' ? 'Shape Score' : 'Clients') + ' over the last 12 weeks for ' + cur.name,
+      tabs, rows, tabNote,
+      slots, noSlots: full,
+      spotBig: full ? 'Full' : String(left), spotTone: full ? C : left <= 3 ? A : I,
+      spotLabel: full ? cur.waiting + ' on the waiting list' : 'spots left of ' + cur.cap,
+      spotSub: full ? 'Join the list and hear the day one opens.' : cur.wk ? cur.wk + ' taken this week' : 'No change this week',
+      seatLabel: cur.clients + ' of ' + cur.cap + ' client spots taken',
+      seats, modes, lines, cta, fine,
+      footNote: quiet ? 'Example · two coaches with accounts, no reviews yet' : 'Example data · numbers made up for the mockup',
+    };
+  }
+}
+</script>
+</body>
+</html>

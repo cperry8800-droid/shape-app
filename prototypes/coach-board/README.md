@@ -1,0 +1,53 @@
+# Coach Board preview: the build files
+
+Throwaway. These scripts write the click-through preview of the Coach Board idea (the coaches
+area restyled as a trading-style board). The preview is a Claude artifact, not product code:
+nothing here ships, and nothing in `public/`, `src/` or `mobile-app/` reads it. The design is
+not approved yet; no product code is written until the owner approves a design doc.
+
+- The artifact: "Shape Coach Board mockups", slug `4b10ac26-e2a0-4bda-a82a-d76badf8cb72`.
+- All data in it is made up and says so on every screen.
+
+## Layout
+
+- `orig/` the first six screens as first drawn. `build/patch.mjs` rewrites them, each replacement
+  required to match exactly once.
+- `build/lib.mjs` shared pieces: the two website headers, the styles, the example coaches and
+  their helpers (`LIB`, pasted into each screen's logic), and `page()`.
+- `build/web.mjs`, `web2.mjs`, `web3.mjs` the website screens written from scratch.
+- `build/app.mjs` the phone: ONE artboard with every app screen in it (state is shared), built
+  once per start screen by `app(start, name)`. `SCREENS` lists the screens; the logic returns
+  `is`, one flag per screen.
+- `build/build.mjs` writes every artboard to `project/`. `build/canvas.mjs` writes
+  `project/canvas.json`, the canvas layout.
+- `build/check.mjs` a logic check per artboard: every hole resolves, every handler is run in a
+  random walk, tags balance, no button inside a link, links point at built files.
+- `build/flows.mjs` walks the flows a person clicks and asserts what each step shows.
+- `build/still.mjs <Name> [width] [height] [handler.path …]` a flat picture of one artboard's own
+  markup in `still/`, and its real content height. Photos from `/_blob/` do not load in it.
+
+## Run
+
+```bash
+cd prototypes/coach-board/build && node build.mjs && node check.mjs Main Light Quiet Coaches Profile ProfileNew Dashboard Customize Compare Calendar Program Leaderboard Challenges Watchlist Earn Flow Join Apply Login Clients Business Phone AppProfile AppCompare AppCalendar AppLeaderboard AppChallenges AppDash AppMyPage && node flows.mjs && node canvas.mjs
+```
+
+Every artboard must print `ok`, and `flows.mjs` must end with `flow pages ok`. A new artboard
+goes in `build.mjs`, in the `check.mjs` list above, and in `canvas.mjs`.
+
+## Publish
+
+With the artifact tools: `list_files` for the live version, then `publish_files` with the slug,
+`base_version`, mode `patch`, and each file as `project/<Name>.dc.html` (and
+`project/canvas.json`). Read the artifact's own `SKILL.md` and
+`artifact-type/reference/format.md` first: holes are dotted lookups only, events are
+`onClick="{{fn}}"`, `<sc-if>` and `<sc-for>` always carry their `hint-` attributes, and a link
+to another artboard is a plain `<a href="Name.dc.html">`.
+
+## Rules the owner set
+
+- Never open, render or screenshot the artifact's canvas itself unless the owner asks. Flat
+  pictures from `still.mjs` are fine.
+- No colored emoji; typographic symbols only. Club Shape is not shown or named.
+- Each page's height in its markup, its `$preview` and its canvas frame is the height
+  `still.mjs` measures, so nothing is cut off.

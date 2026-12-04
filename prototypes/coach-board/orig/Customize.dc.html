@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Make it yours</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:var(--teal)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.bd{--bg:#070d10;--panel:#0d161a;--panel2:#15242a;--rule:#213339;--ink:#eaf3f2;--ink2:#a9bcbb;--ink3:#8399a0;--teal:#34d6c5}
+.p{background:var(--panel);border:1px solid var(--rule);border-radius:8px}
+.l{font:500 10.5px/1.3 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.n{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+.c{border:1px solid var(--rule);background:transparent;border-radius:6px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.c:hover{border-color:var(--teal)}
+.k{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;font-weight:500;color:var(--ink2)}
+.h{margin:0;font-size:15px;font-weight:600}
+.t{padding:0;overflow:hidden;border-radius:6px;background:var(--panel2);min-height:64px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--rule)}
+</style>
+</helmet>
+<div id="top" class="bd" style="min-height: 1120px; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: 'Saira', system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; padding: 6px 20px; border-bottom: 1px solid var(--rule)">
+<a href="Dashboard.dc.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 15px; letter-spacing: .34em">
+<svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M2 1l9 5-9 5z" style="fill: currentColor"></path><path d="M20 8l-8 4.5 8 4.5z" style="fill: var(--teal)"></path></svg>SHAPE</a>
+<span class="l">Coach</span>
+<nav style="display: flex; flex-wrap: wrap">
+<a class="k" href="Dashboard.dc.html">Today</a>
+<a class="k" href="#top">Clients</a>
+<a class="k" href="#top">Programs</a>
+<a class="k" href="#top">Business</a>
+<a class="k" href="#top" style="color: var(--ink); box-shadow: inset 0 -2px 0 var(--teal)">My page</a>
+</nav>
+<div style="margin-left: auto"><button class="c">Maya Okafor</button></div>
+</header>
+
+<main style="flex: 1; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; padding: 16px 20px">
+
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+
+<div>
+<h1 style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.2">Make it yours</h1>
+<p style="margin: 4px 0 0; line-height: 1.5; color: var(--ink2)">This is your page on the Board. Choose how it looks and what visitors see.</p>
+</div>
+
+<section class="p" style="padding: 14px">
+<h2 class="h">Background photo</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px">
+<button class="t" onClick="{{pickNone}}" style="border: 2px solid {{bdNone}}; color: var(--ink2)">No photo</button>
+<button class="t" onClick="{{pickStudio}}" aria-label="Studio photo" style="border: 2px solid {{bdStudio}}"><img src="/_blob/a0372b30c148125401a6a09829dd145a" alt="" style="display: block; width: 100%; height: 64px; object-fit: cover"></button>
+<button class="t" onClick="{{pickGym}}" aria-label="Gym floor photo" style="border: 2px solid {{bdGym}}"><img src="/_blob/2bf2a32de33d1b79fc6c154567eef63a" alt="" style="display: block; width: 100%; height: 64px; object-fit: cover"></button>
+<button class="t" onClick="{{pickPlates}}" aria-label="Plates photo" style="border: 2px solid {{bdPlates}}"><img src="/_blob/a380613e29ca6ee584e3c320b40225d2" alt="" style="display: block; width: 100%; height: 64px; object-fit: cover"></button>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px">
+<button class="c">＋ Upload your own</button>
+<span style="font-size: 12.5px; color: var(--ink3)">Optional. Your page works without one.</span>
+</div>
+</section>
+
+<section class="p" style="padding: 14px">
+<h2 class="h">Colour</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px">
+<sc-for list="{{swatches}}" as="s" hint-placeholder-count="7">
+<button onClick="{{s.pick}}" aria-label="{{s.name}}" style="width: 44px; height: 44px; padding: 0; border-radius: 8px; border: 2px solid {{s.bd}}; background: var(--panel)"><span style="display: block; width: 28px; height: 28px; margin: 6px; border-radius: 5px; background: {{s.hex}}"></span></button>
+</sc-for>
+</div>
+<h2 class="h" style="margin-top: 16px">Page</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px">
+<sc-for list="{{papers}}" as="s" hint-placeholder-count="4">
+<button class="c" onClick="{{s.pick}}" style="min-height: 44px; border-color: {{s.bd}}"><span style="width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--ink3); background: {{s.hex}}" aria-hidden="true"></span>{{s.name}}</button>
+</sc-for>
+</div>
+</section>
+
+<section class="p" style="padding: 14px">
+<label class="h" for="pitch" style="display: block">Your pitch</label>
+<input id="pitch" type="text" value="{{pitch}}" onChange="{{setPitch}}" style="width: 100%; box-sizing: border-box; min-height: 44px; margin-top: 10px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel2)">
+<div style="margin-top: 6px; font-size: 12.5px; color: var(--ink3)">One line, shown under your name.</div>
+</section>
+
+<section class="p" style="padding: 14px">
+<h2 class="h">What visitors see</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; margin-top: 6px">
+<sc-for list="{{shows}}" as="o" hint-placeholder-count="6">
+<label style="display: flex; align-items: center; gap: 10px; min-height: 44px"><input type="checkbox" checked="{{o.on}}" onChange="{{o.toggle}}" style="width: 18px; height: 18px; accent-color: #34d6c5">{{o.label}}</label>
+</sc-for>
+</div>
+<div style="margin-top: 6px; font-size: 12.5px; line-height: 1.5; color: var(--ink3)">Price, rating and open spots always show.</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<button style="min-height: 48px; padding: 0 22px; border: 0; border-radius: 6px; background: var(--teal); color: #04211e; font-weight: 600; font-size: 15px">Save</button>
+<a class="k" href="Profile.dc.html" style="color: var(--ink)">See my page →</a>
+</div>
+
+</div>
+
+<div style="flex: 999 1 560px; min-width: 0">
+<div class="l" style="margin: 6px 0 10px">Preview</div>
+<div style="--panel: {{pv.panel}}; --panel2: {{pv.panel2}}; --ink: {{pv.ink}}; --ink2: {{pv.ink2}}; --ink3: {{pv.ink3}}; --rule: {{pv.rule}}; --sig: {{pv.sig}}; --acc: {{accent}}; background: var(--panel); color: var(--ink); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden">
+
+<div style="position: relative; border-top: 3px solid var(--acc)">
+<sc-if value="{{isStudio}}" hint-placeholder-val="{{ true }}"><img src="/_blob/a0372b30c148125401a6a09829dd145a" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if>
+<sc-if value="{{isGym}}" hint-placeholder-val="{{ false }}"><img src="/_blob/2bf2a32de33d1b79fc6c154567eef63a" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if>
+<sc-if value="{{isPlates}}" hint-placeholder-val="{{ false }}"><img src="/_blob/a380613e29ca6ee584e3c320b40225d2" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if>
+<sc-if value="{{hasCover}}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,13,16,.95) 0%, rgba(7,13,16,.82) 50%, rgba(7,13,16,.35) 100%)"></div></sc-if>
+<div style="position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; padding: 18px; min-height: {{heroMin}}; box-sizing: border-box; color: {{heroInk}}">
+<img src="/_blob/cb080c4294d7003fe30d4b82c959c7cf" alt="Maya Okafor" style="flex: none; width: 96px; height: 96px; object-fit: cover; border-radius: 8px">
+<div style="flex: 1 1 280px; min-width: 0">
+<div class="l" style="color: {{heroSig}}">✓ Verified · Elite · Trainer</div>
+<div style="margin-top: 6px; font-size: 28px; font-weight: 600; line-height: 1.15">Maya Okafor</div>
+<div style="margin-top: 4px; color: {{heroInk2}}">Strength &amp; Hypertrophy · Brooklyn, NY</div>
+<div style="margin-top: 8px; max-width: 60ch; line-height: 1.5; color: {{heroInk2}}">{{pitch}}</div>
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; overflow: hidden; border-top: 1px solid var(--rule)">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="7">
+<div style="flex: 1 1 104px; padding: 12px 14px; margin-left: -1px; border-left: 1px solid var(--rule)">
+<div class="l" style="color: var(--ink3)">{{s.k}}</div>
+<div class="n" style="margin-top: 6px; font-size: 18px; font-weight: 600; color: {{s.tone}}">{{s.v}}</div>
+<div style="margin-top: 2px; font-size: 12px; color: var(--ink3)">{{s.sub}}</div>
+</div>
+</sc-for>
+</div>
+
+<div style="padding: 14px 16px; border-top: 1px solid var(--rule)">
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-weight: 600">Shape Score</span><span class="l" style="color: var(--ink3)">12 weeks</span><span class="n" style="margin-left: auto; font-size: 18px; font-weight: 600">2,480 pts</span></div>
+<svg viewBox="0 0 600 120" preserveAspectRatio="none" role="img" aria-label="Shape Score rising over the last 12 weeks" style="display: block; width: 100%; height: 130px; margin-top: 10px">
+<polygon points="25,104 75,98 125,100 175,86 225,88 275,74 325,76 375,60 425,62 475,44 525,36 575,18 575,120 25,120" style="fill: var(--acc); opacity: .16"></polygon>
+<polyline points="25,104 75,98 125,100 175,86 225,88 275,74 325,76 375,60 425,62 475,44 525,36 575,18" style="fill: none; stroke: var(--acc); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke"></polyline>
+</svg>
+</div>
+
+<sc-if value="{{showResults}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 12px 16px 4px; border-top: 1px solid var(--rule); font-weight: 600">Client results</div>
+<div class="row" style="border-top: 0"><span style="flex: 1">A client squatted 100 kg for the first time</span><span class="n" style="font-size: 12px; color: var(--ink2)">This week</span></div>
+<div class="row"><span style="flex: 1">A client added 15 kg to their deadlift</span><span class="n" style="font-size: 12px; color: var(--ink2)">Last week</span></div>
+</sc-if>
+<sc-if value="{{showActivity}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 12px 16px 4px; border-top: 1px solid var(--rule); font-weight: 600">Activity</div>
+<div class="row" style="border-top: 0"><span style="flex: 1">Took on a new client</span><span class="n" style="font-size: 12px; color: var(--ink2)">2 min</span></div>
+<div class="row"><span style="flex: 1">Published a new program, Hypertrophy 8</span><span class="n" style="font-size: 12px; color: var(--ink2)">1 d</span></div>
+</sc-if>
+
+<div style="padding: 14px 16px; border-top: 1px solid var(--rule)">
+<button style="width: 100%; min-height: 48px; border: 0; border-radius: 6px; background: var(--acc); color: #0a1114; font-weight: 600; font-size: 15px">Book free intro</button>
+</div>
+
+</div>
+</div>
+
+</main>
+
+<footer style="display: flex; flex-wrap: wrap; align-items: center; padding: 10px 20px; border-top: 1px solid var(--rule)">
+<span class="l" style="margin-left: auto">Example data · numbers made up for the mockup</span>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const T = '#34d6c5', R = 'var(--rule)';
+    const cover = st.cover === undefined ? 'studio' : st.cover;
+    const accent = st.accent || '#e06547';
+    const paper = st.paper || 'board';
+    const show = Object.assign({ clients: true, week: true, reply: true, stay: true, results: true, activity: true }, st.show || {});
+    const PAPERS = {
+      board: { name: 'Board', panel: '#0d161a', panel2: '#15242a', ink: '#eaf3f2', ink2: '#a9bcbb', ink3: '#8399a0', rule: '#213339', sig: '#34d6c5' },
+      forest: { name: 'Forest', panel: '#0f231a', panel2: '#163021', ink: '#e3efe2', ink2: '#b3c8b6', ink3: '#8fa893', rule: '#24402f', sig: '#34d6c5' },
+      midnight: { name: 'Midnight', panel: '#0e1226', panel2: '#151a33', ink: '#e3e7f7', ink2: '#b1b9d6', ink3: '#8d97bb', rule: '#262d52', sig: '#34d6c5' },
+      bone: { name: 'Bone', panel: '#ece4d3', panel2: '#e2d8c2', ink: '#1a160e', ink2: '#4a4332', ink3: '#6a614c', rule: '#cdbf9f', sig: '#087a73' },
+    };
+    const pv = PAPERS[paper];
+    const ACCENTS = [['Rust', '#e06547'], ['Teal', '#34d6c5'], ['Amber', '#e3a544'], ['Green', '#5fb16e'], ['Blue', '#5b8df9'], ['Violet', '#a78bfa'], ['Rose', '#f2749f']];
+    const swatches = ACCENTS.map(([name, hex]) => ({ name: name + ' colour', hex, bd: hex === accent ? 'var(--ink)' : R, pick: () => this.setState({ accent: hex }) }));
+    const papers = Object.keys(PAPERS).map((id) => ({ name: PAPERS[id].name, hex: PAPERS[id].panel, bd: id === paper ? T : R, pick: () => this.setState({ paper: id }) }));
+    const SHOWS = [['clients', 'Client count'], ['week', 'This week’s change'], ['reply', 'Reply time'], ['stay', 'How long clients stay'], ['results', 'Client results'], ['activity', 'Activity feed']];
+    const shows = SHOWS.map(([id, label]) => ({ label, on: !!show[id], toggle: () => this.setState({ show: Object.assign({}, show, { [id]: !show[id] }) }) }));
+    const I = 'var(--ink)';
+    const stats = [
+      { k: 'Price', v: '$120', sub: 'per session', tone: I, on: true },
+      { k: 'Clients', v: '38', sub: 'of 42 spots', tone: I, on: show.clients },
+      { k: 'This week', v: '▲ 3', sub: 'new clients', tone: 'var(--sig)', on: show.week },
+      { k: 'Rating', v: '9.9/10', sub: '284 reviews', tone: I, on: true },
+      { k: 'Replies in', v: '~2 h', sub: 'typically', tone: I, on: show.reply },
+      { k: 'Clients stay', v: '7 mo', sub: 'on average', tone: I, on: show.stay },
+      { k: 'Spots left', v: '4', sub: 'of 42', tone: I, on: true },
+    ].filter((s) => s.on);
+    const has = !!cover;
+    const bd = (id) => (cover === id ? T : R);
+    return {
+      pv, accent, swatches, papers, shows, stats,
+      pitch: st.pitch === undefined ? 'Tempo-based strength blocks, and a written note waiting after every session.' : st.pitch,
+      setPitch: (e) => this.setState({ pitch: e.target.value }),
+      pickNone: () => this.setState({ cover: '' }), pickStudio: () => this.setState({ cover: 'studio' }),
+      pickGym: () => this.setState({ cover: 'gym' }), pickPlates: () => this.setState({ cover: 'plates' }),
+      bdNone: bd(''), bdStudio: bd('studio'), bdGym: bd('gym'), bdPlates: bd('plates'),
+      isStudio: cover === 'studio', isGym: cover === 'gym', isPlates: cover === 'plates', hasCover: has,
+      heroMin: has ? '230px' : '0px',
+      heroInk: has ? '#eaf3f2' : 'var(--ink)', heroInk2: has ? '#c4d2d1' : 'var(--ink2)', heroSig: has ? '#34d6c5' : 'var(--sig)',
+      showResults: show.results, showActivity: show.activity,
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+// Writes every artboard of the click-through into ../project.
+import { writeFileSync, mkdirSync } from 'node:fs';
+import * as patch from './patch.mjs';
+import * as web from './web.mjs';
+import * as web2 from './web2.mjs';
+import * as web3 from './web3.mjs';
+import { app } from './app.mjs';
+
+mkdirSync(new URL('../project/', import.meta.url), { recursive: true });
+const out = (name, text) => { writeFileSync(new URL('../project/' + name + '.dc.html', import.meta.url), text); console.log(name.padEnd(14), text.length); };
+
+const main = patch.main();
+out('Main', main);
+out('Light', patch.light(main));
+out('Quiet', patch.quiet(main));
+out('Coaches', patch.coaches());
+const profile = patch.profile();
+out('Profile', profile);
+out('ProfileNew', patch.profileNew(profile));
+out('Dashboard', patch.dashboard());
+out('Customize', patch.customize());
+out('Compare', web.compare);
+out('Calendar', web.calendar);
+out('Program', web.program);
+out('Leaderboard', web2.leaderboard);
+out('Challenges', web2.challenges);
+out('Watchlist', web2.watchlist);
+out('Earn', web2.earn);
+out('Flow', web3.flow);
+out('Join', web3.join);
+out('Apply', web3.apply);
+out('Login', web3.login);
+out('Clients', web3.clients);
+out('Business', web3.business);
+out('Phone', app('board', 'Shape app, the Coach Board'));
+out('AppProfile', app('coach', 'Shape app, a coach’s page'));
+out('AppCompare', app('compare', 'Shape app, compare two coaches'));
+out('AppCalendar', app('calendar', 'Shape app, the coach calendar'));
+out('AppLeaderboard', app('leaderboard', 'Shape app, the coach leaderboard'));
+out('AppChallenges', app('challenges', 'Shape app, challenges'));
+out('AppDash', app('dash', 'Shape app, the coach’s Today'));
+out('AppMyPage', app('mypage', 'Shape app, Make it yours'));

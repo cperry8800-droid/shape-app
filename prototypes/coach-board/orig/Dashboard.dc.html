@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coach dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:var(--teal)}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.bd{--bg:#070d10;--panel:#0d161a;--panel2:#15242a;--rule:#213339;--ink:#eaf3f2;--ink2:#a9bcbb;--ink3:#8399a0;--teal:#34d6c5;--wash:rgba(52,214,197,.13);--amber:#e3a94a;--coral:#f0806e;--on:#04211e;--seat:#2b4047}
+.p{background:var(--panel);border:1px solid var(--rule);border-radius:8px}
+.l{font:500 10.5px/1.3 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.n{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+.c{border:1px solid var(--rule);background:transparent;border-radius:6px;min-height:36px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.c:hover{border-color:var(--teal)}
+.k{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;font-weight:500;color:var(--ink2)}
+.h{margin:0;font-size:15px;font-weight:600}
+.row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid var(--rule)}
+.g{display:grid;grid-template-columns:minmax(120px,1.1fr) minmax(120px,1fr) 56px 96px 56px 88px 118px;gap:10px;align-items:center;padding:0 16px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 10px;border:1px solid var(--rule);border-radius:6px;white-space:nowrap}
+</style>
+</helmet>
+<div id="top" class="bd" style="min-height: 1200px; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: 'Saira', system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; padding: 6px 20px; border-bottom: 1px solid var(--rule)">
+<a href="#top" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 15px; letter-spacing: .34em">
+<svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M2 1l9 5-9 5z" style="fill: currentColor"></path><path d="M20 8l-8 4.5 8 4.5z" style="fill: var(--teal)"></path></svg>SHAPE</a>
+<span class="l">Coach</span>
+<nav style="display: flex; flex-wrap: wrap">
+<a class="k" href="#top" style="color: var(--ink); box-shadow: inset 0 -2px 0 var(--teal)">Today</a>
+<a class="k" href="#clients">Clients</a>
+<a class="k" href="#top">Programs</a>
+<a class="k" href="#money">Business</a>
+<a class="k" href="Customize.dc.html">My page</a>
+</nav>
+<div style="margin-left: auto; display: flex; gap: 8px">
+<a class="c" href="Profile.dc.html" style="min-height: 40px">See my page</a>
+<button class="c" style="min-height: 40px">Maya Okafor</button>
+</div>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 20px; border-bottom: 1px solid var(--rule)">
+<span class="l" style="margin-right: 4px">Your page this week</span>
+<span class="chip" style="border-color: var(--teal); color: var(--teal)">No. 1 trending in Strength</span>
+<span class="chip">New clients <span class="n" style="font-size: 12px; color: var(--teal)">▲ 3</span></span>
+<span class="chip">Page views <span class="n" style="font-size: 12px">212</span><span class="n" style="font-size: 12px; color: var(--teal)">▲ 18%</span></span>
+<span class="chip">Watching you <span class="n" style="font-size: 12px">14</span></span>
+<span class="chip">Intros booked <span class="n" style="font-size: 12px">9</span></span>
+</div>
+
+<main style="flex: 1; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; padding: 14px 20px">
+
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+
+<section class="p">
+<div style="padding: 14px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 600; line-height: 1.2">Do next</h1>
+<p style="margin: 4px 0 0; color: var(--ink2)">Five things, in the order they matter today.</p>
+</div>
+<sc-for list="{{todo}}" as="x" hint-placeholder-count="5">
+<div class="row">
+<div style="flex: 1; min-width: 0"><div style="font-weight: 600">{{x.a}}</div><div style="margin-top: 2px; font-size: 12.5px; line-height: 1.4; color: {{x.tone}}">{{x.b}}</div></div>
+<button class="c" style="flex: none; min-height: 40px">{{x.act}}</button>
+</div>
+</sc-for>
+</section>
+
+<section class="p">
+<div style="display: flex; align-items: center; gap: 8px; padding: 12px 14px">
+<h2 class="h">Live on your page</h2>
+<span style="width: 7px; height: 7px; border-radius: 50%; background: var(--teal)" aria-hidden="true"></span>
+</div>
+<sc-for list="{{tape}}" as="x" hint-placeholder-count="4">
+<div class="row"><div style="flex: 1; min-width: 0"><div>{{x.a}}</div><div class="l" style="margin-top: 5px; color: {{x.tone}}">{{x.b}}</div></div><span class="n" style="flex: none; font-size: 11px; color: var(--ink3)">{{x.c}}</span></div>
+</sc-for>
+</section>
+
+</div>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+
+<div class="p" style="display: flex; flex-wrap: wrap; overflow: hidden">
+<sc-for list="{{kpis}}" as="s" hint-placeholder-count="6">
+<div style="flex: 1 1 118px; padding: 12px 14px; margin-left: -1px; border-left: 1px solid var(--rule)">
+<div class="l">{{s.k}}</div>
+<div class="n" style="margin-top: 6px; font-size: 18px; font-weight: 600; color: {{s.tone}}">{{s.v}}</div>
+<div style="margin-top: 2px; font-size: 12px; color: var(--ink3)">{{s.sub}}</div>
+</div>
+</sc-for>
+</div>
+
+<section class="p" style="padding: 14px 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<sc-for list="{{metrics}}" as="m" hint-placeholder-count="3">
+<button class="c" onClick="{{m.pick}}" style="border-color: {{m.bd}}; color: {{m.ink}}">{{m.label}}</button>
+</sc-for>
+<span class="l" style="margin-left: 6px">12 weeks</span>
+<span style="margin-left: auto"><span class="n" style="font-size: 20px; font-weight: 600">{{bigVal}}</span><span class="n" style="margin-left: 10px; font-size: 12px; color: var(--teal)">{{bigDelta}}</span></span>
+</div>
+<svg viewBox="0 0 600 170" preserveAspectRatio="none" role="img" aria-label="{{chartLabel}}" style="display: block; width: 100%; height: 190px; margin-top: 12px">
+<line x1="0" y1="32" x2="600" y2="32" style="stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke"></line>
+<line x1="0" y1="91" x2="600" y2="91" style="stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke"></line>
+<line x1="0" y1="150" x2="600" y2="150" style="stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke"></line>
+<polygon points="{{area}}" style="fill: var(--wash)"></polygon>
+<polyline points="{{line}}" style="fill: none; stroke: var(--teal); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke"></polyline>
+</svg>
+<div class="l" style="display: flex; justify-content: space-between; margin-top: 8px"><span>12 weeks ago</span><span>This week</span></div>
+</section>
+
+<section id="clients" class="p">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding: 14px 16px">
+<h2 class="h">Your clients</h2>
+<span style="color: var(--ink2)">Who needs you first is at the top</span>
+<a href="#top" style="margin-left: auto; min-height: 24px; color: var(--teal)">All 38 →</a>
+</div>
+<div style="overflow-x: auto">
+<div style="min-width: 740px">
+<div class="g l" style="min-height: 34px; border-top: 1px solid var(--rule)"><span>Client</span><span>On</span><span>Since</span><span>This week</span><span>Streak</span><span>Last logged</span><span>Status</span></div>
+<sc-for list="{{clients}}" as="c" hint-placeholder-count="7">
+<div class="g" style="min-height: 50px; border-top: 1px solid var(--rule)">
+<span style="font-weight: 600">{{c.name}}</span>
+<span style="font-size: 13px; color: var(--ink2)">{{c.plan}}</span>
+<span class="n" style="font-size: 12.5px">{{c.since}}</span>
+<span style="display: flex; align-items: center; gap: 8px"><span class="n" style="font-size: 12.5px; white-space: nowrap">{{c.week}}</span><span style="flex: 1; height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden" aria-hidden="true"><span style="display: block; height: 100%; width: {{c.pct}}; background: var(--teal)"></span></span></span>
+<span class="n" style="font-size: 12.5px">{{c.streak}}</span>
+<span style="font-size: 13px; color: var(--ink2)">{{c.last}}</span>
+<span class="l" style="color: {{c.tone}}">{{c.status}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+</div>
+
+<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+
+<section class="p">
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 12px 14px">
+<h2 class="h">Your intro times</h2>
+<span class="l" style="margin-left: auto">This week</span>
+</div>
+<sc-for list="{{slots}}" as="s" hint-placeholder-count="6">
+<div class="row" style="min-height: 44px; padding: 0 14px; box-sizing: border-box">
+<span style="width: 44px; font-weight: 600">{{s.day}}</span>
+<span class="n" style="flex: 1; font-size: 13px">{{s.time}}</span>
+<span class="l" style="color: {{s.tone}}">{{s.note}}</span>
+</div>
+</sc-for>
+<div style="padding: 14px; border-top: 1px solid var(--rule)">
+<div style="display: flex; align-items: baseline; gap: 10px">
+<span class="n" style="font-size: 30px; font-weight: 600; line-height: 1">4</span>
+<span style="color: var(--ink2)">spots left of 42</span>
+</div>
+<div style="margin-top: 4px; font-size: 12.5px; color: var(--ink3)">At this pace you are full in about 10 days.</div>
+<div role="img" aria-label="38 of 42 client spots taken" style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 12px">
+<sc-for list="{{seats}}" as="q" hint-placeholder-count="42">
+<span style="width: 12px; height: 12px; border-radius: 3px; background: {{q.bg}}"></span>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px">
+<button class="c" style="flex: 1 1 130px; min-height: 44px">＋ Add intro times</button>
+<button class="c" style="flex: 1 1 130px; min-height: 44px">Change my spots</button>
+</div>
+</div>
+</section>
+
+<section id="money" class="p">
+<div style="padding: 14px">
+<h2 class="h">Money</h2>
+<div style="display: flex; align-items: baseline; gap: 10px; margin-top: 10px">
+<span class="n" style="font-size: 26px; font-weight: 600; line-height: 1">$5,460</span>
+<span style="color: var(--ink2)">paid out this month</span>
+</div>
+</div>
+<div class="row"><span style="flex: 1">Next payout</span><span class="n" style="font-size: 13px">$1,320 · Friday</span></div>
+<div class="row"><span style="flex: 1">Clients who found you on Shape<span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink3)">15% Shape fee</span></span><span class="n" style="font-size: 13px">22</span></div>
+<div class="row"><span style="flex: 1">Clients from your own list<span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink3)">No Shape fee</span></span><span class="n" style="font-size: 13px">16</span></div>
+<div class="row"><span style="flex: 1">Renewals in the next 7 days</span><span class="n" style="font-size: 13px">4 · $720</span></div>
+</section>
+
+</aside>
+</main>
+
+<footer style="display: flex; flex-wrap: wrap; align-items: center; padding: 10px 20px; border-top: 1px solid var(--rule)">
+<span class="l" style="margin-left: auto">Example data · numbers and client names made up for the mockup</span>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const T = 'var(--teal)', A = 'var(--amber)', G = 'var(--ink3)', R = 'var(--rule)', I = 'var(--ink)', I2 = 'var(--ink2)';
+    const fmt = (n) => Number(n).toLocaleString('en-US');
+    const todo = [
+      ['Intro call at 9:00 am', 'New lead, found you on the Board', 'Open', I2],
+      ['Intro call at 11:30 am', 'New lead, searched Strength', 'Open', I2],
+      ['Reply to Jo R.', 'Asked about knee pain 3 hours ago', 'Reply', I2],
+      ['Check in with Dana K.', 'No session logged in 6 days', 'Message', A],
+      ['Sam T. renews in 3 days', 'Monthly coaching · $180', 'View', I2],
+    ].map(([a, b, act, tone]) => ({ a, b, act, tone }));
+    const tape = [
+      ['Someone started watching your page', 'Watching', '12 min', G],
+      ['New 10/10 review', 'Review', '2 h', T],
+      ['Intro booked for Mon 7:30 am', 'Intro', '3 h', T],
+      ['Jo R. squatted 100 kg', 'Client result', '5 h', T],
+    ].map(([a, b, c, tone]) => ({ a, b, c, tone }));
+    const kpis = [
+      ['Clients', '38', 'of 42 spots', I], ['New this week', '▲ 3', 'most in Strength', T], ['Paid out', '$5,460', 'this month so far', I],
+      ['Rating', '9.9/10', '284 reviews', I], ['You reply in', '~2 h', 'typically', I], ['Clients stay', '7 mo', 'on average', I],
+    ].map(([k, v, sub, tone]) => ({ k, v, sub, tone }));
+    const SERIES = {
+      earn: { label: 'Earnings', vals: [980, 1010, 1040, 1020, 1110, 1150, 1140, 1210, 1260, 1250, 1300, 1380], big: (v) => '$' + fmt(v) + ' this week', unit: '$' },
+      clients: { label: 'Clients', vals: [27, 28, 28, 29, 30, 31, 31, 33, 34, 34, 35, 38], big: (v) => v + ' clients', unit: '' },
+      score: { label: 'Shape Score', vals: [1820, 1870, 1905, 1990, 2040, 2110, 2160, 2230, 2290, 2350, 2416, 2480], big: (v) => fmt(v) + ' pts', unit: '' },
+    };
+    const metric = st.metric || 'earn';
+    const s = SERIES[metric];
+    const lo = Math.min.apply(null, s.vals), hi = Math.max.apply(null, s.vals);
+    const pts = s.vals.map((v, i) => [25 + i * 50, Math.round(150 - ((v - lo) / (hi - lo)) * 118)]);
+    const line = pts.map((p) => p.join(',')).join(' ');
+    const area = line + ' 575,170 25,170';
+    const delta = s.vals[11] - s.vals[10];
+    const metrics = Object.keys(SERIES).map((id) => ({ label: SERIES[id].label, bd: id === metric ? T : R, ink: id === metric ? T : I2, pick: () => this.setState({ metric: id }) }));
+    const clients = [
+      ['Dana K.', 'Monthly coaching', '4 mo', 0, 3, '—', '6 days ago', 'Gone quiet', A],
+      ['Morgan L.', 'Hypertrophy 8', '6 wk', 0, 1, '—', '9 days ago', 'Gone quiet', A],
+      ['Sam T.', 'Monthly coaching', '11 mo', 2, 3, '31 wk', 'Yesterday', 'Renews in 3 days', I2],
+      ['Chris B.', 'Monthly coaching', '1 wk', 1, 3, '1 wk', 'Yesterday', 'New this week', T],
+      ['Jo R.', 'Monthly coaching', '9 mo', 3, 3, '14 wk', 'Today', 'On track', G],
+      ['Priya S.', 'Strength Block 3', '3 wk', 2, 2, '3 wk', 'Today', 'On track', G],
+      ['Alex M.', '1:1 sessions', '2 yr', 1, 1, '9 wk', '2 days ago', 'On track', G],
+    ].map(([name, plan, since, done, of, streak, last, status, tone]) => ({ name, plan, since, week: done + ' of ' + of, pct: Math.round((done / of) * 100) + '%', streak, last, status, tone }));
+    const slots = [['Sat', '9:00 am', 'Booked'], ['Sat', '11:30 am', 'Booked'], ['Mon', '7:30 am', 'Booked'], ['Mon', '6:00 pm', 'Open'], ['Tue', '12:15 pm', 'Open'], ['Thu', '5:30 pm', 'Open']]
+      .map(([day, time, note]) => ({ day, time, note, tone: note === 'Booked' ? T : G }));
+    const seats = [];
+    for (let i = 0; i < 42; i++) seats.push({ bg: i < 38 ? 'var(--seat)' : T });
+    return {
+      todo, tape, kpis, metrics, line, area, clients, slots, seats,
+      bigVal: s.big(s.vals[11]),
+      bigDelta: '▲ ' + s.unit + fmt(delta) + ' on last week',
+      chartLabel: s.label + ' over the last 12 weeks',
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coach Board in the app</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:var(--teal)}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.bd{--bg:#070d10;--panel:#0d161a;--panel2:#15242a;--rule:#213339;--ink:#eaf3f2;--ink2:#a9bcbb;--ink3:#8399a0;--teal:#34d6c5;--wash:rgba(52,214,197,.13);--amber:#e3a94a;--coral:#f0806e;--on:#04211e}
+.p{background:var(--panel);border:1px solid var(--rule);border-radius:8px}
+.l{font:500 10.5px/1.3 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.n{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+.c{border:1px solid var(--rule);background:transparent;border-radius:6px;min-height:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+</style>
+</helmet>
+<div class="bd" style="width: 390px; height: 844px; box-sizing: border-box; padding: 16px; background: var(--bg); color: var(--ink); font-family: 'Saira', system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+
+<div style="display: flex; align-items: center; gap: 8px; min-height: 44px">
+<h1 style="margin: 0; font-size: 24px; font-weight: 600">The Board<span aria-hidden="true" style="color: var(--teal)">.</span></h1>
+<span class="l" style="margin-left: auto">Trending this week</span>
+</div>
+
+<div style="display: flex; gap: 6px">
+<button class="c" style="flex: 1; border-color: var(--teal)"><span style="font-weight: 600; letter-spacing: .06em">MAYA</span><span class="n" style="font-size: 12px; color: var(--teal)">▲ 3</span></button>
+<button class="c" style="flex: 1"><span style="font-weight: 600; letter-spacing: .06em">DIEGO</span><span class="n" style="font-size: 12px; color: var(--teal)">▲ 2</span></button>
+<button class="c" style="flex: 1"><span style="font-weight: 600; letter-spacing: .06em">RAE</span><span class="n" style="font-size: 12px; color: var(--teal)">▲ 2</span></button>
+<button class="c" style="flex: 1"><span style="font-weight: 600; letter-spacing: .06em">PRIYA</span><span class="n" style="font-size: 12px; color: var(--coral)">Full</span></button>
+</div>
+
+<section class="p" style="padding: 14px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="flex: none; width: 44px; height: 44px; border-radius: 8px; background: var(--wash); color: var(--teal); display: grid; place-items: center; font-weight: 700; font-size: 16px" aria-hidden="true">MO</span>
+<div style="flex: 1; min-width: 0">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.2">Maya Okafor</h2>
+<div style="margin-top: 2px; font-size: 13px; color: var(--ink2)">Strength & Hypertrophy · Brooklyn, NY</div>
+</div>
+<button class="c" aria-label="Watch Maya Okafor" style="flex: none; width: 44px; padding: 0">☆</button>
+</div>
+<div style="display: flex; align-items: baseline; gap: 8px; margin-top: 14px">
+<span class="n" style="font-size: 26px; font-weight: 600; line-height: 1">$120</span>
+<span style="color: var(--ink2)">per session</span>
+<span class="n" style="margin-left: auto; font-size: 12px; color: var(--teal)">▲ 3 clients this week</span>
+</div>
+<svg viewBox="0 0 330 72" preserveAspectRatio="none" role="img" aria-label="Shape Score rising over the last 12 weeks" style="display: block; width: 100%; height: 80px; margin-top: 12px">
+<polygon points="0,62 30,58 60,60 90,50 120,52 150,44 180,46 210,36 240,38 270,28 300,24 330,14 330,72 0,72" style="fill: var(--wash)"></polygon>
+<polyline points="0,62 30,58 60,60 90,50 120,52 150,44 180,46 210,36 240,38 270,28 300,24 330,14" style="fill: none; stroke: var(--teal); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke"></polyline>
+</svg>
+<div class="l" style="display: flex; justify-content: space-between; margin-top: 6px"><span>Shape Score · 12 weeks</span><span style="color: var(--ink)">2,480 pts</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule)">
+<div><div class="l">Clients</div><div class="n" style="margin-top: 4px; font-size: 16px; font-weight: 600">38 <span style="font-size: 12px; font-weight: 400; color: var(--ink3)">of 42 spots</span></div></div>
+<div><div class="l">Rating</div><div class="n" style="margin-top: 4px; font-size: 16px; font-weight: 600">9.9/10 <span style="font-size: 12px; font-weight: 400; color: var(--ink3)">284 reviews</span></div></div>
+<div><div class="l">Replies in</div><div class="n" style="margin-top: 4px; font-size: 16px; font-weight: 600">~2 h</div></div>
+<div><div class="l">Clients stay</div><div class="n" style="margin-top: 4px; font-size: 16px; font-weight: 600">7 mo <span style="font-size: 12px; font-weight: 400; color: var(--ink3)">on average</span></div></div>
+</div>
+</section>
+
+<div>
+<div class="l" style="display: flex; justify-content: space-between"><span>Open intro times</span><span style="color: var(--amber)">4 spots left</span></div>
+<div style="display: flex; gap: 6px; margin-top: 8px">
+<button class="c" style="flex: 1; padding: 0 6px; border-color: var(--teal); background: var(--wash); color: var(--teal)">Sat 9:00 am</button>
+<button class="c" style="flex: 1; padding: 0 6px">Mon 7:30 am</button>
+<button class="c" style="flex: 1; padding: 0 6px">Mon 6:00 pm</button>
+</div>
+</div>
+
+<button style="min-height: 48px; border: 0; border-radius: 6px; background: var(--teal); color: var(--on); font-weight: 600; font-size: 15px">Book free intro · Sat 9:00 am</button>
+
+<section>
+<div class="l" style="display: flex; align-items: center; gap: 6px">Live<span style="width: 6px; height: 6px; border-radius: 50%; background: var(--teal)" aria-hidden="true"></span></div>
+<div style="display: flex; gap: 10px; padding: 9px 0; margin-top: 4px; border-bottom: 1px solid var(--rule)">
+<span style="flex: 1; min-width: 0; line-height: 1.35"><b style="font-weight: 600">Rae Lindqvist</b> got a 10/10 review</span>
+<span class="n" style="flex: none; font-size: 11px; color: var(--ink3)">14 min</span>
+</div>
+<div style="display: flex; gap: 10px; padding: 9px 0">
+<span style="flex: 1; min-width: 0; line-height: 1.35"><b style="font-weight: 600">A client of Diego Alvarez</b> ran a 3:04 marathon</span>
+<span class="n" style="flex: none; font-size: 11px; color: var(--ink3)">31 min</span>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coach profile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:var(--teal)}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.bd{--bg:#070d10;--panel:#0d161a;--panel2:#15242a;--rule:#213339;--ink:#eaf3f2;--ink2:#a9bcbb;--ink3:#8399a0;--teal:#34d6c5;--amber:#e3a94a;--coral:#f0806e;--seat:#2b4047;--wash:color-mix(in srgb,var(--acc) 15%,transparent)}
+.p{background:var(--panel);border:1px solid var(--rule);border-radius:8px}
+.l{font:500 10.5px/1.3 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.n{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+.c{border:1px solid var(--rule);background:transparent;border-radius:6px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;gap:8px}
+.c:hover{border-color:var(--acc)}
+.r{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--rule);padding:11px 14px;box-sizing:border-box}
+.r:hover{background:var(--panel2)}
+.k{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;font-weight:500;color:var(--ink2)}
+.h{margin:0;font-size:16px;font-weight:600}
+.row{display:flex;align-items:center;gap:12px;padding:11px 16px;border-top:1px solid var(--rule)}
+.cta{width:100%;min-height:48px;border:0;border-radius:6px;background:var(--acc);color:#0a1114;font-weight:600;font-size:15px}
+</style>
+</helmet>
+<div id="top" class="bd" style="--acc: {{accent}}; min-height: 2180px; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: 'Saira', system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; padding: 6px 20px; border-bottom: 1px solid var(--rule)">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 15px; letter-spacing: .34em">
+<svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M2 1l9 5-9 5z" style="fill: currentColor"></path><path d="M20 8l-8 4.5 8 4.5z" style="fill: var(--teal)"></path></svg>SHAPE</a>
+<nav style="display: flex; flex-wrap: wrap">
+<a class="k" href="Main.dc.html">Board</a>
+<a class="k" href="Coaches.dc.html" style="color: var(--ink); box-shadow: inset 0 -2px 0 var(--teal)">Coaches</a>
+<a class="k" href="#top">Leaderboard</a>
+<a class="k" href="#top">Kitchen</a>
+<a class="k" href="#top">Community</a>
+<a class="k" href="#top">Pricing</a>
+</nav>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 8px">
+<button class="c">Log in</button>
+<button style="min-height: 40px; padding: 0 16px; border: 0; border-radius: 6px; background: var(--teal); color: #04211e; font-weight: 600">Get started</button>
+</div>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 0 20px; border-bottom: 1px solid var(--rule)">
+<a class="k" href="Coaches.dc.html" style="padding-left: 0">← All coaches</a>
+<span class="l">{{crumb}}</span>
+<span class="l" style="margin-left: auto; color: var(--teal)">{{rank}}</span>
+</div>
+
+<main style="flex: 1; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; padding: 14px 20px">
+
+<div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+
+<section class="p" style="position: relative; overflow: hidden; border-top: 3px solid var(--acc)">
+<sc-if value="{{coverMaya}}" hint-placeholder-val="{{ true }}">
+<img src="/_blob/a0372b30c148125401a6a09829dd145a" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+</sc-if>
+<sc-if value="{{coverNadia}}" hint-placeholder-val="{{ false }}">
+<img src="/_blob/0fedee57bdb05c1b6af118037658ea8a" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+</sc-if>
+<sc-if value="{{hasCover}}" hint-placeholder-val="{{ true }}">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,13,16,.95) 0%, rgba(7,13,16,.82) 50%, rgba(7,13,16,.35) 100%)"></div>
+</sc-if>
+<div style="position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px; padding: 18px; min-height: {{heroMin}}; box-sizing: border-box">
+<sc-if value="{{isMaya}}" hint-placeholder-val="{{ true }}">
+<img src="/_blob/cb080c4294d7003fe30d4b82c959c7cf" alt="Maya Okafor" style="flex: none; width: 112px; height: 112px; object-fit: cover; border-radius: 8px">
+</sc-if>
+<sc-if value="{{fresh}}" hint-placeholder-val="{{ false }}">
+<img src="/_blob/38ef34563c353344d84b7659a58efd16" alt="Nadia Chen" style="flex: none; width: 112px; height: 112px; object-fit: cover; border-radius: 8px">
+</sc-if>
+<div style="flex: 1 1 320px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span class="l" style="color: var(--teal)">✓ Verified</span>
+<span class="l" style="padding: 4px 8px; border: 1px solid var(--rule); border-radius: 4px">{{tier}}</span>
+<span class="l" style="padding: 4px 8px; border: 1px solid var(--rule); border-radius: 4px">{{kind}}</span>
+</div>
+<h1 style="margin: 8px 0 0; font-size: 30px; font-weight: 600; line-height: 1.15">{{name}}</h1>
+<div style="margin-top: 4px; font-size: 15px; color: var(--ink2)">{{role}} · {{city}}</div>
+<p style="margin: 10px 0 0; max-width: 62ch; line-height: 1.55; color: var(--ink2)">{{why}}</p>
+<div class="l" style="margin-top: 10px">{{certs}}</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-self: flex-start; gap: 6px">
+<button class="c" onClick="{{toggleWatch}}" style="background: var(--panel); color: {{watchTone}}">{{watchLabel}}</button>
+<button class="c" style="background: var(--panel)">Message</button>
+<button class="c" style="background: var(--panel)">Share</button>
+</div>
+</div>
+</section>
+
+<div class="p" style="display: flex; flex-wrap: wrap; overflow: hidden">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="7">
+<div style="flex: 1 1 112px; padding: 12px 14px; margin-left: -1px; border-left: 1px solid var(--rule)">
+<div class="l">{{s.k}}</div>
+<div class="n" style="margin-top: 6px; font-size: 18px; font-weight: 600; color: {{s.tone}}">{{s.v}}</div>
+<div style="margin-top: 2px; font-size: 12px; color: var(--ink3)">{{s.sub}}</div>
+</div>
+</sc-for>
+</div>
+
+<section class="p" style="padding: 14px 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<sc-for list="{{metrics}}" as="m" hint-placeholder-count="2">
+<button class="c" onClick="{{m.pick}}" style="min-height: 36px; border-color: {{m.bd}}; color: {{m.ink}}">{{m.label}}</button>
+</sc-for>
+<span class="l" style="margin-left: 6px">12 weeks</span>
+<span style="margin-left: auto"><span class="n" style="font-size: 20px; font-weight: 600">{{bigVal}}</span><span class="n" style="margin-left: 10px; font-size: 12px; color: {{bigTone}}">{{bigDelta}}</span></span>
+</div>
+<svg viewBox="0 0 600 170" preserveAspectRatio="none" role="img" aria-label="{{chartLabel}}" style="display: block; width: 100%; height: 190px; margin-top: 12px">
+<line x1="0" y1="32" x2="600" y2="32" style="stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke"></line>
+<line x1="0" y1="91" x2="600" y2="91" style="stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke"></line>
+<line x1="0" y1="150" x2="600" y2="150" style="stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke"></line>
+<polygon points="{{area}}" style="fill: var(--wash)"></polygon>
+<polyline points="{{line}}" style="fill: none; stroke: var(--acc); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke"></polyline>
+</svg>
+<div style="display: flex; align-items: flex-end; gap: 6px; height: 40px; margin-top: 6px" aria-hidden="true">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="12">
+<span style="flex: 1; height: {{b.h}}; background: {{b.bg}}; border-radius: 2px 2px 0 0"></span>
+</sc-for>
+</div>
+<div class="l" style="display: flex; justify-content: space-between; margin-top: 8px"><span>12 weeks ago</span><span>Bars: sessions coached each week</span><span>This week</span></div>
+<sc-if value="{{fresh}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 10px 0 0; color: var(--ink2)">{{first}} just listed. The line fills in from the first full week.</p>
+</sc-if>
+<div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule)">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px">
+<h2 class="h" style="font-size: 14px">Coach ladder</h2>
+<span class="n" style="margin-left: auto; font-size: 12px; color: var(--ink2)">{{ladderNote}}</span>
+</div>
+<div style="display: flex; gap: 4px; margin-top: 10px" aria-hidden="true">
+<sc-for list="{{ladder}}" as="g" hint-placeholder-count="4">
+<span style="flex: 1; height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden"><span style="display: block; height: 100%; width: {{g.w}}; background: var(--acc)"></span></span>
+</sc-for>
+</div>
+<div class="l" style="display: flex; justify-content: space-between; margin-top: 8px"><span>Certified</span><span>Pro</span><span>Elite</span><span>Master</span><span>Icon</span></div>
+</div>
+</section>
+
+<nav class="p" aria-label="On this page" style="display: flex; flex-wrap: wrap; padding: 0 6px">
+<a class="k" href="#about">About</a>
+<a class="k" href="#studio">Studio</a>
+<a class="k" href="#results">Client results</a>
+<a class="k" href="#reviews">Reviews</a>
+<a class="k" href="#activity">Activity</a>
+</nav>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px">
+
+<section id="about" class="p" style="flex: 1 1 340px; min-width: 0; padding: 16px">
+<h2 class="h">About</h2>
+<p style="margin: 10px 0 0; line-height: 1.6; color: var(--ink2)">{{bio}}</p>
+<div class="l" style="margin-top: 16px">Works on</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px">
+<sc-for list="{{specs}}" as="x" hint-placeholder-count="4">
+<span style="padding: 6px 10px; border: 1px solid var(--rule); border-radius: 6px; font-size: 13px">{{x.t}}</span>
+</sc-for>
+</div>
+<div class="l" style="margin-top: 16px">Credentials</div>
+<sc-for list="{{creds}}" as="x" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--rule)"><span>{{x.t}}</span><span class="l" style="color: var(--teal)">✓ Checked by Shape</span></div>
+</sc-for>
+<div class="l" style="margin-top: 16px">How you meet</div>
+<p style="margin: 6px 0 0; line-height: 1.5; color: var(--ink2)">{{meet}}</p>
+<sc-if value="{{isMaya}}" hint-placeholder-val="{{ true }}">
+<div class="l" style="margin-top: 16px">From the studio</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px">
+<img src="/_blob/a0372b30c148125401a6a09829dd145a" alt="Tempo week in the studio" style="width: 100%; height: 96px; object-fit: cover; border-radius: 6px">
+<img src="/_blob/a380613e29ca6ee584e3c320b40225d2" alt="The Brooklyn studio" style="width: 100%; height: 96px; object-fit: cover; border-radius: 6px">
+<img src="/_blob/dc09ac7feabb8bbca99de524c8fb841f" alt="A client lifting" style="width: 100%; height: 96px; object-fit: cover; border-radius: 6px">
+</div>
+</sc-if>
+</section>
+
+<section id="reviews" class="p" style="flex: 1 1 340px; min-width: 0">
+<div style="padding: 16px">
+<h2 class="h">Reviews</h2>
+<div style="display: flex; align-items: baseline; gap: 10px; margin-top: 10px">
+<span class="n" style="font-size: 30px; font-weight: 600; line-height: 1">{{ratingBig}}</span>
+<span style="color: var(--ink2)">{{ratingSub}}</span>
+</div>
+<div style="margin-top: 14px">
+<sc-for list="{{dist}}" as="d" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 10px; padding: 4px 0">
+<span class="n" style="width: 74px; font-size: 12px; color: var(--ink2)">{{d.k}}</span>
+<span style="flex: 1; height: 8px; border-radius: 4px; background: var(--rule); overflow: hidden"><span style="display: block; height: 100%; width: {{d.w}}; background: var(--acc)"></span></span>
+<span class="n" style="width: 34px; text-align: right; font-size: 12px">{{d.n}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<sc-for list="{{reviews}}" as="x" hint-placeholder-count="3">
+<div class="row"><div style="flex: 1; min-width: 0"><div style="font-weight: 600">{{x.a}}</div><div style="margin-top: 2px; font-size: 12.5px; color: var(--ink3)">{{x.b}}</div></div><span class="n" style="flex: none; font-size: 12px; color: var(--ink2)">{{x.c}}</span></div>
+</sc-for>
+<p style="margin: 0; padding: 12px 16px; border-top: 1px solid var(--rule); color: var(--ink2); line-height: 1.5">{{reviewNote}}</p>
+</section>
+
+</div>
+
+<section id="studio" class="p" style="padding: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px">
+<h2 class="h">Studio</h2>
+<span style="color: var(--ink2)">Programs and coaching you can start today</span>
+</div>
+<sc-if value="{{isMaya}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px">
+<div style="border: 1px solid var(--rule); border-radius: 8px; overflow: hidden">
+<img src="/_blob/dc09ac7feabb8bbca99de524c8fb841f" alt="" style="display: block; width: 100%; height: 110px; object-fit: cover">
+<div style="padding: 12px"><div class="l">Program · 2 weeks</div><div style="margin-top: 6px; font-weight: 600; font-size: 15px">Strength Block 3</div><div style="margin-top: 4px; font-size: 12.5px; line-height: 1.45; color: var(--ink2)">2 days a week · barbells, machines, cables</div><div class="n" style="margin-top: 10px; font-size: 16px; font-weight: 600">$59</div></div>
+</div>
+<div style="border: 1px solid var(--rule); border-radius: 8px; overflow: hidden">
+<img src="/_blob/7eb8db9b6d2ac414bb220ff43d0c7a16" alt="" style="display: block; width: 100%; height: 110px; object-fit: cover">
+<div style="padding: 12px"><div class="l">Program · 1 week</div><div style="margin-top: 6px; font-weight: 600; font-size: 15px">Hypertrophy 8</div><div style="margin-top: 4px; font-size: 12.5px; line-height: 1.45; color: var(--ink2)">1 day a week · machines and cables</div><div class="n" style="margin-top: 10px; font-size: 16px; font-weight: 600">$49</div></div>
+</div>
+<div style="border: 1px solid var(--rule); border-radius: 8px; padding: 12px; display: flex; flex-direction: column"><div class="l">Coaching</div><div style="margin-top: 6px; font-weight: 600; font-size: 15px">Monthly coaching</div><div style="margin-top: 4px; font-size: 12.5px; line-height: 1.45; color: var(--ink2)">A program written for your week, with a note on every session</div><div class="n" style="margin-top: auto; padding-top: 10px; font-size: 16px; font-weight: 600">$180 <span style="font-size: 12px; font-weight: 400; color: var(--ink3)">per month</span></div></div>
+<div style="border: 1px solid var(--rule); border-radius: 8px; padding: 12px; display: flex; flex-direction: column"><div class="l">Session</div><div style="margin-top: 6px; font-weight: 600; font-size: 15px">1:1 session</div><div style="margin-top: 4px; font-size: 12.5px; line-height: 1.45; color: var(--ink2)">60 minutes, in the Brooklyn studio or on video</div><div class="n" style="margin-top: auto; padding-top: 10px; font-size: 16px; font-weight: 600">$120 <span style="font-size: 12px; font-weight: 400; color: var(--ink3)">per session</span></div></div>
+</div>
+</sc-if>
+<sc-if value="{{fresh}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px">
+<div style="border: 1px solid var(--rule); border-radius: 8px; padding: 12px"><div class="l">Coaching</div><div style="margin-top: 6px; font-weight: 600; font-size: 15px">Monthly coaching</div><div style="margin-top: 4px; font-size: 12.5px; line-height: 1.45; color: var(--ink2)">Ongoing plans, check-ins and a reply to every food log</div><div class="n" style="margin-top: 10px; font-size: 16px; font-weight: 600">$125 <span style="font-size: 12px; font-weight: 400; color: var(--ink3)">per month</span></div></div>
+<div style="border: 1px solid var(--rule); border-radius: 8px; padding: 12px"><div class="l">Meal plan</div><div style="margin-top: 6px; font-weight: 600; font-size: 15px">Two-week meal plan</div><div style="margin-top: 4px; font-size: 12.5px; line-height: 1.45; color: var(--ink2)">Built to your macros and your week</div><div class="n" style="margin-top: 10px; font-size: 16px; font-weight: 600">$60</div></div>
+</div>
+</sc-if>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px">
+
+<section id="results" class="p" style="flex: 1 1 340px; min-width: 0">
+<div style="padding: 16px"><h2 class="h">Client results</h2></div>
+<sc-for list="{{results}}" as="x" hint-placeholder-count="3">
+<div class="row"><div style="flex: 1; min-width: 0"><div style="font-weight: 500">{{x.a}}</div><div style="margin-top: 2px; font-size: 12.5px; color: var(--ink3)">{{x.b}}</div></div><span class="n" style="flex: none; font-size: 12px; color: var(--ink2)">{{x.c}}</span></div>
+</sc-for>
+<p style="margin: 0; padding: 12px 16px; border-top: 1px solid var(--rule); color: var(--ink2); line-height: 1.5">{{resultNote}}</p>
+</section>
+
+<section id="activity" class="p" style="flex: 1 1 340px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 8px; padding: 16px"><h2 class="h">Activity</h2><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--teal)" aria-hidden="true"></span></div>
+<sc-for list="{{activity}}" as="x" hint-placeholder-count="4">
+<div class="row"><div style="flex: 1; min-width: 0"><div style="font-weight: 500">{{x.a}}</div><div class="l" style="margin-top: 5px; color: {{x.tone}}">{{x.b}}</div></div><span class="n" style="flex: none; font-size: 12px; color: var(--ink2)">{{x.c}}</span></div>
+</sc-for>
+</section>
+
+</div>
+</div>
+
+<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+
+<section class="p">
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 12px 14px">
+<h2 class="h" style="font-size: 15px">Open intro times</h2>
+<span class="l" style="margin-left: auto">This week</span>
+</div>
+<sc-for list="{{slots}}" as="s" hint-placeholder-count="5">
+<button class="r" onClick="{{s.pick}}" style="align-items: center; min-height: 44px; padding: 0 14px; background: {{s.bg}}">
+<span style="width: 44px; font-weight: 600">{{s.day}}</span>
+<span class="n" style="flex: 1">{{s.time}}</span>
+<span class="l" style="color: {{s.tone}}">{{s.note}}</span>
+</button>
+</sc-for>
+<div style="padding: 14px; border-top: 1px solid var(--rule)">
+<div style="display: flex; align-items: baseline; gap: 10px">
+<span class="n" style="font-size: 30px; font-weight: 600; line-height: 1; color: {{spotTone}}">{{spotBig}}</span>
+<span style="color: var(--ink2)">{{spotLabel}}</span>
+</div>
+<div style="margin-top: 4px; font-size: 12.5px; color: var(--ink3)">{{spotSub}}</div>
+<div role="img" aria-label="{{seatLabel}}" style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 12px">
+<sc-for list="{{seats}}" as="q" hint-placeholder-count="40">
+<span style="width: 12px; height: 12px; border-radius: 3px; background: {{q.bg}}"></span>
+</sc-for>
+</div>
+<div class="l" style="display: flex; gap: 14px; margin-top: 10px">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: var(--seat)"></span>Taken</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: var(--teal)"></span>Open</span>
+</div>
+</div>
+</section>
+
+<section class="p" style="padding: 14px">
+<div style="display: flex; gap: 6px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+<button class="c" onClick="{{m.pick}}" style="flex: 1; justify-content: center; min-height: 44px; font-weight: 600; border-color: {{m.bd}}; color: {{m.ink}}; background: {{m.bg}}">{{m.label}}</button>
+</sc-for>
+</div>
+<div style="margin-top: 12px">
+<sc-for list="{{lines}}" as="x" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 6px 0"><span style="color: var(--ink2)">{{x.k}}</span><span class="n" style="font-size: 13px; text-align: right">{{x.v}}</span></div>
+</sc-for>
+</div>
+<button class="cta" style="margin-top: 10px">{{cta}}</button>
+<p style="margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink3)">{{fine}}</p>
+<button class="c" style="width: 100%; justify-content: center; min-height: 44px; margin-top: 10px">Tell me when a spot opens</button>
+</section>
+
+<section class="p">
+<div style="padding: 12px 14px"><h2 class="h" style="font-size: 15px">People also watch</h2></div>
+<sc-for list="{{also}}" as="w" hint-placeholder-count="3">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 14px; border-top: 1px solid var(--rule)">
+<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">{{w.name}}</span><span style="display: block; font-size: 12px; color: var(--ink3)">{{w.sub}}</span></span>
+<span class="n" style="font-size: 13px; color: {{w.tone}}">{{w.move}}</span>
+</a>
+</sc-for>
+</section>
+
+</aside>
+</main>
+
+<footer style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 20px; border-top: 1px solid var(--rule)">
+<span class="l" style="margin-left: auto">{{footNote}}</span>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#e07a5f","options":["#e07a5f","#34d6c5","#d8b25a","#8fb8ff"],"section":"Coach colour"},"cover":{"editor":"boolean","default":true,"section":"Background photo"},"fresh":{"editor":"boolean","default":false,"section":"Data"},"$preview":{"width":1440,"height":2180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const fresh = this.props.fresh ?? /*F*/false;
+    const accent = this.props.accent ?? /*A*/'#e07a5f';
+    const cover = this.props.cover ?? /*C*/true;
+    const T = 'var(--teal)', A = 'var(--amber)', G = 'var(--ink3)', R = 'var(--rule)', I = 'var(--ink)', I2 = 'var(--ink2)', AC = 'var(--acc)';
+    const fmt = (n) => Number(n).toLocaleString('en-US');
+    const kv = (k, v) => ({ k, v });
+    const pack = (a) => a.map(([x, y, z, tone]) => ({ a: x, b: y, c: z, tone: tone || G }));
+    const maya = {
+      id: 'maya', name: 'Maya Okafor', role: 'Strength & Hypertrophy', city: 'Brooklyn, NY', kind: 'Trainer', tier: 'Elite',
+      price: 120, per: 'session', clients: 38, cap: 42, wk: 3, rating: 9.9, reviews: 284, score: 2480, reply: '~2 h', stay: '7 mo', weeks: 12,
+      why: 'Tempo-based strength blocks, and a written note waiting after every session.',
+      bio: 'I rebuilt my programming around tempo work. Every session gets a note after, so you always know why the program is the program.',
+      certs: 'NASM-CPT · USAW-L1 · FMS-L2 · 9 years coaching',
+      specs: ['Strength', 'Hypertrophy', 'Tempo work', 'First-time lifters'],
+      creds: ['NASM Certified Personal Trainer', 'USA Weightlifting Level 1', 'Liability insurance'],
+      meet: 'In person at the Brooklyn studio, or on video. Programs and notes arrive in the Shape app.',
+      crumb: 'Coaches / Strength / Maya Okafor', rank: 'No. 1 trending in Strength this week',
+      times: ['Sat 9:00 am', 'Mon 7:30 am', 'Mon 6:00 pm', 'Tue 12:15 pm', 'Thu 5:30 pm'],
+      dist: [['10 / 10', 262], ['9 / 10', 18], ['8 / 10', 3], ['7 or less', 1]],
+      reviewRows: [['10/10', 'Client for 9 months', 'This week'], ['10/10', 'Client for 2 years', 'Last week'], ['9/10', 'Client for 4 months', '2 weeks ago']],
+      results: [['A client squatted 100 kg for the first time', '12 weeks in', 'This week'], ['A client added 15 kg to their deadlift', 'Strength Block 3', 'Last week'], ['A client logged 24 sessions in a row', 'No missed weeks', 'Last week']],
+      activity: [['Took on a new client', 'New client', '2 min', T], ['A client squatted 100 kg', 'Client result', '2 h', T], ['Published a new program, Hypertrophy 8', 'Studio', '1 d'], ['Got a 10/10 review', 'Review', '2 d'], ['Opened 5 intro times for this week', 'Intros', '3 d']],
+      also: [['Leo Martins', 'Powerlifting · Lisbon', '▲ 1', T], ['Tomás Reyes', 'CrossFit · Miami', '—', G], ['Diego Alvarez', 'Endurance · Austin, TX', '▲ 2', T]],
+    };
+    const nadia = {
+      id: 'nadia', name: 'Nadia Chen', role: 'Gut health & functional nutrition', city: 'Toronto', kind: 'Nutritionist', tier: 'Certified',
+      price: 125, per: 'month', clients: 1, cap: 10, wk: 0, rating: null, reviews: 0, score: 40, reply: '—', stay: '—', weeks: 2,
+      why: 'Plant-forward plans for a calmer gut.',
+      bio: 'I work with people whose stomach decides their day. We start with what you already eat, change one thing a week, and keep what holds.',
+      certs: 'RDN · 6 years in practice',
+      specs: ['Gut health', 'Functional nutrition', 'Plant-forward'],
+      creds: ['Registered Dietitian Nutritionist', 'Liability insurance'],
+      meet: 'On video. Plans, food logs and replies live in the Shape app.',
+      crumb: 'Coaches / Sports nutrition / Nadia Chen', rank: 'Just listed · 2 days ago',
+      times: ['Sat 9:00 am', 'Sat 11:30 am', 'Mon 7:30 am', 'Tue 12:15 pm', 'Wed 6:00 pm'],
+      dist: [['10 / 10', 0], ['9 / 10', 0], ['8 / 10', 0], ['7 or less', 0]],
+      reviewRows: [], results: [],
+      activity: [['Opened 5 intro times for this week', 'Intros', '2 d', T], ['Listed on Shape', 'Just listed', '2 d', A], ['Certificate and insurance checked by Shape', 'Verified', '3 d', T]],
+      also: [['Rae Lindqvist', 'Sports nutrition · Stockholm', '▲ 2', T], ['Claire Donovan', 'Performance nutrition · London', '▲ 1', T]],
+    };
+    const cur = fresh ? nadia : maya;
+    const first = cur.name.split(' ')[0];
+    const seed = (s) => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
+    const rng = (s) => () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+
+    const stats = [
+      { k: 'Price', v: '$' + cur.price, sub: 'per ' + cur.per, tone: I },
+      { k: 'Clients', v: String(cur.clients), sub: 'of ' + cur.cap + ' spots', tone: I },
+      { k: 'This week', v: cur.wk ? '▲ ' + cur.wk : '—', sub: cur.wk ? 'new clients' : 'no change', tone: cur.wk ? T : I },
+      { k: 'Rating', v: cur.rating == null ? 'New' : cur.rating + '/10', sub: cur.reviews ? fmt(cur.reviews) + ' reviews' : 'No reviews yet', tone: I },
+      { k: 'Replies in', v: cur.reply, sub: cur.reply === '—' ? 'Too early to say' : 'typically', tone: I },
+      { k: 'Clients stay', v: cur.stay, sub: cur.stay === '—' ? 'Too early to say' : 'on average', tone: I },
+      { k: 'Shape Score', v: fmt(cur.score), sub: cur.tier + ' tier', tone: I },
+    ];
+
+    const series = (key) => {
+      const r = rng(seed(cur.id + key));
+      const end = key === 'clients' ? cur.clients : cur.score;
+      const step = key === 'clients' ? Math.max(0.6, cur.clients / 16) : Math.max(4, cur.score / 38);
+      const out = new Array(12).fill(null);
+      let v = end;
+      for (let i = 11; i >= 12 - cur.weeks; i--) {
+        out[i] = Math.round(v);
+        v = Math.max(0, v - (i === 11 && key === 'clients' ? cur.wk : step * (0.35 + r() * 1.1)));
+      }
+      return out;
+    };
+    const metric = st.metric || 'score';
+    const vals = series(metric);
+    const live = vals.filter((v) => v != null);
+    const lo = Math.min.apply(null, live), hi = Math.max.apply(null, live);
+    const pts = [];
+    vals.forEach((v, i) => { if (v != null) pts.push([25 + i * 50, hi === lo ? 91 : Math.round(150 - ((v - lo) / (hi - lo)) * 118)]); });
+    const line = pts.map((p) => p.join(',')).join(' ');
+    const area = pts.length > 1 ? line + ' ' + pts[pts.length - 1][0] + ',170 ' + pts[0][0] + ',170' : '';
+    const rb = rng(seed(cur.id + 'bars'));
+    const sess = series('clients').map((v) => (v == null ? 0 : Math.round(v * (1.2 + rb() * 0.7))));
+    const top = Math.max.apply(null, sess) || 1;
+    const bars = sess.map((v) => ({ h: Math.max(2, Math.round((v / top) * 38)) + 'px', bg: v ? 'var(--seat)' : R }));
+    const prev = vals[10] == null ? vals[11] : vals[10];
+    const delta = vals[11] - prev;
+    const metrics = [['score', 'Shape Score'], ['clients', 'Clients']].map(([id, label]) => ({ label, bd: id === metric ? AC : R, ink: id === metric ? I : I2, pick: () => this.setState({ metric: id }) }));
+
+    const STOPS = [0, 750, 2000, 5000, 15000], NAMES = ['Certified', 'Pro', 'Elite', 'Master', 'Icon'];
+    const ladder = [0, 1, 2, 3].map((i) => ({ w: Math.round(Math.max(0, Math.min(1, (cur.score - STOPS[i]) / (STOPS[i + 1] - STOPS[i]))) * 100) + '%' }));
+    let nextIx = STOPS.findIndex((s) => s > cur.score);
+    const ladderNote = nextIx < 0 ? 'Top of the ladder' : fmt(STOPS[nextIx] - cur.score) + ' pts to ' + NAMES[nextIx];
+
+    const slotIx = Math.min(st.slot || 0, cur.times.length - 1);
+    const slots = cur.times.map((t, i) => {
+      const sp = t.indexOf(' ');
+      return { day: t.slice(0, sp), time: t.slice(sp + 1), note: i === slotIx ? 'Picked ✓' : '20 min', tone: i === slotIx ? AC : G, bg: i === slotIx ? 'var(--wash)' : 'transparent', pick: () => this.setState({ slot: i }) };
+    });
+    const left = cur.cap - cur.clients;
+    const seats = [];
+    for (let i = 0; i < cur.cap; i++) seats.push({ bg: i < cur.clients ? 'var(--seat)' : T });
+    const mode = st.mode || 'intro';
+    const modes = [['intro', 'Free intro'], ['start', 'Start coaching']].map(([id, label]) => ({ label, bd: id === mode ? AC : R, ink: id === mode ? I : I2, bg: id === mode ? 'var(--wash)' : 'transparent', pick: () => this.setState({ mode: id }) }));
+    const lines = mode === 'intro' ? [kv('Call', 'Free · 20 minutes'), kv('Time', cur.times[slotIx]), kv('You pay', 'Nothing')]
+      : [kv(cur.per === 'month' ? 'Monthly coaching' : '1:1 session', '$' + cur.price + ' per ' + cur.per), kv('Shape account', 'Free'), kv('Membership', 'Included while coached')];
+
+    const most = Math.max.apply(null, cur.dist.map((d) => d[1])) || 1;
+    const watching = !!st.watch;
+
+    return {
+      accent, fresh, isMaya: !fresh, first,
+      hasCover: cover, coverMaya: cover && !fresh, coverNadia: cover && fresh, heroMin: cover ? '250px' : '0px',
+      name: cur.name, role: cur.role, city: cur.city, kind: cur.kind, tier: cur.tier, why: cur.why, bio: cur.bio, certs: cur.certs,
+      crumb: cur.crumb, rank: cur.rank, meet: cur.meet,
+      specs: cur.specs.map((t) => ({ t })), creds: cur.creds.map((t) => ({ t })),
+      watchLabel: watching ? '★ Watching' : '☆ Watch', watchTone: watching ? T : I,
+      toggleWatch: () => this.setState({ watch: !watching }),
+      stats, metrics, line, area, bars, ladder, ladderNote,
+      bigVal: metric === 'score' ? fmt(cur.score) + ' pts' : cur.clients + (cur.clients === 1 ? ' client' : ' clients'),
+      bigDelta: delta > 0 ? '▲ ' + fmt(delta) + ' this week' : 'No change this week',
+      bigTone: delta > 0 ? T : G,
+      chartLabel: (metric === 'score' ? 'Shape Score' : 'Clients') + ' over the last 12 weeks for ' + cur.name,
+      ratingBig: cur.rating == null ? 'New' : cur.rating + '/10',
+      ratingSub: cur.reviews ? fmt(cur.reviews) + ' reviews, all from ' + first + '’s own clients' : 'No reviews yet',
+      dist: cur.dist.map(([k, n]) => ({ k, n: String(n), w: Math.round((n / most) * 100) + '%' })),
+      reviews: pack(cur.reviewRows),
+      reviewNote: cur.reviews ? 'Log in to read what they wrote.' : 'A coach is rated by their own clients, or not at all. The first review shows here.',
+      results: pack(cur.results),
+      resultNote: cur.results.length ? 'Clients are never named here unless they choose to be.' : 'No results logged yet. They show up here when a client logs one.',
+      activity: pack(cur.activity),
+      slots, seats, modes, lines,
+      spotBig: String(left), spotTone: left <= 3 ? A : I,
+      spotLabel: 'spots left of ' + cur.cap,
+      spotSub: cur.wk ? cur.wk + ' taken this week' : fresh ? 'Be one of ' + first + '’s first clients.' : 'No change this week',
+      seatLabel: cur.clients + ' of ' + cur.cap + ' client spots taken',
+      cta: mode === 'intro' ? 'Book free intro' : 'Start with ' + first,
+      fine: mode === 'intro' ? 'A free call to see if you fit, before you pay anything.' : 'The price is the coach’s own, not a Shape markup. Cancel any time.',
+      also: cur.also.map(([name, sub, move, tone]) => ({ name, sub, move, tone })),
+      footNote: 'Example data · numbers made up for the mockup',
+    };
+  }
+}
+</script>
+</body>
+</html>

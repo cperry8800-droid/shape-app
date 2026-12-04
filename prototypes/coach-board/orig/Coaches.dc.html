@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>All coaches</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:var(--teal)}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.bd{--bg:#070d10;--panel:#0d161a;--panel2:#15242a;--rule:#213339;--ink:#eaf3f2;--ink2:#a9bcbb;--ink3:#8399a0;--teal:#34d6c5;--wash:rgba(52,214,197,.13);--amber:#e3a94a;--coral:#f0806e;--on:#04211e}
+.p{background:var(--panel);border:1px solid var(--rule);border-radius:8px}
+.l{font:500 10.5px/1.3 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.n{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;font-size:13px}
+.c{border:1px solid var(--rule);background:transparent;border-radius:6px;min-height:36px;padding:0 12px;display:inline-flex;align-items:center;gap:8px}
+.c:hover{border-color:var(--teal)}
+.k{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;font-weight:500;color:var(--ink2)}
+.g{display:grid;grid-template-columns:minmax(210px,1fr) 104px 70px 84px 96px 78px 84px 112px 88px;gap:10px;align-items:center;padding:0 16px}
+</style>
+</helmet>
+<div id="top" class="bd" style="min-height: 1260px; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: 'Saira', system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; padding: 6px 20px; border-bottom: 1px solid var(--rule)">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 15px; letter-spacing: .34em">
+<svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M2 1l9 5-9 5z" style="fill: currentColor"></path><path d="M20 8l-8 4.5 8 4.5z" style="fill: var(--teal)"></path></svg>SHAPE</a>
+<nav style="display: flex; flex-wrap: wrap">
+<a class="k" href="Main.dc.html">Board</a>
+<a class="k" href="#top" style="color: var(--ink); box-shadow: inset 0 -2px 0 var(--teal)">Coaches</a>
+<a class="k" href="#top">Leaderboard</a>
+<a class="k" href="#top">Kitchen</a>
+<a class="k" href="#top">Community</a>
+<a class="k" href="#top">Pricing</a>
+</nav>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 8px">
+<button class="c" style="min-height: 40px">Your account</button>
+</div>
+</header>
+
+<main style="flex: 1; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; padding: 16px 20px">
+
+<section style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+
+<div>
+<h1 style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.2">Coaches</h1>
+<p style="margin: 4px 0 0; color: var(--ink2)">Every coach on Shape, ranked by what changed this week.</p>
+</div>
+
+<div class="p" style="padding: 14px 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Where the demand is</h2>
+<span class="l" style="margin-left: auto">New clients this week, by goal</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px">
+<sc-for list="{{goals}}" as="g" hint-placeholder-count="6">
+<button onClick="{{g.pick}}" style="flex: {{g.grow}} 1 130px; min-height: 96px; padding: 12px; text-align: left; border: 1px solid {{g.bd}}; border-radius: 6px; background: {{g.bg}}">
+<span style="display: block; font-weight: 600; font-size: 15px">{{g.label}}</span>
+<span class="n" style="display: block; margin-top: 6px; font-size: 18px; font-weight: 600; color: var(--teal)">▲ {{g.up}}</span>
+<span style="display: block; margin-top: 2px; font-size: 12px; color: var(--ink2)">{{g.n}} coaches</span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<div class="p">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 0 8px">
+<sc-for list="{{sorts}}" as="t" hint-placeholder-count="5">
+<button onClick="{{t.pick}}" style="min-height: 44px; padding: 0 10px; border: 0; background: none; font-weight: 600; color: {{t.ink}}; box-shadow: inset 0 -2px 0 {{t.line}}">{{t.label}}</button>
+</sc-for>
+<span class="l" style="margin-left: auto; padding-right: 8px">{{showing}}</span>
+<sc-if value="{{filtered}}" hint-placeholder-val="{{ false }}">
+<button class="c" onClick="{{clear}}">Show every goal</button>
+</sc-if>
+</div>
+<div style="overflow-x: auto">
+<div style="min-width: 1010px">
+<div class="g l" style="min-height: 36px; border-top: 1px solid var(--rule)">
+<span>Coach</span><span>Price</span><span>Clients</span><span>This week</span><span>12 weeks</span><span>Rating</span><span>Spots left</span><span>Next intro</span><span>Watch</span>
+</div>
+<sc-for list="{{rows}}" as="c" hint-placeholder-count="12">
+<div class="g" style="min-height: 54px; border-top: 1px solid var(--rule)">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; min-width: 0">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 6px; background: var(--panel2); display: grid; place-items: center; font-weight: 600; font-size: 11.5px" aria-hidden="true">{{c.ini}}</span>
+<span style="min-width: 0"><span style="display: block; font-weight: 600">{{c.name}}</span><span style="display: block; font-size: 12px; color: var(--ink3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.role}}</span></span>
+</a>
+<span><span class="n">{{c.price}}</span><span style="font-size: 11px; color: var(--ink3)"> {{c.per}}</span></span>
+<span class="n">{{c.clients}}</span>
+<span class="n" style="color: {{c.tone}}">{{c.move}}</span>
+<svg viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 100%; height: 28px"><polyline points="{{c.spark}}" style="fill: none; stroke: {{c.stroke}}; stroke-width: 1.6; vector-effect: non-scaling-stroke"></polyline></svg>
+<span class="n">{{c.rating}}</span>
+<span class="n" style="color: {{c.leftTone}}">{{c.left}}</span>
+<span style="font-size: 13px; color: var(--ink2)">{{c.next}}</span>
+<button class="c" onClick="{{c.watch}}" aria-label="{{c.watchAria}}" style="justify-content: center; color: {{c.watchTone}}">{{c.watchLabel}}</button>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+</section>
+
+<aside style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+
+<section class="p">
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 12px 14px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Your watchlist</h2>
+<span class="l" style="margin-left: auto">{{watchCount}}</span>
+</div>
+<sc-for list="{{watched}}" as="w" hint-placeholder-count="3">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 14px; border-top: 1px solid var(--rule)">
+<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">{{w.name}}</span><span style="display: block; font-size: 12px; color: var(--ink3)">{{w.sub}}</span></span>
+<span class="n" style="color: {{w.tone}}">{{w.move}}</span>
+</a>
+</sc-for>
+<sc-if value="{{noWatch}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 14px; border-top: 1px solid var(--rule); color: var(--ink2); line-height: 1.5">Nothing watched yet. Press ☆ on a coach to keep an eye on them.</p>
+</sc-if>
+</section>
+
+<section class="p">
+<div style="padding: 12px 14px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Your alerts</h2>
+</div>
+<div style="padding: 12px 14px; border-top: 1px solid var(--rule)">
+<div style="font-weight: 600">Priya Natarajan</div>
+<div style="margin-top: 2px; font-size: 12.5px; color: var(--ink2); line-height: 1.45">Tell me when a spot opens.</div>
+<div class="l" style="margin-top: 6px; color: var(--teal)">On · 5 ahead of you</div>
+</div>
+<div style="padding: 12px 14px; border-top: 1px solid var(--rule)">
+<div style="font-weight: 600">Strength coaches under $100</div>
+<div style="margin-top: 2px; font-size: 12.5px; color: var(--ink2); line-height: 1.45">Tell me when a new one lists.</div>
+<div class="l" style="margin-top: 6px; color: var(--teal)">On</div>
+</div>
+<div style="padding: 12px 14px; border-top: 1px solid var(--rule)">
+<button class="c" style="width: 100%; justify-content: center; min-height: 44px">＋ New alert</button>
+</div>
+</section>
+
+</aside>
+</main>
+
+<footer style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 20px; border-top: 1px solid var(--rule)">
+<span class="l" style="margin-left: auto">Example data · numbers made up for the mockup</span>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1260}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const T = 'var(--teal)', A = 'var(--amber)', C = 'var(--coral)', G = 'var(--ink3)', R = 'var(--rule)', I = 'var(--ink)', I2 = 'var(--ink2)';
+    const row = (id, name, role, goal, price, per, clients, cap, wk, rating, next, fresh) => ({ id, name, role, goal, price, per, clients, cap, wk, rating, next, fresh: !!fresh });
+    const all = [
+      row('maya', 'Maya Okafor', 'Strength & Hypertrophy · Brooklyn, NY', 'strength', 120, 'session', 38, 42, 3, 9.9, 'Sat 9:00 am'),
+      row('diego', 'Diego Alvarez', 'Endurance · Marathon · Austin, TX', 'endurance', 95, 'session', 26, 32, 2, 9.8, 'Sat 11:30 am'),
+      row('rae', 'Rae Lindqvist', 'Sports nutrition & hydration · Stockholm', 'nutrition', 140, 'month', 31, 33, 2, 10, 'Mon 7:30 am'),
+      row('amara', 'Amara Johnson', 'At-home full body · Denver', 'general', 85, 'session', 27, 30, 2, 9.9, 'Mon 6:00 pm'),
+      row('omar', 'Omar Haddad', 'Lean & cut programs · Dubai', 'fatloss', 120, 'session', 15, 22, 2, 9.8, 'Tue 12:15 pm'),
+      row('nadia', 'Nadia Chen', 'Gut health & functional · Toronto', 'nutrition', 125, 'month', 3, 20, 2, null, 'Sat 9:00 am', true),
+      row('kenji', 'Kenji Watanabe', 'Triathlon coaching · San Francisco', 'endurance', 150, 'session', 19, 24, 1, 9.8, 'Wed 6:00 pm'),
+      row('cal', 'Cal Redmond', '5K to marathon · Boulder, CO', 'endurance', 90, 'session', 29, 36, 1, 9.9, 'Thu 7:00 am'),
+      row('leo', 'Leo Martins', 'Powerlifting · Lisbon', 'strength', 105, 'session', 33, 35, 1, 9.7, 'Mon 7:30 am'),
+      row('jordan', 'Jordan Park', 'Mobility · return to lifting · Los Angeles', 'mobility', 110, 'session', 22, 26, 1, 9.8, 'Thu 5:30 pm'),
+      row('claire', 'Claire Donovan', 'Performance nutrition · London', 'nutrition', 130, 'month', 17, 25, 1, 9.9, 'Tue 12:15 pm'),
+      row('zoe', 'Zoë Carter', 'Metabolic conditioning · Denver', 'fatloss', 95, 'session', 21, 28, 0, 9.8, 'Sat 11:30 am'),
+      row('tomas', 'Tomás Reyes', 'CrossFit · Olympic lifts · Miami', 'strength', 130, 'session', 44, 50, 0, 9.8, 'Wed 6:00 pm'),
+      row('priya', 'Priya Natarajan', 'Yoga & mobility · Brooklyn, NY', 'mobility', 90, 'session', 40, 40, 0, 9.9, 'Waiting list'),
+    ];
+    const seed = (s) => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
+    const rng = (s) => () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+    const spark = (c) => {
+      const r = rng(seed(c.id));
+      const n = c.fresh ? 3 : 12;
+      let v = c.clients;
+      const vals = [];
+      for (let i = 0; i < n; i++) { vals.unshift(v); v = Math.max(0, v - (i === 0 ? c.wk : (0.2 + r() * 1.5) * (c.wk ? 1 : 0.35))); }
+      const lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+      return vals.map((x, i) => (100 - (n - 1 - i) * (100 / 11)).toFixed(1) + ',' + (hi === lo ? 14 : (25 - ((x - lo) / (hi - lo)) * 22).toFixed(1))).join(' ');
+    };
+
+    const GOALS = [['strength', 'Strength', 20, 8], ['general', 'General fitness', 36, 5], ['fatloss', 'Fat loss', 18, 6], ['endurance', 'Endurance', 15, 7], ['mobility', 'Mobility & rehab', 14, 2], ['nutrition', 'Sports nutrition', 8, 3]];
+    const goal = st.goal || '';
+    const goals = GOALS.map(([id, label, n, up]) => ({
+      label, n, up, grow: n,
+      bg: 'rgba(52,214,197,' + (0.05 + (up / 8) * 0.2).toFixed(2) + ')',
+      bd: id === goal ? T : R,
+      pick: () => this.setState({ goal: id === goal ? '' : id }),
+    }));
+    const goalLabel = (GOALS.find((g) => g[0] === goal) || [])[1];
+
+    const sort = st.sort || 'trending';
+    const SORTS = [['trending', 'Trending'], ['clients', 'Most clients'], ['filling', 'Filling fast'], ['listed', 'Just listed'], ['rated', 'Top rated']];
+    const sorts = SORTS.map(([id, label]) => ({ label, ink: id === sort ? I : I2, line: id === sort ? T : 'transparent', pick: () => this.setState({ sort: id }) }));
+    const left = (c) => c.cap - c.clients;
+    const by = {
+      trending: (a, b) => b.wk - a.wk || b.clients - a.clients,
+      clients: (a, b) => b.clients - a.clients,
+      filling: (a, b) => left(a) - left(b),
+      listed: (a, b) => (b.fresh ? 1 : 0) - (a.fresh ? 1 : 0) || b.wk - a.wk,
+      rated: (a, b) => (b.rating || 0) - (a.rating || 0) || b.clients - a.clients,
+    };
+    const watch = st.watch || { maya: true, rae: true, priya: true };
+    const inits = (n) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
+    const move = (c) => (c.fresh ? 'New' : left(c) <= 0 ? 'Full' : c.wk ? '▲ ' + c.wk : '—');
+    const tone = (c) => (c.fresh ? A : left(c) <= 0 ? C : c.wk ? T : G);
+    const rows = all.filter((c) => !goal || c.goal === goal).sort(by[sort]).map((c) => {
+      const on = !!watch[c.id];
+      return {
+        ini: inits(c.name), name: c.name, role: c.role,
+        price: '$' + c.price, per: '/' + c.per, clients: String(c.clients),
+        move: move(c), tone: tone(c),
+        spark: spark(c), stroke: c.wk ? T : G,
+        rating: c.rating == null ? 'New' : c.rating + '/10',
+        left: left(c) <= 0 ? 'Full' : String(left(c)), leftTone: left(c) <= 0 ? C : left(c) <= 3 ? A : I,
+        next: c.next,
+        watchLabel: on ? '★' : '☆', watchTone: on ? T : I2,
+        watchAria: (on ? 'Stop watching ' : 'Watch ') + c.name,
+        watch: () => this.setState({ watch: Object.assign({}, watch, { [c.id]: !on }) }),
+      };
+    });
+    const watched = all.filter((c) => watch[c.id]).map((c) => ({
+      name: c.name,
+      sub: left(c) <= 0 ? 'Full · waiting list open' : left(c) + ' spots left · next intro ' + c.next,
+      move: move(c), tone: tone(c),
+    }));
+
+    return {
+      goals, sorts, rows, watched,
+      noWatch: watched.length === 0,
+      watchCount: watched.length + ' coaches',
+      filtered: !!goal,
+      showing: goal ? goalLabel + ' coaches' : 'Every goal',
+      clear: () => this.setState({ goal: '' }),
+    };
+  }
+}
+</script>
+</body>
+</html>
