@@ -670,7 +670,7 @@ ${FOOT}
   logic: `${LIB}${MLIB}
     const liftId = st.lift || 'squat', tab = st.tab || 'tonight';
     // best set, when, what comes next and when
-    const LIFT = { squat: ['100 kg × 3', 'Monday · a PR', 'Tonight', '4 × 5 at 85 kg'], dead: ['125 kg × 2', '3 weeks ago · a PR', 'Monday', '3 × 3 at 120 kg'], bench: ['60 kg × 3', '5 weeks ago · a PR', 'Wednesday', '4 × 6 at 55 kg'], ohp: ['37.5 kg × 3', '7 weeks ago · a PR', 'Wednesday', '3 × 8 at 30 kg'] };
+    const LIFT = { squat: ['100 kg × 3', 'Monday · a PR', 'Tonight', '4 × 5 at 85 kg'], dead: ['122.5 kg × 3', '3 weeks ago · a PR', 'Monday', '3 × 3 at 115 kg'], bench: ['60 kg × 3', '5 weeks ago · a PR', 'Wednesday', '4 × 6 at 55 kg'], ohp: ['37.5 kg × 3', '7 weeks ago · a PR', 'Wednesday', '3 × 8 at 30 kg'] };
     const lifts = MARKETS.slice(0, 4).map((m) => {
       const q = run(m, 'd90'), d = mv(q[11] - q[7], 0, ' kg', 1), on = m[0] === liftId;
       return { id: m[0], name: m[1], sub: m[10], subTone: m[10] === 'Progressing' ? T : G, v: show(m, m[6]), d: d.text, d4: d.text === '—' ? 'level for 4 weeks' : d.text + ' in 4 weeks', tone: d.tone, spark: spark(q), on: on ? 'true' : 'false', bg: on ? 'var(--wash)' : 'transparent', pick: () => this.setState({ lift: m[0] }), q, from: show(m, q[0]) };
@@ -933,7 +933,7 @@ const G_PR = '104px minmax(0, 1fr) 118px 118px 84px';
 const PRS = [
   ['Monday', 'Back squat', '100 kg × 3', '97.5 kg × 3', '▲ 2.5 kg'],
   ['Wednesday', 'Barbell row', '52.5 kg × 8', '50 kg × 8', '▲ 2.5 kg'],
-  ['3 weeks ago', 'Deadlift', '125 kg × 2', '120 kg × 2', '▲ 5 kg'],
+  ['3 weeks ago', 'Deadlift', '122.5 kg × 3', '117.5 kg × 3', '▲ 5 kg'],
   ['5 weeks ago', 'Bench press', '60 kg × 3', '57.5 kg × 3', '▲ 2.5 kg'],
   ['7 weeks ago', 'Overhead press', '37.5 kg × 3', '35 kg × 3', '▲ 2.5 kg'],
 ];

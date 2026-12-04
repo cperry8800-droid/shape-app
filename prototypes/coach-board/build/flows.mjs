@@ -211,7 +211,7 @@ console.log('flows ok');
 
   const p = load('MyProgress'); let y = p.v();
   assert.equal(y.markets.length, 8); assert.equal(y.big, '110 kg'); assert.equal(y.dText, '▲ 9 kg'); assert.equal(y.kpis[1].v, '▲ 9 kg'); assert.equal(y.kpis[2].v, '110 kg'); assert.equal(y.kpis[3].v, '101 kg');
-  assert.equal(y.line.split(' ').length, 12); assert.equal(y.open, true); assert.equal(y.sent, false); assert.equal(Math.round(100 * (1 + 3 / 30)), 110);
+  assert.equal(y.line.split(' ').length, 12); assert.equal(y.open, true); assert.equal(y.sent, false); assert.equal(Math.round(100 * (1 + 3 / 30)), 110); assert.equal(Math.round(122.5 * 1.1), 135); assert.equal(Math.round(60 * 1.1), 66); assert.equal(Math.round(37.5 * 1.1), 41);
   assert.equal(y.markets[0].v, k.v().lifts[0].v); assert.equal(y.markets[5].d, '▼ 3 bpm'); assert.equal(y.markets[5].tone, y.markets[0].tone); assert.equal(y.markets[4].d, '▲ 0.3 h');
   y.markets[7].pick(); y = p.v(); assert.equal(y.big, '68.2 kg'); assert.ok(y.note.startsWith('No verdict')); assert.equal(y.dText, '−0.4 kg'); assert.notEqual(y.dTone, y.markets[0].tone); assert.equal(y.kpis[4].v, 'No verdict');
   y.wins[2].pick(); y = p.v(); assert.equal(y.fromLabel, 'Nine months ago'); assert.equal(y.dText, '−0.7 kg'); y.wins[0].pick(); y = p.v(); assert.equal(y.line.split(' ').length, 5);
