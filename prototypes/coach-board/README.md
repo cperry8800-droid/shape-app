@@ -15,8 +15,9 @@ not approved yet; no product code is written until the owner approves a design d
 - `build/lib.mjs` shared pieces: the two website headers, the styles, the example coaches and
   their helpers (`LIB`, pasted into each screen's logic), and `page()`.
 - `build/web.mjs`, `web2.mjs`, `web3.mjs` the website screens written from scratch.
-- `build/web4.mjs` the member's own pages (Today, Workouts, Nutrition, Progress, Team, Score) for the
-  example member Jo, who is "Jo R." on Maya's Clients page: her numbers agree across both sides.
+- `build/web4.mjs` the member's own pages (Today, Workouts, Nutrition, Progress, Team, Score) in the
+  full trading treatment, for the example member Jo, who is "Jo R." on Maya's Clients page and
+  dashboard: her numbers agree across both sides.
 - `build/app2.mjs` the phone's ways in (first open, create account, the first questions, sign in,
   apply to coach, review, getting listed) and the coach's Clients and Business; `app.mjs` pastes
   its markup and logic in.
@@ -59,5 +60,8 @@ to another artboard is a plain `<a href="Name.dc.html">`.
 - Each page's height in its markup, its `$preview` and its canvas frame is the height
   `still.mjs` measures, so nothing is cut off. Run it with `NATURAL=1` to measure a page without its
   own min-height, and measure the tallest state a page can reach.
-- Member pages stay calm: the one thing to do first, nothing ticking, no red on a member's own
-  numbers, nothing that grades food or body weight. (The builder's call; the owner can overrule it.)
+- Member pages take the full trading treatment (the owner's call, 2026-12-04): a ticker of the
+  member's own numbers, the chart as the main thing, a book, an order ticket, tabbed tables; ▲ teal
+  when a number moved for them, ▼ coral when it moved against them. Two things hold whatever the
+  skin (the builder's call; the owner can overrule it): body weight gets no colour and no verdict,
+  and food is only "filled" and "left", never over or under.

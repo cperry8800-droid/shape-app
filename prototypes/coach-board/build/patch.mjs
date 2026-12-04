@@ -366,6 +366,8 @@ export const profileNew = (src) => {
 export const dashboard = () => {
   let s = header(read('Dashboard'), coachHeader('today', { today: '#top' }), 'Dashboard');
   s = once(s, '<a href="#top" style="margin-left: auto; min-height: 24px; color: var(--teal)">All 38 →</a>', '<a href="Clients.dc.html" style="margin-left: auto; min-height: 24px; color: var(--teal)">All 38 →</a>', 'Dashboard all clients');
+  // Jo is the member whose own pages are drawn: 2 of her 4 sessions so far this week, 23 days in a row.
+  s = once(s, "['Jo R.', 'Monthly coaching', '9 mo', 3, 3, '14 wk', 'Today', 'On track', G]", "['Jo R.', 'Monthly coaching', '9 mo', 2, 4, '3 wk', 'Today', 'On track', G]", 'Dashboard Jo row');
   return once(s, '<h2 class="h">Money</h2>', '<div style="display: flex; align-items: baseline; gap: 8px"><h2 class="h">Money</h2><a href="Business.dc.html" style="margin-left: auto; color: var(--teal)">Business →</a></div>', 'Dashboard business link');
 };
 export const customize = () => {
