@@ -269,19 +269,21 @@ console.log('flow pages ok');
 }
 console.log('app ways in ok');
 
-// App, member's own tabs: each leads with one thing to do, and Jo's numbers match Maya's list.
+// App, member's own tabs: each leads with one thing to do, and Jo is the website's Jo.
 {
   const a = load('AppHome'); let v = a.v();
-  assert.equal(on(v), 'home'); assert.equal(v.mh.pledgeLabel, 'I’ll train today →'); v.mh.pledge(); v = a.v(); assert.equal(v.mh.pledgeLabel, '✓ Planned for 9:00 am');
-  assert.equal(v.mw.days.length, 7); assert.equal(v.mw.days.filter((d) => d.mark === '✓').length, 2); assert.equal(v.mw.days.filter((d) => d.mark === '●').length, 1);
-  assert.equal(v.mh.line.split(' ').length, 12); assert.equal(1240 - 1209, 31);
-  assert.equal(v.mh.invite, true); v.mh.notNow(); v = a.v(); assert.equal(v.mh.invite, false);
-  v.mh.checkIn(); v = a.v(); assert.equal(v.mh.ciTitle, 'Checked in'); v.mh.glass(); v = a.v(); assert.equal(v.mh.water, '4 of 8 glasses');
-  v.nav.train(); v = a.v(); assert.equal(on(v), 'train'); assert.equal(v.mt.moves.length, 3); assert.equal(v.mt.moves[0].load, '100 kg'); v.mt.start(); v = a.v(); assert.equal(v.mt.startLabel, '✓ Session open');
-  v.nav.eat(); v = a.v(); assert.equal(on(v), 'eat'); assert.equal(v.me2.left, '1,240'); v.me2.log(); v = a.v(); assert.equal(v.me2.logLabel, '✓ Logged'); assert.equal(v.me2.left, '620'); assert.equal(v.me2.menu[1].tag, 'Logged');
-  v.nav.me(); v = a.v(); assert.equal(on(v), 'me'); assert.ok(v.mm.activity && !v.mm.signals); assert.ok(v.mm.plan[0].v.includes('$180')); assert.equal(v.mm.plan[2].v, '96%');
-  v.mm.tabs[1].pick(); v = a.v(); assert.ok(v.mm.signals); assert.equal(v.mm.stats[0].v, '14');
+  assert.equal(on(v), 'home'); assert.equal(v.mh.pledgeLabel, 'I’ll train today →'); v.mh.pledge(); v = a.v(); assert.equal(v.mh.pledgeLabel, '✓ Planned for 6:00 pm');
+  assert.equal(v.mw.days.length, 7); assert.equal(v.mw.days.filter((d) => d.mark === '✓').length, 2); assert.equal(v.mw.days.filter((d) => d.mark === '●' || d.mark === '○').length, 2);
+  assert.equal(v.mh.line.split(' ').length, 12); assert.equal(2340 - 2309, 31); assert.equal(5000 - 2340, 2660);
+  assert.equal(v.mh.ciTitle, 'Checked in · 6:40 am'); v.mh.checkIn(); v = a.v(); assert.equal(v.mh.ciTitle, 'Morning check-in');
+  assert.equal(v.mh.water, '1.5 of 2.5 L'); v.mh.glass(); v = a.v(); assert.equal(v.mh.water, '1.75 of 2.5 L');
+  v.nav.train(); v = a.v(); assert.equal(on(v), 'train'); assert.equal(v.mt.moves.length, 5); assert.equal(v.mt.moves[0].load, '85 kg'); v.mt.start(); v = a.v(); assert.equal(v.mt.startLabel, '✓ Session open');
+  v.nav.eat(); v = a.v(); assert.equal(on(v), 'eat'); assert.equal(v.me2.left, '950'); assert.equal(520 + 680, 1200); assert.equal(v.me2.protein, '82'); assert.equal(v.me2.menu.filter((m) => m.tag === 'Logged').length, 2);
+  v.me2.log(); v = a.v(); assert.equal(v.me2.logLabel, '✓ Logged'); assert.equal(v.me2.left, '640'); assert.equal(v.me2.menu[2].tag, 'Logged');
+  v.nav.me(); v = a.v(); assert.equal(on(v), 'me'); assert.ok(v.mm.activity && !v.mm.signals); assert.ok(v.mm.plan[0].v.includes('$180')); assert.ok(v.mm.plan[1].v.includes('$140'));
+  v.mm.tabs[1].pick(); v = a.v(); assert.ok(v.mm.signals); assert.equal(v.mm.stats[0].v, '23'); assert.equal(v.mm.stats[1].v, '142');
   v.mh.toMaya(); v = a.v(); assert.equal(on(v), 'coach'); assert.equal(v.pf.name, 'Maya Okafor'); v.back(); v = a.v(); assert.equal(on(v), 'me');
+  v.mh.toRae(); v = a.v(); assert.equal(v.pf.name, 'Rae Lindqvist'); assert.equal(v.pf.dockPrice, '$140'); v.back(); v = a.v();
   v.ob.toCoachDoor(); v = a.v(); assert.equal(on(v), 'coachdoor'); v.back(); v = a.v(); assert.equal(on(v), 'me');
   v.nav.board(); v = a.v(); assert.equal(on(v), 'board'); v.nav.home(); v = a.v(); assert.equal(on(v), 'home');
   // The same Jo on the coach's side.

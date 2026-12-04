@@ -27,58 +27,49 @@ ${FOR('mw.days', 'd', 7, `<div style="padding: 8px 0; border: 1px solid {{d.bd}}
   const home = `${MAST('Fri 4 Dec · good morning, Jo', 'Home')}
 <div class="sc">
 <section class="p" style="${CARD}; margin-top: 6px; border-color: var(--teal)">
-<div style="display: flex; align-items: baseline; gap: 8px"><span class="l" style="color: var(--teal)">Today · 9:00 am</span><span class="l" style="margin-left: auto">From Maya</span></div>
-<h2 class="h2" style="margin-top: 6px; font-size: 22px; line-height: 1.2">Lower body</h2>
-<div style="margin-top: 2px; color: var(--ink2)">Three moves · about 55 minutes</div>
+<div style="display: flex; align-items: baseline; gap: 8px"><span class="l" style="color: var(--teal)">Today · 6:00 pm</span><span class="l" style="margin-left: auto">From Maya</span></div>
+<h2 class="h2" style="margin-top: 6px; font-size: 22px; line-height: 1.2">Lower body: squat day</h2>
+<div style="margin-top: 2px; color: var(--ink2)">Five moves · 55 minutes</div>
 <button class="cta" onClick="{{mh.pledge}}" style="margin-top: 12px; border: 1px solid var(--teal); background: {{mh.pledgeBg}}; color: {{mh.pledgeInk}}">{{mh.pledgeLabel}}</button>
 <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule)">
-<div class="l">This week’s note</div>
-<p style="margin: 4px 0 0; line-height: 1.5">“100 kg moved well on Monday. Hold it there today, and keep the knee warm-up in.”</p>
+<div class="l">Maya’s note · 20 min ago</div>
+<p style="margin: 4px 0 0; line-height: 1.5">“Thanks for telling me about the knee. Squats come down from 90 kg to 85 kg tonight, and stop two reps short. Tell me how it feels after.”</p>
 </div>
 <div style="display: flex; align-items: center; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule)">
 <span aria-hidden="true" style="${AVATAR(32, 12)}; background: var(--wash); color: var(--teal)">MO</span>
-<span style="flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.4; color: var(--ink2)">You asked Maya about your knee 3 hours ago. She usually replies in about 2 hours.</span>
+<span style="flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.4; color: var(--ink2)">You asked Maya about your knee 3 hours ago. She answered 20 minutes ago.</span>
 <span class="c" style="color: var(--ink2)">Message</span>
 </div>
 </section>
-<section class="p" style="${CARD}; border-style: dashed">
+<section class="p" style="${CARD}">
 <div style="display: flex; align-items: center; gap: 10px">
-<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">Your food log</span><span style="display: block; font-size: 12.5px; color: var(--ink3)">On your own for now · lunch is next</span></span>
-<button class="c" onClick="{{nav.eat}}" style="color: var(--teal)">＋ Log lunch</button>
+<span style="flex: 1; min-width: 0"><span class="l" style="display: block">From Rae · snack is next · 4:30 pm</span><span style="display: block; margin-top: 3px; font-weight: 600">Banana and peanut butter toast</span><span style="display: block; font-size: 12.5px; color: var(--ink3)">2 of 4 meals logged today</span></span>
+<button class="c" onClick="{{nav.eat}}" style="color: var(--teal)">＋ Log snack</button>
 </div>
 </section>
 <div style="margin-top: 12px">
-${LINK('Weekly check-in due', 'For Maya · 2 minutes', '')}
+${LINK('Weekly check-in due', 'For your coaches · 2 minutes', '')}
+${LINK('Next session', 'Tue 7:30 am · check-in call with Maya', '')}
 </div>
 <section class="p" style="${CARD}">
 <div style="display: flex; align-items: baseline; gap: 10px"><span class="l">Shape Score</span><span class="n" style="margin-left: auto; font-size: 12px; color: var(--teal)">▲ 31 this week</span></div>
-<div style="display: flex; align-items: baseline; gap: 10px; margin-top: 6px"><span class="n" style="font-size: 26px; font-weight: 600; line-height: 1">1,240</span><span style="color: var(--ink2)">14-week streak</span></div>
-<svg viewBox="0 0 330 64" preserveAspectRatio="none" role="img" aria-label="Jo’s Shape Score over the last 12 weeks, rising to 1,240" style="display: block; width: 100%; height: 64px; margin-top: 10px">
+<div style="display: flex; align-items: baseline; gap: 10px; margin-top: 6px"><span class="n" style="font-size: 26px; font-weight: 600; line-height: 1">2,340</span><span style="color: var(--ink2)">Form · 2,660 to Peak · 23-day streak</span></div>
+<svg viewBox="0 0 330 64" preserveAspectRatio="none" role="img" aria-label="Jo’s Shape Score over the last 12 weeks, rising to 2,340" style="display: block; width: 100%; height: 64px; margin-top: 10px">
 <polygon points="{{mh.area}}" style="fill: var(--wash)"></polygon>
 <polyline points="{{mh.line}}" style="fill: none; stroke: var(--teal); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke"></polyline>
 </svg>
 </section>
 <section class="p" style="${CARD}">
-<div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px"><h2 class="h2">This week.</h2><span class="l" style="margin-left: auto">2 of 3 sessions done</span></div>
+<div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px"><h2 class="h2">This week.</h2><span class="l" style="margin-left: auto">2 of 4 workouts done</span></div>
 ${WEEK}
 <div class="l" style="margin-top: 10px">✓ done · ● today · ○ to come · – rest day</div>
 </section>
 <section class="p" style="${CARD}">
-<div class="l">Your goal, with Maya</div>
+<div class="l">Your team’s goal</div>
 <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 6px"><span class="n" style="font-size: 26px; font-weight: 600; line-height: 1">10 kg</span><span style="color: var(--ink2)">to go · squat 110 kg</span></div>
 <span aria-hidden="true" style="display: block; height: 6px; margin-top: 12px; border-radius: 3px; background: var(--seat); overflow: hidden"><span style="display: block; height: 100%; width: 75%; background: var(--teal)"></span></span>
 <div class="l" style="display: flex; justify-content: space-between; margin-top: 8px"><span>Start 70 kg</span><span style="color: var(--ink)">Now 100 kg</span><span>Goal 110 kg</span></div>
 </section>
-${IF('mh.invite', `<section class="p" style="${CARD}">
-<div class="l" style="color: var(--teal)">The other half</div>
-<div style="margin-top: 6px; font-weight: 600; font-size: 16px; line-height: 1.3">Maya has your training. Food is the other half.</div>
-<p style="margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink2)">Add a nutritionist and both coaches see your plan, your schedule and your progress, with a thread of their own to work from.</p>
-<div style="display: flex; gap: 8px; margin-top: 12px">
-<button class="c" onClick="{{nav.coaches}}" style="flex: 1; color: var(--teal); border-color: var(--teal)">Find a nutritionist</button>
-<button class="c" onClick="{{mh.notNow}}" style="color: var(--ink2)">Not now</button>
-</div>
-<div style="margin-top: 8px; font-size: 12px; color: var(--ink3)">Nothing changes with Maya either way.</div>
-</section>`, true)}
 <section class="p" style="${CARD}">
 <div style="display: flex; align-items: center; gap: 10px">
 <span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">{{mh.ciTitle}}</span><span style="display: block; font-size: 12.5px; color: var(--ink3)">{{mh.ciSub}}</span></span>
@@ -91,7 +82,7 @@ ${IF('mh.invite', `<section class="p" style="${CARD}">
 <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule)"><span style="font-weight: 600">Daily habits</span> <span style="color: var(--ink2)">2 of 4 done</span></div>
 </section>
 <div class="l" style="padding: 18px 16px 8px">Shortcuts</div>
-${LINK('Your coach', 'Maya’s page', 'mh.toMaya')}
+${LINK('Your team', 'Maya + Rae', 'mh.toMaya')}
 ${LINK('Shape Score', 'Points and tier', '')}
 ${LINK('Progress', 'Your record so far', '')}
 ${LINK('Grocery list', 'This week’s shopping', '')}
@@ -100,18 +91,18 @@ ${EXAMPLE}
 </div>
 ${mTabs('home')}`;
 
-  const train = `${MAST('Build · week 6', 'Your training')}
+  const train = `${MAST('Lower-body strength · week 5 of 8', 'Your training')}
 <div class="sc">
 <div style="padding: 6px 16px 0">
 ${WEEK}
 </div>
 <section class="p" style="${CARD}; border-color: var(--teal)">
-<div style="display: flex; align-items: baseline; gap: 8px"><span class="l" style="color: var(--teal)">Today · 9:00 am · your move</span><span class="l" style="margin-left: auto">Week 6 · Day A</span></div>
-<h2 class="h2" style="margin-top: 6px; font-size: 22px; line-height: 1.2">Lower body</h2>
-<div style="margin-top: 2px; color: var(--ink2)">Three moves · about 55 minutes</div>
+<div style="display: flex; align-items: baseline; gap: 8px"><span class="l" style="color: var(--teal)">Today · 6:00 pm · your move</span><span class="l" style="margin-left: auto">Week 5 of 8</span></div>
+<h2 class="h2" style="margin-top: 6px; font-size: 22px; line-height: 1.2">Lower body: squat day</h2>
+<div style="margin-top: 2px; color: var(--ink2)">Five moves · 55 minutes</div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px">
 <span class="l" style="padding: 5px 8px; border: 1px solid var(--rule); border-radius: 4px">Coach · moderate</span>
-<span class="l" style="padding: 5px 8px; border: 1px solid var(--rule); border-radius: 4px">Knee warm-up first</span>
+<span class="l" style="padding: 5px 8px; border: 1px solid var(--rule); border-radius: 4px">Knee: stop two reps short</span>
 <span class="l" style="padding: 5px 8px; border: 1px solid var(--rule); border-radius: 4px">♪ Maya’s lifting mix</span>
 </div>
 <div style="margin-top: 10px; font-size: 12.5px; color: var(--ink3)">Maya Okafor · Coach · Trainer</div>
@@ -121,9 +112,9 @@ ${WEEK}
 </div>
 </section>
 <section class="p" style="margin: 12px 16px 0">
-<div style="display: flex; align-items: baseline; gap: 10px; padding: 12px 14px"><h2 class="h2">The program</h2><span class="l" style="margin-left: auto">3 moves</span></div>
-${FOR('mt.moves', 'x', 3, `<div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--rule)">
-<span class="n" style="flex: none; width: 14px; color: var(--ink3)">{{x.n}}</span>
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 12px 14px"><h2 class="h2">The program</h2><span class="l" style="margin-left: auto">5 moves</span></div>
+${FOR('mt.moves', 'x', 5, `<div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--rule)">
+<span class="n" style="flex: none; width: 20px; color: var(--ink3)">{{x.n}}</span>
 <span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">{{x.name}}</span><span style="display: block; font-size: 12px; color: var(--ink3)">{{x.note}}</span></span>
 <span class="n" style="flex: none; font-size: 13px; text-align: right">{{x.sets}}<span style="display: block; font-size: 12px; color: var(--ink2)">{{x.load}}</span></span>
 </div>`)}
@@ -138,7 +129,7 @@ ${EXAMPLE}
 </div>
 ${mTabs('train')}`;
 
-  const eat = `${MAST('Fri 4 Dec · on your own for now', 'Open day')}
+  const eat = `${MAST('Fri 4 Dec · from Rae', 'Performance plate')}
 <div class="hs" style="flex: none; padding-top: 6px; padding-bottom: 10px">
 <span class="c" style="border-color: var(--teal); color: var(--teal); background: var(--wash)">Day</span>
 <span class="c" style="color: var(--ink2)">Grocery</span>
@@ -148,7 +139,7 @@ ${mTabs('train')}`;
 <div class="sc">
 <section class="p" style="${CARD}; margin-top: 0; border-color: var(--teal)">
 <div style="display: flex; align-items: baseline; gap: 8px"><span class="l" style="color: var(--teal)">{{me2.kicker}}</span><span class="l" style="margin-left: auto">{{me2.when}}</span></div>
-<h2 class="h2" style="margin-top: 6px; font-size: 22px; line-height: 1.2">Lunch</h2>
+<h2 class="h2" style="margin-top: 6px; font-size: 22px; line-height: 1.2">Snack</h2>
 <div style="margin-top: 2px; color: var(--ink2)">{{me2.sub}}</div>
 <div style="display: flex; gap: 8px; margin-top: 12px">
 <button class="cta" onClick="{{me2.log}}" style="flex: 1; width: auto; border: 1px solid var(--teal); background: {{me2.logBg}}; color: {{me2.logInk}}">{{me2.logLabel}}</button>
@@ -159,7 +150,7 @@ ${mTabs('train')}`;
 <div class="l">Fuel left today</div>
 <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 6px"><span class="n" style="font-size: 26px; font-weight: 600; line-height: 1">{{me2.left}}</span><span style="color: var(--ink2)">kcal left · {{me2.eaten}} eaten</span></div>
 <span aria-hidden="true" style="display: block; height: 6px; margin-top: 12px; border-radius: 3px; background: var(--seat); overflow: hidden"><span style="display: block; height: 100%; width: {{me2.w}}; background: var(--teal)"></span></span>
-<div style="margin-top: 10px; font-size: 12.5px; color: var(--ink2)">Protein · {{me2.protein}} g left</div>
+<div style="margin-top: 10px; font-size: 12.5px; color: var(--ink2)">Protein · {{me2.protein}} of 140 g</div>
 </section>
 <div class="l" style="padding: 18px 16px 8px">The menu</div>
 ${FOR('me2.menu', 'm', 4, `<div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--rule)">
@@ -167,10 +158,10 @@ ${FOR('me2.menu', 'm', 4, `<div style="display: flex; align-items: center; gap: 
 <span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">{{m.slot}}</span><span style="display: block; font-size: 12px; color: var(--ink3)">{{m.what}}</span></span>
 <span class="l" style="flex: none; color: {{m.tone}}">{{m.tag}}</span>
 </div>`)}
-<section class="p" style="${CARD}; border-style: dashed">
-<div class="l" style="color: var(--teal)">Open seat · food</div>
-<div style="margin-top: 6px; font-weight: 600; line-height: 1.3">A nutritionist writes this page for you.</div>
-<button class="c" onClick="{{nav.coaches}}" style="width: 100%; margin-top: 10px; color: var(--teal); border-color: var(--teal)">Find a nutritionist</button>
+<section class="p" style="${CARD}">
+<div class="l">Rae’s note · Thursday</div>
+<p style="margin: 4px 0 0; line-height: 1.5">“Next week’s meals land on Sunday. Tuesday is your travel day, so both meals that day pack cold and need no kitchen.”</p>
+<div style="margin-top: 10px; font-size: 12.5px; color: var(--ink3)">Rae Lindqvist · Nutritionist · swaps are ones Rae approved</div>
 </section>
 ${NOTE('The shop list, Prep the week and Plan a meal stay as they are today.')}
 ${EXAMPLE}
@@ -187,17 +178,22 @@ ${mTabs('eat')}`;
 <div style="margin-top: 3px; font-size: 13px; color: var(--ink2)">@jo.rivera · Brooklyn, NY</div>
 </div>
 </div>
-<div style="margin-top: 12px; color: var(--ink2)">Training for <b style="font-weight: 600; color: var(--ink)">a 110 kg squat</b></div>
+<div style="margin-top: 12px; color: var(--ink2)">Training for <b style="font-weight: 600; color: var(--ink)">a 110 kg squat</b> · 142 workouts so far</div>
 </div>
 <div class="rw" style="min-height: 60px; border-top: 0; border-bottom: 1px solid var(--rule)">
-<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">Shape Score</span><span class="n" style="display: block; font-size: 12.5px; color: var(--ink2)">1,240 pts · 14-week streak</span></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">Shape Score</span><span class="n" style="display: block; font-size: 12.5px; color: var(--ink2)">2,340 pts · Form tier · 23-day streak</span></span>
 <span class="n" style="flex: none; font-size: 12px; color: var(--teal)">▲ 31</span>
 </div>
 <section class="p" style="${CARD}">
 <div class="l" style="color: var(--teal)">Coached by</div>
 <button onClick="{{mh.toMaya}}" style="display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; margin-top: 6px; padding: 0; background: none; border: 0; text-align: left">
 <span aria-hidden="true" style="${AVATAR(40, 14)}; background: var(--wash); color: var(--teal)">MO</span>
-<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 16px">Maya Okafor</span><span style="display: block; font-size: 12.5px; color: var(--ink3)">Trainer · with you 9 months</span></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 16px">Maya Okafor</span><span style="display: block; font-size: 12.5px; color: var(--ink3)">Trainer · since March</span></span>
+<span aria-hidden="true" style="flex: none; color: var(--teal)">›</span>
+</button>
+<button onClick="{{mh.toRae}}" style="display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; margin-top: 6px; padding: 0; background: none; border: 0; text-align: left">
+<span aria-hidden="true" style="${AVATAR(40, 14)}; background: var(--wash); color: var(--teal)">RL</span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 16px">Rae Lindqvist</span><span style="display: block; font-size: 12.5px; color: var(--ink3)">Nutritionist · since June</span></span>
 <span aria-hidden="true" style="flex: none; color: var(--teal)">›</span>
 </button>
 <div style="margin-top: 8px; padding-top: 4px; border-top: 1px solid var(--rule)">
@@ -234,40 +230,41 @@ ${mTabs('me')}`;
 
 export const LOGIC3 = `
     // ── The member's own tabs: Jo Rivera, coached by Maya ──
-    const JO = [742, 790, 826, 871, 915, 958, 1004, 1051, 1097, 1150, 1209, 1240];
-    const joLine = plot(JO, 742, 1240, 330, 64, 5);
-    const glasses = st.water === undefined ? 3 : st.water;
+    const JO = [1985, 2010, 2046, 2071, 2098, 2130, 2161, 2187, 2226, 2262, 2309, 2340];
+    const joLine = plot(JO, 1985, 2340, 330, 64, 5);
+    const litres = st.water === undefined ? 1.5 : st.water;
+    const ciDone = st.mci !== false;
     const mh = {
-      pledge: () => set({ pledged: !st.pledged }), pledgeLabel: st.pledged ? '✓ Planned for 9:00 am' : 'I’ll train today →', pledgeBg: st.pledged ? 'var(--wash)' : T, pledgeInk: st.pledged ? T : '#04211e',
+      pledge: () => set({ pledged: !st.pledged }), pledgeLabel: st.pledged ? '✓ Planned for 6:00 pm' : 'I’ll train today →', pledgeBg: st.pledged ? 'var(--wash)' : T, pledgeInk: st.pledged ? T : '#04211e',
       line: joLine, area: fill(joLine, 64),
-      invite: !st.noInvite, notNow: () => set({ noInvite: true }),
-      checkIn: () => set({ mci: !st.mci }),
-      ciTitle: st.mci ? 'Checked in' : 'Morning check-in', ciSub: st.mci ? 'Readiness: ready · Maya sees your answers' : '2 checks · 15 seconds · sleep and energy',
-      ciAct: st.mci ? 'Edit' : 'Start check-in →', ciTone: st.mci ? I2 : T, ciBd: st.mci ? R : T,
-      water: Math.min(8, glasses) + ' of 8 glasses', glass: () => set({ water: Math.min(8, glasses + 1) }),
-      toMaya: go('coach', { coach: 'maya' }),
+      checkIn: () => set({ mci: !ciDone }),
+      ciTitle: ciDone ? 'Checked in · 6:40 am' : 'Morning check-in', ciSub: ciDone ? 'Readiness: ready · your coaches see your answers' : '2 checks · 15 seconds · sleep and energy',
+      ciAct: ciDone ? 'Edit' : 'Start check-in →', ciTone: ciDone ? I2 : T, ciBd: ciDone ? R : T,
+      water: litres + ' of 2.5 L', glass: () => set({ water: Math.min(2.5, litres + 0.25) }),
+      toMaya: go('coach', { coach: 'maya' }), toRae: go('coach', { coach: 'rae' }),
     };
-    const mw = { days: [['Mon', 30, 'done'], ['Tue', 1, 'rest'], ['Wed', 2, 'done'], ['Thu', 3, 'rest'], ['Fri', 4, 'today'], ['Sat', 5, 'rest'], ['Sun', 6, 'rest']].map(([dow, day, s]) => ({ dow, day: String(day), mark: s === 'done' ? '✓' : s === 'today' ? '●' : '–', tone: s === 'rest' ? G : T, ink: s === 'today' ? T : G, bd: s === 'today' ? T : R, bg: s === 'today' ? 'var(--wash)' : 'transparent' })) };
+    const mw = { days: [['Mon', 30, 'done'], ['Tue', 1, 'rest'], ['Wed', 2, 'done'], ['Thu', 3, 'rest'], ['Fri', 4, 'today'], ['Sat', 5, 'next'], ['Sun', 6, 'rest']].map(([dow, day, s]) => ({ dow, day: String(day), mark: s === 'done' ? '✓' : s === 'today' ? '●' : s === 'next' ? '○' : '–', tone: s === 'rest' ? G : T, ink: s === 'today' ? T : G, bd: s === 'today' ? T : R, bg: s === 'today' ? 'var(--wash)' : 'transparent' })) };
     const mt = {
       start: () => set({ started: !st.started }), startLabel: st.started ? '✓ Session open' : 'Start session →', startBg: st.started ? 'var(--wash)' : T, startInk: st.started ? T : '#04211e',
-      moves: [['Back squat', 'Hold Monday’s weight', '5 × 5', '100 kg'], ['Romanian deadlift', 'Slow on the way down', '3 × 8', '80 kg'], ['Split squat', 'Each side', '3 × 10', '20 kg']].map(([name, note, sets, load], i) => ({ n: String(i + 1), name, note, sets, load })),
-      deck: [['Mon 7', 'Upper body', 'Bench press · Seated cable row · Overhead press'], ['Wed 9', 'Lower body', 'Back squat · Romanian deadlift · Split squat']].map(([when, title, sub]) => ({ when, title, sub })),
+      moves: [['A', 'Back squat', 'Down from 90 kg, for the knee', '4 × 5', '85 kg'], ['B1', 'Romanian deadlift', 'Slow on the way down', '3 × 8', '70 kg'], ['B2', 'Split squat', 'Each side', '3 × 10', '2 × 14 kg'], ['C', 'Leg curl', 'Steady', '3 × 12', '35 kg'], ['D', 'Plank', 'Hold', '3 × 45 s', '']].map(([n, name, note, sets, load]) => ({ n, name, note, sets, load })),
+      deck: [['Sat 5', 'Conditioning: easy bike', '30 minutes'], ['Tue 8', 'Check-in call with Maya', '7:30 am']].map(([when, title, sub]) => ({ when, title, sub })),
     };
-    const ate = st.lunch ? 1580 : 960;
+    const ate = st.snack ? 1510 : 1200;
     const me2 = {
-      kicker: st.lunch ? 'Logged · 12:40 pm' : '12:40 pm · next stop', when: st.lunch ? 'Dinner is next' : 'In 1 h 20 min',
-      sub: st.lunch ? 'Rice bowl with chicken' : 'Not logged yet',
-      log: () => set({ lunch: !st.lunch }), logLabel: st.lunch ? '✓ Logged' : 'Log it →', logBg: st.lunch ? 'var(--wash)' : T, logInk: st.lunch ? T : '#04211e',
-      left: fmt(2200 - ate), eaten: fmt(ate), w: Math.round((ate / 2200) * 100) + '%', protein: String(st.lunch ? 48 : 90),
-      menu: [['7:30 am', 'Breakfast', 'Oats, yogurt, berries', 'Logged', T], ['12:40 pm', 'Lunch', st.lunch ? 'Rice bowl with chicken' : 'Not logged yet', st.lunch ? 'Logged' : 'Now', st.lunch ? T : I], ['4:00 pm', 'Snack', 'Open', 'To come', G], ['7:15 pm', 'Dinner', 'Open', 'To come', G]].map(([time, slot, what, tag, tn]) => ({ time, slot, what, tag, tone: tn })),
+      kicker: st.snack ? 'Logged · 4:30 pm' : '4:30 pm · next stop', when: st.snack ? 'Dinner is next · 8:00 pm' : '2 of 4 meals logged',
+      sub: 'Banana and peanut butter toast',
+      log: () => set({ snack: !st.snack }), logLabel: st.snack ? '✓ Logged' : 'Log it →', logBg: st.snack ? 'var(--wash)' : T, logInk: st.snack ? T : '#04211e',
+      left: fmt(2150 - ate), eaten: fmt(ate), w: Math.round((ate / 2150) * 100) + '%', protein: String(st.snack ? 92 : 82),
+      menu: [['7:30 am', 'Breakfast', 'Greek yogurt, oats and berries', 'Logged', T], ['12:30 pm', 'Lunch', 'Chicken, rice and greens bowl', 'Logged', T], ['4:30 pm', 'Snack', 'Banana and peanut butter toast', st.snack ? 'Logged' : 'Next', st.snack ? T : I], ['8:00 pm', 'Dinner', 'Salmon, potatoes and broccoli · prepped, just plate it', 'To come', G]].map(([time, slot, what, tag, tn]) => ({ time, slot, what, tag, tone: tn })),
     };
+
     const meTab = st.meTab || 'activity';
     const mm = {
-      plan: [kv('Plan', 'Monthly coaching · $180 a month'), kv('Shape membership', 'Included while Maya coaches you'), kv('Sessions kept', '96%')],
+      plan: [kv('With Maya', 'Monthly coaching · $180 a month'), kv('With Rae', 'Performance plate · $140 a month'), kv('Shape membership', 'Included while coached')],
       tabs: [['activity', 'Activity'], ['signals', 'Signals']].map(([id, label]) => chip(label, id === meTab, () => set({ meTab: id }))),
       activity: meTab === 'activity', signals: meTab === 'signals',
-      feed: [['Squatted 100 kg', 'A first. Lower body, with Maya', 'Mon'], ['Kept every session', 'Two of two, the week before', 'Last week'], ['14 weeks running', 'At least two sessions every week', 'Streak']].map(([t, s, when]) => ({ t, s, when })),
-      stats: [['Week streak', '14', 'weeks'], ['Sessions kept', '96%', 'over 9 months'], ['Key lift', '100 kg', 'squat']].map(([k, v, sub]) => ({ k, v, sub })),
+      feed: [['Squat PR · 100 kg × 3', 'Lower body: heavy squat, with Maya', 'Mon'], ['Upper body: push and pull', 'Done', 'Wed'], ['23 days running', 'Your best is 31', 'Streak']].map(([t, s, when]) => ({ t, s, when })),
+      stats: [['Day streak', '23', 'best 31'], ['Workouts', '142', 'all time'], ['Key lift', '100 kg', 'squat × 3']].map(([k, v, sub]) => ({ k, v, sub })),
     };
 `;
 
