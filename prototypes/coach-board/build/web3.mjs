@@ -1,10 +1,12 @@
 // The flow, end to end: a map of who sees what, the member's sign-up, the coach's
 // application, log in, and the coach's Clients and Business tabs as pages of their own.
-import { page, coachHeader, WEB_CSS, LIB, FOOT } from './lib.mjs';
+import { page, coachHeader, WEB_CSS, LIB, FOOT, pTitle, pSection, P_COLS, P_WIDE, P_SIDE, P_HALF, P_RING } from './lib.mjs';
 
 const ROOT = (h) => `min-height: ${h}px; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: 'Saira', system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column`;
 const WIDE = 'flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 16px 20px';
 const MAIN = 'flex: 1; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; padding: 16px 20px';
+// The coach's own pages: a title, then named sections down the page.
+const PAGE = 'flex: 1; display: flex; flex-direction: column; gap: 44px; padding: 32px 20px 48px';
 const COL = 'flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 12px';
 const RAIL = 'flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px';
 const HEAD = (h, sub) => `<div>
@@ -614,31 +616,30 @@ export const clients = page({
   title: 'Coach dashboard: Clients',
   css: WEB_CSS + FORM_CSS + `
 .cg{display:grid;grid-template-columns:minmax(150px,1.35fr) 62px minmax(108px,.9fr) minmax(128px,1.15fr) minmax(92px,.8fr) 70px minmax(112px,.9fr) minmax(128px,1fr);gap:10px;align-items:center;padding:0 16px}
-.cr{width:100%;box-sizing:border-box;min-height:52px;border:0;border-top:1px solid var(--rule);text-align:left}
+.cr{width:100%;box-sizing:border-box;min-height:54px;border:0;border-top:1px solid var(--rule);text-align:left}
 .cr:hover{background:var(--panel2)}`,
-  props: { $preview: { width: 1440, height: 1340 } },
-  root: `<div id="top" class="bd" style="${ROOT(1340)}">
+  props: { $preview: { width: 1440, height: 1772 } },
+  root: `<div id="top" class="bd" style="${ROOT(1772)}">
 
 ${coachHeader('clients')}
 
-<main style="${MAIN}">
+<main style="${PAGE}">
 
-<div style="${COL}">
+${pTitle('Clients', '38 of your 42 spots are taken.')}
 
-${HEAD('Clients', '38 of your 42 spots are taken. Who needs you first is at the top. Score is what their Shape Score did this week.')}
-
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+${pSection('Your list', 'Who needs you first is at the top. Score is what their Shape Score did this week.', '', `<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
 <button class="c" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="min-height: 44px; border-color: {{f.bd}}; color: {{f.ink}}; background: {{f.bg}}">{{f.label}}<span class="n" style="font-size: 12px; color: var(--ink3)">{{f.count}}</span></button>
 </sc-for>
 <label style="flex: 1 1 200px; min-width: 0; margin-left: auto; max-width: 260px"><input class="in" type="search" placeholder="Search clients" aria-label="Search clients" style="margin-top: 0"></label>
 <button class="c" style="min-height: 44px">Export</button>
 </div>
+<div style="${P_COLS}">
 
-<section class="p" style="overflow: hidden">
+<div class="p" style="flex: 999 1 620px; min-width: 0; overflow: hidden">
 <div style="overflow-x: auto">
 <div style="min-width: 980px">
-<div class="cg l" style="min-height: 36px"><span>Client</span><span>Score</span><span>Kept · 42 d</span><span>On</span><span>Last contact</span><span>A month</span><span>Found you</span><span>Status</span></div>
+<div class="cg l" style="min-height: 38px"><span>Client</span><span>Score</span><span>Kept · 42 d</span><span>On</span><span>Last contact</span><span>A month</span><span>Found you</span><span>Status</span></div>
 <sc-for list="{{rows}}" as="c" hint-placeholder-count="18">
 <button class="cg cr" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="background: {{c.bg}}">
 <span style="min-width: 0"><span style="display: block; font-weight: 600">{{c.name}}</span><span style="display: block; font-size: 12px; color: var(--ink3)">{{c.since}}</span></span>
@@ -656,61 +657,60 @@ ${HEAD('Clients', '38 of your 42 spots are taken. Who needs you first is at the 
 <sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}">
 <div style="padding: 12px 16px; border-top: 1px solid var(--rule); color: var(--ink3)">20 more clients are on track. They are left out of this example.</div>
 </sc-if>
-</section>
-
 </div>
 
-<aside style="${RAIL}">
-
-<section class="p">
-<div style="padding: 14px 16px">
+<div class="p" style="flex: 1 1 320px; min-width: 0; ${P_RING}">
+<div style="padding: 20px">
 <div class="l" style="color: {{sel.tone}}">{{sel.status}}</div>
-<h2 style="margin: 6px 0 0; font-size: 20px; font-weight: 600">{{sel.name}}</h2>
+<div style="margin-top: 8px; font-size: 22px; font-weight: 600; line-height: 1.2">{{sel.name}}</div>
 <div style="margin-top: 2px; color: var(--ink2)">{{sel.plan}} · {{sel.since}}</div>
-<p style="margin: 10px 0 0; line-height: 1.5">{{sel.why}}</p>
+<p style="margin: 12px 0 0; line-height: 1.5">{{sel.why}}</p>
 </div>
-<div style="display: flex; border-top: 1px solid var(--rule)">
+<div style="display: flex; border-top: 1px solid var(--rule); overflow: hidden">
 <sc-for list="{{sel.stats}}" as="s" hint-placeholder-count="3">
-<div style="flex: 1; padding: 10px 14px; margin-left: -1px; border-left: 1px solid var(--rule)"><div class="l">{{s.k}}</div><div class="n" style="margin-top: 5px; font-size: 16px; font-weight: 600">{{s.v}}</div></div>
+<div style="flex: 1; padding: 12px 20px; margin-left: -1px; border-left: 1px solid var(--rule)"><div class="l">{{s.k}}</div><div class="n" style="margin-top: 5px; font-size: 16px; font-weight: 600">{{s.v}}</div></div>
 </sc-for>
 </div>
-<div style="padding: 14px 16px; border-top: 1px solid var(--rule)">
+<div style="padding: 16px 20px 20px; border-top: 1px solid var(--rule)">
 <div class="l">Sessions kept, 12 weeks</div>
-<div role="img" aria-label="{{sel.barsLabel}}" style="display: flex; align-items: flex-end; gap: 4px; height: 56px; margin-top: 10px">
+<div role="img" aria-label="{{sel.barsLabel}}" style="display: flex; align-items: flex-end; gap: 4px; height: 64px; margin-top: 10px">
 <sc-for list="{{sel.bars}}" as="b" hint-placeholder-count="12">
 <span style="flex: 1; height: {{b.h}}; border-radius: 2px; background: {{b.bg}}"></span>
 </sc-for>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px">
 <button class="cta" style="flex: 1 1 120px; width: auto; min-height: 44px">Message</button>
 <button class="c" style="flex: 1 1 120px; justify-content: center; min-height: 44px">Open their plan</button>
 </div>
 </div>
-</section>
-
-<section class="p" style="padding: 14px 16px">
-<h2 class="h">Your spots</h2>
-<div style="display: flex; align-items: baseline; gap: 10px; margin-top: 10px">
-<span class="n" style="font-size: 28px; font-weight: 600; line-height: 1">4</span>
-<span style="color: var(--ink2)">left of 42</span>
 </div>
-<div role="img" aria-label="38 of 42 client spots taken" style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 12px">
+
+</div>`)}
+
+${pSection('Room for more', 'Your open spots, and where your clients found you', '', `<div style="${P_COLS}">
+
+<div class="p" style="${P_HALF}; padding: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px">
+<span class="n" style="font-size: 30px; font-weight: 600; line-height: 1">4</span>
+<span style="color: var(--ink2)">spots left of 42</span>
+<button class="c" style="margin-left: auto; min-height: 44px">Change my spots</button>
+</div>
+<div role="img" aria-label="38 of 42 client spots taken" style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 14px">
 <sc-for list="{{seats}}" as="q" hint-placeholder-count="42">
 <span style="width: 12px; height: 12px; border-radius: 3px; background: {{q.bg}}"></span>
 </sc-for>
 </div>
-<p style="margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink3)">The Board shows “4 spots left” on your card. At this pace you are full in about 10 days.</p>
-<button class="c" style="width: 100%; justify-content: center; min-height: 44px; margin-top: 12px">Change my spots</button>
-</section>
+<p style="margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink3)">The Board shows “4 spots left” on your card. At this pace you are full in about 10 days.</p>
+</div>
 
-<section class="p">
-<div style="padding: 14px 16px"><h2 class="h">Where they found you</h2></div>
-<div class="row"><span style="flex: 1">On Shape<span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink3)">15% Shape fee</span></span><span class="n" style="font-size: 13px">22 clients</span></div>
-<div class="row"><span style="flex: 1">Your own list<span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink3)">No Shape fee, for as long as they stay</span></span><span class="n" style="font-size: 13px">16 clients</span></div>
-<p style="margin: 0; padding: 12px 16px; border-top: 1px solid var(--rule); font-size: 12.5px; line-height: 1.5; color: var(--ink3)">Your list took new names for your first 60 days. It is closed now.</p>
-</section>
+<div class="p" style="${P_HALF}; overflow: hidden">
+<div class="row" style="padding: 14px 20px; border-top: 0"><span style="flex: 1">Found you on Shape<span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink3)">15% Shape fee</span></span><span class="n" style="font-size: 13px">22 clients</span></div>
+<div class="row" style="padding: 14px 20px"><span style="flex: 1">Your own list<span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink3)">No Shape fee, for as long as they stay</span></span><span class="n" style="font-size: 13px">16 clients</span></div>
+<p style="margin: 0; padding: 12px 20px; border-top: 1px solid var(--rule); font-size: 12.5px; line-height: 1.5; color: var(--ink3)">Your list took new names for your first 60 days. It is closed now.</p>
+</div>
 
-</aside>
+</div>`)}
+
 </main>
 
 <footer style="display: flex; flex-wrap: wrap; align-items: center; padding: 10px 20px; border-top: 1px solid var(--rule)">
@@ -778,7 +778,7 @@ ${HEAD('Clients', '38 of your 42 spots are taken. Who needs you first is at the 
 
 // ───────────────────────── Coach: Business ─────────────────────────
 const BAR_ROW = (list, n) => `<sc-for list="{{${list}}}" as="b" hint-placeholder-count="${n}">
-<div style="display: flex; align-items: center; gap: 12px; padding: 9px 16px; border-top: 1px solid var(--rule)">
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 20px; border-top: 1px solid var(--rule)">
 <span style="flex: none; width: 168px">{{b.k}}</span>
 <span aria-hidden="true" style="flex: 1; height: 8px; border-radius: 4px; background: var(--rule); overflow: hidden"><span style="display: block; height: 100%; width: {{b.w}}; background: {{b.tone}}"></span></span>
 <span class="n" style="flex: none; width: 96px; text-align: right; font-size: 13px">{{b.v}}</span>
@@ -788,35 +788,32 @@ const BAR_ROW = (list, n) => `<sc-for list="{{${list}}}" as="b" hint-placeholder
 export const business = page({
   title: 'Coach dashboard: Business',
   css: WEB_CSS,
-  props: { $preview: { width: 1440, height: 1380 } },
-  root: `<div id="top" class="bd" style="${ROOT(1380)}">
+  props: { $preview: { width: 1440, height: 1897 } },
+  root: `<div id="top" class="bd" style="${ROOT(1897)}">
 
 ${coachHeader('business')}
 
-<main style="${MAIN}">
+<main style="${PAGE}">
 
-<div style="flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-${HEAD('Business', 'Revenue, payouts and your plan.')}
-<div class="p" style="display: flex; flex-wrap: wrap; overflow: hidden">
-<sc-for list="{{kpis}}" as="s" hint-placeholder-count="6">
-<div style="flex: 1 1 170px; padding: 12px 16px; margin-left: -1px; border-left: 1px solid var(--rule)">
+${pTitle('Business', 'Revenue, payouts and your plan.')}
+
+${pSection('This month', 'What you keep, and when it lands', '', `<div class="p" style="display: flex; flex-wrap: wrap; overflow: hidden">
+<sc-for list="{{kpis}}" as="s" hint-placeholder-count="4">
+<div style="flex: 1 1 200px; padding: 16px 20px; margin-left: -1px; border-left: 1px solid var(--rule)">
 <div class="l">{{s.k}}</div>
-<div class="n" style="margin-top: 6px; font-size: 20px; font-weight: 600; color: {{s.tone}}">{{s.v}}</div>
-<div style="margin-top: 2px; font-size: 12.5px; color: var(--ink3)">{{s.sub}}</div>
+<div class="n" style="margin-top: 8px; font-size: 24px; font-weight: 600; color: {{s.tone}}">{{s.v}}</div>
+<div style="margin-top: 4px; font-size: 12.5px; color: var(--ink3)">{{s.sub}}</div>
 </div>
 </sc-for>
 </div>
-</div>
+<div style="${P_COLS}; align-items: stretch">
 
-<div style="${COL}">
-
-<section class="p" style="padding: 14px 16px">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
-<h2 class="h">What you keep a month</h2>
-<span class="l" style="margin-left: 6px">12 months</span>
-<span style="margin-left: auto"><span class="n" style="font-size: 22px; font-weight: 600">$5,460</span><span class="n" style="margin-left: 10px; font-size: 12px; color: var(--teal)">▲ $380 on last month</span></span>
+<div class="p" style="${P_WIDE}; box-sizing: border-box; padding: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px">
+<h3 class="h">What you keep a month</h3>
+<span class="l" style="margin-left: auto">12 months</span>
 </div>
-<svg viewBox="0 0 600 170" preserveAspectRatio="none" role="img" aria-label="What you keep a month, over the last 12 months, rising from $3,120 to $5,460" style="display: block; width: 100%; height: 200px; margin-top: 12px">
+<svg viewBox="0 0 600 170" preserveAspectRatio="none" role="img" aria-label="What you keep a month, over the last 12 months, rising from $3,120 to $5,460" style="display: block; width: 100%; height: 210px; margin-top: 12px">
 <line x1="0" y1="32" x2="600" y2="32" style="stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke"></line>
 <line x1="0" y1="91" x2="600" y2="91" style="stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke"></line>
 <line x1="0" y1="150" x2="600" y2="150" style="stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke"></line>
@@ -824,97 +821,96 @@ ${HEAD('Business', 'Revenue, payouts and your plan.')}
 <polyline points="{{line}}" style="fill: none; stroke: var(--teal); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke"></polyline>
 </svg>
 <div class="l" style="display: flex; justify-content: space-between; margin-top: 8px"><span>12 months ago</span><span>This month</span></div>
-</section>
-
-<section class="p">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding: 14px 16px">
-<h2 class="h">Your plan: a year from now</h2>
-<span style="color: var(--ink2)">Pick a lever and see what it is worth</span>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 14px">
+
+<div class="p" style="${P_SIDE}; overflow: hidden">
+<div style="padding: 20px">
+<h3 class="h">When do I get paid?</h3>
+<div style="display: flex; align-items: baseline; gap: 10px; margin-top: 12px">
+<span class="n" style="font-size: 28px; font-weight: 600; line-height: 1">$1,320</span>
+<span style="color: var(--ink2)">on Friday</span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--ink2)"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: var(--teal)"></span>Payouts are active with Stripe</div>
+</div>
+<sc-for list="{{payouts}}" as="p" hint-placeholder-count="4">
+<div class="row" style="padding: 12px 20px"><span style="flex: 1; color: var(--ink2)">{{p.when}}</span><span class="n" style="font-size: 13px">{{p.v}}</span></div>
+</sc-for>
+</div>
+
+</div>`)}
+
+${pSection('Your plan', 'A year from now: pick a lever and see what it is worth', '', `<div style="${P_COLS}">
+
+<div class="p" style="${P_WIDE}; ${P_RING}; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 20px">
 <sc-for list="{{levers}}" as="v" hint-placeholder-count="3">
-<button class="c" onClick="{{v.pick}}" aria-pressed="{{v.on}}" style="flex: 1 1 200px; min-width: 0; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 64px; padding: 10px 12px; text-align: left; border-color: {{v.bd}}; background: {{v.bg}}">
+<button class="c" onClick="{{v.pick}}" aria-pressed="{{v.on}}" style="flex: 1 1 200px; min-width: 0; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 68px; padding: 10px 14px; text-align: left; border-color: {{v.bd}}; background: {{v.bg}}">
 <span style="font-weight: 600; color: {{v.ink}}">{{v.label}}</span>
 <span class="n" style="font-size: 12.5px; color: var(--teal)">{{v.gain}}</span>
 </button>
 </sc-for>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 14px 16px; border-top: 1px solid var(--rule)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 20px; border-top: 1px solid var(--rule)">
 <div style="flex: none">
 <div class="l">You would keep a month</div>
-<div class="n" style="margin-top: 6px; font-size: 30px; font-weight: 600; line-height: 1">{{planBig}}</div>
+<div class="n" style="margin-top: 8px; font-size: 36px; font-weight: 600; line-height: 1">{{planBig}}</div>
 </div>
 <p style="flex: 1 1 320px; margin: 0; line-height: 1.55; color: var(--ink2)">{{planText}}</p>
 </div>
-<div style="padding: 10px 16px; border-top: 1px solid var(--rule); font-size: 12.5px; color: var(--ink3)">{{planBest}}</div>
-</section>
+<div style="padding: 12px 20px; border-top: 1px solid var(--rule); font-size: 12.5px; color: var(--ink3)">{{planBest}}</div>
+</div>
 
-<section class="p">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding: 14px 16px">
-<h2 class="h">From the Board to a client</h2>
+<div class="p" style="${P_SIDE}; overflow: hidden">
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 20px 20px 14px">
+<h3 class="h">Who might leave first</h3>
+<a href="Clients.dc.html" style="margin-left: auto; color: var(--teal)">Clients →</a>
+</div>
+<div class="row" style="padding: 12px 20px"><span style="flex: 1">Dana K.<span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--amber)">No session logged in 6 days</span></span><span class="n" style="font-size: 13px">$180</span></div>
+<div class="row" style="padding: 12px 20px"><span style="flex: 1">Riley P.<span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--amber)">Missed both sessions this week</span></span><span class="n" style="font-size: 13px">$180</span></div>
+<div style="display: flex; border-top: 1px solid var(--rule)">
+<div style="flex: 1; padding: 14px 20px"><div class="l">Clients stay</div><div class="n" style="margin-top: 5px; font-size: 18px; font-weight: 600">7 mo</div></div>
+<div style="flex: 1; padding: 14px 20px; border-left: 1px solid var(--rule)"><div class="l">Each is worth</div><div class="n" style="margin-top: 5px; font-size: 18px; font-weight: 600">$1,260</div></div>
+</div>
+</div>
+
+</div>`)}
+
+${pSection('Where clients come from', 'The Board this week, and all 38 so far', '<a href="Leaderboard.dc.html" style="color: var(--teal)">You are rank {{rank}} this week →</a>', `<div style="${P_COLS}">
+
+<div class="p" style="${P_HALF}; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding: 16px 20px">
+<h3 class="h">From the Board to a client</h3>
 <span class="l" style="margin-left: auto">This week</span>
 </div>
 ${BAR_ROW('funnel', 4)}
-</section>
-
-<section class="p">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding: 14px 16px">
-<h2 class="h">Where your 38 clients came from</h2>
-<a href="Leaderboard.dc.html" style="margin-left: auto; color: var(--teal)">You are rank {{rank}} this week →</a>
 </div>
+
+<div class="p" style="${P_HALF}; overflow: hidden">
+<div style="padding: 16px 20px"><h3 class="h">Where your 38 clients came from</h3></div>
 ${BAR_ROW('sources', 5)}
-</section>
-
 </div>
 
-<aside style="${RAIL}">
+</div>`)}
 
-<section class="p">
-<div style="padding: 14px 16px">
-<h2 class="h">When do I get paid?</h2>
-<div style="display: flex; align-items: baseline; gap: 10px; margin-top: 10px">
-<span class="n" style="font-size: 26px; font-weight: 600; line-height: 1">$1,320</span>
-<span style="color: var(--ink2)">on Friday</span>
-</div>
-<div style="display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--ink2)"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: var(--teal)"></span>Payouts are active with Stripe</div>
-</div>
-<sc-for list="{{payouts}}" as="p" hint-placeholder-count="4">
-<div class="row"><span style="flex: 1; color: var(--ink2)">{{p.when}}</span><span class="n" style="font-size: 13px">{{p.v}}</span></div>
-</sc-for>
-</section>
+${pSection('The Shape fee', '15% on a client who signs up through Shape. Nothing on your own list.', '', `<div style="${P_COLS}">
 
-<section class="p">
-<div style="padding: 14px 16px">
-<h2 class="h">Where the fee applies</h2>
-<p style="margin: 6px 0 0; line-height: 1.5; color: var(--ink2)">You keep $5,460 of the $6,072 your clients paid this month.</p>
+<div class="p" style="${P_WIDE}; overflow: hidden">
+<p style="margin: 0; padding: 20px; font-size: 15px; line-height: 1.5">Your clients paid $6,072 this month. Shape took $612 of it.</p>
+<div class="row" style="padding: 14px 20px"><span style="flex: 1">Found you on Shape<span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink3)">22 clients paid $4,080 · 15% fee</span></span><span class="n" style="font-size: 13px">−$612</span></div>
+<div class="row" style="padding: 14px 20px"><span style="flex: 1">Your own list<span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink3)">16 clients paid $1,992 · no fee</span></span><span class="n" style="font-size: 13px">$0</span></div>
 </div>
-<div class="row"><span style="flex: 1">Found you on Shape<span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink3)">22 clients paid $4,080 · 15% fee</span></span><span class="n" style="font-size: 13px">−$612</span></div>
-<div class="row"><span style="flex: 1">Your own list<span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink3)">16 clients paid $1,992 · no fee</span></span><span class="n" style="font-size: 13px">$0</span></div>
-</section>
 
-<section class="p">
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 14px 16px">
-<h2 class="h">Who might leave first</h2>
-<a href="Clients.dc.html" style="margin-left: auto; color: var(--teal)">Clients →</a>
-</div>
-<div class="row"><span style="flex: 1">Dana K.<span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--amber)">No session logged in 6 days</span></span><span class="n" style="font-size: 13px">$180</span></div>
-<div class="row"><span style="flex: 1">Riley P.<span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--amber)">Missed both sessions this week</span></span><span class="n" style="font-size: 13px">$180</span></div>
-<div style="display: flex; border-top: 1px solid var(--rule)">
-<div style="flex: 1; padding: 12px 16px"><div class="l">Clients stay</div><div class="n" style="margin-top: 5px; font-size: 18px; font-weight: 600">7 mo</div></div>
-<div style="flex: 1; padding: 12px 16px; border-left: 1px solid var(--rule)"><div class="l">Each is worth</div><div class="n" style="margin-top: 5px; font-size: 18px; font-weight: 600">$1,260</div></div>
-</div>
-</section>
-
-<section class="p" style="padding: 14px 16px">
-<h2 class="h">Your link</h2>
-<div style="display: flex; align-items: center; gap: 8px; margin-top: 10px">
+<div class="p" style="${P_SIDE}; padding: 20px">
+<h3 class="h">Your link</h3>
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 12px">
 <span class="n" style="flex: 1; min-width: 0; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; padding: 0 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel2); font-size: 13px">theshapecommunity.com/maya</span>
 <button class="c" onClick="{{copy}}" style="flex: none; min-height: 44px; color: {{copyTone}}">{{copyLabel}}</button>
 </div>
-<p style="margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink3)">A client who signs up through Shape pays the 15% fee, your link included. Only your own list is free.</p>
-</section>
+<p style="margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink3)">A client who signs up through your link still counts as signing up through Shape.</p>
+</div>
 
-</aside>
+</div>`)}
+
 </main>
 
 <footer style="display: flex; flex-wrap: wrap; align-items: center; padding: 10px 20px; border-top: 1px solid var(--rule)">
@@ -923,9 +919,10 @@ ${BAR_ROW('sources', 5)}
 
 </div>`,
   logic: `${LIB}
+    // Four, not six: the next payout and Shape's fee each have a panel of their own below.
     const kpis = [
-      ['You keep this month', '$5,460', '▲ $380 on last month', T], ['Next payout', '$1,320', 'on Friday', I], ['Clients', '38', 'of 42 spots', I],
-      ['Renewing this week', '4', 'worth $720', I], ['Money at risk', '$360', '2 clients gone quiet', A], ['Shape’s fee this month', '$612', '15% on 22 clients', I],
+      ['You keep this month', '$5,460', '▲ $380 on last month', T], ['Clients', '38', 'of 42 spots', I],
+      ['Renewing this week', '4', 'worth $720', I], ['Money at risk', '$360', '2 clients gone quiet', A],
     ].map(([k, v, sub, tone]) => ({ k, v, sub, tone }));
     const NET = [3120, 3340, 3390, 3610, 3870, 4020, 4230, 4410, 4690, 4880, 5080, 5460];
     const lo = Math.min.apply(null, NET), hi = Math.max.apply(null, NET);

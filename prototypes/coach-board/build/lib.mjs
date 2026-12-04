@@ -220,6 +220,30 @@ export const LIB = `
 `;
 
 // One artboard file. `root` is the markup inside <x-dc>, after <helmet>.
+// A page, as opposed to a terminal: a title, then named sections that read top to bottom.
+// Sections sit well apart; the panels inside one sit close. One panel a page takes the ring:
+// the thing to act on.
+export const P_COLS = 'display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px';
+export const P_WIDE = 'flex: 2 1 560px; min-width: 0';
+export const P_SIDE = 'flex: 1 1 320px; min-width: 0';
+export const P_HALF = 'flex: 1 1 440px; min-width: 0';
+export const P_RING = 'border-color: var(--teal); box-shadow: 0 0 0 4px var(--wash)';
+export const pTitle = (h1, sub, right = '') => `<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px">
+<div style="flex: 1 1 320px; min-width: 0">
+<h1 style="margin: 0; font-size: 32px; font-weight: 600; line-height: 1.15">${h1}</h1>
+<p style="margin: 6px 0 0; font-size: 15px; color: var(--ink2)">${sub}</p>
+</div>
+${right}
+</div>`;
+export const pSection = (title, sub, right, body) => `<section style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; min-height: 44px; padding-bottom: 8px; border-bottom: 1px solid var(--rule)">
+<h2 style="margin: 0; font-size: 20px; font-weight: 600">${title}</h2>
+<span style="color: var(--ink3)">${sub}</span>
+${right ? `<span style="margin-left: auto">${right}</span>` : ''}
+</div>
+${body}
+</section>`;
+
 export const page = ({ title, css, root, props, logic }) => `<!doctype html>
 <html lang="en">
 <head>

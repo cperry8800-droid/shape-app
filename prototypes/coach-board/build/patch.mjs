@@ -1,7 +1,7 @@
 // The existing website pages, wired into the click-through: one header, links between
 // pages, the fit score, "See the program", the launch offer, and a ticket that confirms.
 import { readFileSync } from 'node:fs';
-import { webHeader, coachHeader, LIB } from './lib.mjs';
+import { webHeader, coachHeader, LIB, pTitle, pSection, P_COLS, P_WIDE, P_SIDE, P_RING } from './lib.mjs';
 
 // Where each coach stands on this week's leaderboard, read from the same data the leaderboard page ranks.
 const RANK = new Function(LIB + "\nconst o = {}; board('week', 'score', 'all').forEach((x) => { o[x.c.id] = x.rank; }); return o;")();
@@ -363,12 +363,133 @@ export const profileNew = (src) => {
 };
 
 // ───────────────────────── The coach's side ─────────────────────────
+// The coach's Today, in sections: what to do, how the week is going, who needs you. The
+// panels keep their holes; only the page around them changes. Money is not here: Business owns it.
+const DASH_H = 1886;
+const DASH_MAIN = `<main style="flex: 1; display: flex; flex-direction: column; gap: 44px; padding: 32px 20px 48px">
+
+${pTitle('Today', 'Friday, December 4')}
+
+${pSection('Do next', 'Five things, in the order they matter today', '', `<div style="${P_COLS}">
+
+<div class="p" style="${P_WIDE}; ${P_RING}; overflow: hidden">
+<div style="margin-top: -1px">
+<sc-for list="{{todo}}" as="x" hint-placeholder-count="5">
+<div class="row" style="min-height: 72px; box-sizing: border-box; padding: 12px 20px">
+<div style="flex: 1; min-width: 0"><div style="font-size: 15px; font-weight: 600">{{x.a}}</div><div style="margin-top: 2px; font-size: 12.5px; line-height: 1.4; color: {{x.tone}}">{{x.b}}</div></div>
+<button class="c" style="flex: none; min-width: 96px; justify-content: center; min-height: 44px">{{x.act}}</button>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div class="p" style="${P_SIDE}; overflow: hidden">
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 16px 20px 12px">
+<h3 class="h">Your intro times</h3>
+<span class="l" style="margin-left: auto">This week</span>
+</div>
+<sc-for list="{{slots}}" as="s" hint-placeholder-count="6">
+<div class="row" style="min-height: 44px; padding: 0 20px; box-sizing: border-box">
+<span style="width: 44px; font-weight: 600">{{s.day}}</span>
+<span class="n" style="flex: 1; font-size: 13px">{{s.time}}</span>
+<span class="l" style="color: {{s.tone}}">{{s.note}}</span>
+</div>
+</sc-for>
+<div style="padding: 12px 20px; border-top: 1px solid var(--rule)"><button class="c" style="width: 100%; justify-content: center; min-height: 44px">＋ Add intro times</button></div>
+</div>
+
+</div>`)}
+
+${pSection('This week', 'Your numbers, and what is happening on your page', '<a href="Business.dc.html" style="color: var(--teal)">Business →</a>', `<div class="p" style="display: flex; flex-wrap: wrap; overflow: hidden">
+<sc-for list="{{kpis}}" as="s" hint-placeholder-count="6">
+<div style="flex: 1 1 150px; padding: 16px 20px; margin-left: -1px; border-left: 1px solid var(--rule)">
+<div class="l">{{s.k}}</div>
+<div class="n" style="margin-top: 8px; font-size: 22px; font-weight: 600; color: {{s.tone}}">{{s.v}}</div>
+<div style="margin-top: 4px; font-size: 12.5px; color: var(--ink3)">{{s.sub}}</div>
+</div>
+</sc-for>
+</div>
+<div style="${P_COLS}; align-items: stretch">
+
+<div class="p" style="${P_WIDE}; box-sizing: border-box; padding: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<sc-for list="{{metrics}}" as="m" hint-placeholder-count="3">
+<button class="c" onClick="{{m.pick}}" style="border-color: {{m.bd}}; color: {{m.ink}}">{{m.label}}</button>
+</sc-for>
+<span class="l" style="margin-left: 6px">12 weeks</span>
+<span style="margin-left: auto"><span class="n" style="font-size: 22px; font-weight: 600">{{bigVal}}</span><span class="n" style="margin-left: 10px; font-size: 12px; color: var(--teal)">{{bigDelta}}</span></span>
+</div>
+<svg viewBox="0 0 600 170" preserveAspectRatio="none" role="img" aria-label="{{chartLabel}}" style="display: block; width: 100%; height: 210px; margin-top: 12px">
+<line x1="0" y1="32" x2="600" y2="32" style="stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke"></line>
+<line x1="0" y1="91" x2="600" y2="91" style="stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke"></line>
+<line x1="0" y1="150" x2="600" y2="150" style="stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke"></line>
+<polygon points="{{area}}" style="fill: var(--wash)"></polygon>
+<polyline points="{{line}}" style="fill: none; stroke: var(--teal); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke"></polyline>
+</svg>
+<div class="l" style="display: flex; justify-content: space-between; margin-top: 8px"><span>12 weeks ago</span><span>This week</span></div>
+</div>
+
+<div class="p" style="${P_SIDE}; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 8px; padding: 16px 20px 12px">
+<h3 class="h">Live on your page</h3>
+<span style="width: 7px; height: 7px; border-radius: 50%; background: var(--teal)" aria-hidden="true"></span>
+</div>
+<sc-for list="{{tape}}" as="x" hint-placeholder-count="4">
+<div class="row" style="padding: 12px 20px"><div style="flex: 1; min-width: 0"><div>{{x.a}}</div><div class="l" style="margin-top: 5px; color: {{x.tone}}">{{x.b}}</div></div><span class="n" style="flex: none; font-size: 11px; color: var(--ink3)">{{x.c}}</span></div>
+</sc-for>
+</div>
+
+</div>`)}
+
+${pSection('Your clients', 'Who needs you first is at the top', '<a href="Clients.dc.html" style="color: var(--teal)">All 38 →</a>', `<div style="${P_COLS}">
+
+<div id="clients" class="p" style="${P_WIDE}; overflow: hidden">
+<div style="overflow-x: auto">
+<div style="min-width: 740px">
+<div class="g l" style="min-height: 38px"><span>Client</span><span>On</span><span>Since</span><span>This week</span><span>Streak</span><span>Last logged</span><span>Status</span></div>
+<sc-for list="{{clients}}" as="c" hint-placeholder-count="7">
+<div class="g" style="min-height: 54px; border-top: 1px solid var(--rule)">
+<span style="font-weight: 600">{{c.name}}</span>
+<span style="font-size: 13px; color: var(--ink2)">{{c.plan}}</span>
+<span class="n" style="font-size: 12.5px">{{c.since}}</span>
+<span style="display: flex; align-items: center; gap: 8px"><span class="n" style="font-size: 12.5px; white-space: nowrap">{{c.week}}</span><span style="flex: 1; height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden" aria-hidden="true"><span style="display: block; height: 100%; width: {{c.pct}}; background: var(--teal)"></span></span></span>
+<span class="n" style="font-size: 12.5px">{{c.streak}}</span>
+<span style="font-size: 13px; color: var(--ink2)">{{c.last}}</span>
+<span class="l" style="color: {{c.tone}}">{{c.status}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div class="p" style="${P_SIDE}; padding: 20px">
+<h3 class="h">Room for more</h3>
+<div style="display: flex; align-items: baseline; gap: 10px; margin-top: 12px">
+<span class="n" style="font-size: 30px; font-weight: 600; line-height: 1">4</span>
+<span style="color: var(--ink2)">spots left of 42</span>
+</div>
+<div style="margin-top: 4px; font-size: 12.5px; color: var(--ink3)">At this pace you are full in about 10 days.</div>
+<div role="img" aria-label="38 of 42 client spots taken" style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 14px">
+<sc-for list="{{seats}}" as="q" hint-placeholder-count="42">
+<span style="width: 12px; height: 12px; border-radius: 3px; background: {{q.bg}}"></span>
+</sc-for>
+</div>
+<button class="c" style="width: 100%; justify-content: center; min-height: 44px; margin-top: 16px">Change my spots</button>
+</div>
+
+</div>`)}
+
+</main>`;
+
 export const dashboard = () => {
   let s = header(read('Dashboard'), coachHeader('today', { today: '#top' }), 'Dashboard');
-  s = once(s, '<a href="#top" style="margin-left: auto; min-height: 24px; color: var(--teal)">All 38 →</a>', '<a href="Clients.dc.html" style="margin-left: auto; min-height: 24px; color: var(--teal)">All 38 →</a>', 'Dashboard all clients');
+  const a = s.indexOf('<main '), b = s.indexOf('</main>') + 7;
+  if (a < 0 || b < 7 || s.indexOf('<main ', a + 1) >= 0) throw new Error('Dashboard main: expected exactly one <main>');
+  s = s.slice(0, a) + DASH_MAIN + s.slice(b);
+  s = once(s, 'min-height: 1200px; box-sizing: border-box; background: var(--bg)', 'min-height: ' + DASH_H + 'px; box-sizing: border-box; background: var(--bg)', 'Dashboard height');
+  s = once(s, '"$preview":{"width":1440,"height":1200}', '"$preview":{"width":1440,"height":' + DASH_H + '}', 'Dashboard preview height');
   // Jo is the member whose own pages are drawn: 2 of her 4 sessions so far this week, 23 days in a row.
-  s = once(s, "['Jo R.', 'Monthly coaching', '9 mo', 3, 3, '14 wk', 'Today', 'On track', G]", "['Jo R.', 'Monthly coaching', '9 mo', 2, 4, '3 wk', 'Today', 'On track', G]", 'Dashboard Jo row');
-  return once(s, '<h2 class="h">Money</h2>', '<div style="display: flex; align-items: baseline; gap: 8px"><h2 class="h">Money</h2><a href="Business.dc.html" style="margin-left: auto; color: var(--teal)">Business →</a></div>', 'Dashboard business link');
+  return once(s, "['Jo R.', 'Monthly coaching', '9 mo', 3, 3, '14 wk', 'Today', 'On track', G]", "['Jo R.', 'Monthly coaching', '9 mo', 2, 4, '3 wk', 'Today', 'On track', G]", 'Dashboard Jo row');
 };
 export const customize = () => {
   let s = header(read('Customize'), coachHeader('page', { page: '#top' }), 'Customize');
