@@ -162,3 +162,62 @@ console.log('flows ok');
   assert.equal(4080 - 612 + 1992, 5460); assert.equal(Math.round(4080 * 0.15), 612); assert.equal(Math.round(4 * 180 * 0.85), 612); assert.equal(380 - Math.round(22 * 10 * 0.15), 347); assert.equal(Math.round(8 * 180 * 0.85), 1224);
 }
 console.log('flow pages ok');
+
+// App, member: first open to the Coaches tab, sorted by what they said.
+{
+  const a = load('AppWelcome'); let v = a.v();
+  assert.equal(on(v), 'welcome'); v.ob.toJoin(); v = a.v(); assert.equal(on(v), 'join1');
+  v.ob.toJoin2(); v = a.v(); assert.equal(on(v), 'join2'); v.back(); v = a.v(); assert.equal(on(v), 'join1'); v.ob.toJoin2(); v = a.v();
+  v.ob.toInbox(); v = a.v(); assert.equal(on(v), 'inbox'); v.ob.toIntent(); v = a.v(); assert.equal(on(v), 'intent');
+  assert.ok(v.ob.asking && !v.ob.picked); assert.equal(v.ob.goals.length, 12);
+  v.ob.goals.find((g) => g.label === 'Get stronger').pick(); v = a.v(); assert.ok(v.ob.picked); assert.equal(v.ob.identity, 'someone who trains for strength'); assert.equal(v.ob.fits[0].name, 'Maya Okafor'); assert.equal(v.ob.fits[0].fit, '94%');
+  v.ob.clearGoal(); v = a.v(); v.ob.goals.find((g) => g.label === 'Run a race').pick(); v = a.v(); assert.notEqual(v.ob.fits[0].name, 'Maya Okafor');
+  v.ob.toCoaching(); v = a.v(); assert.equal(on(v), 'coaching'); assert.equal(v.ob.wants.length, 3);
+  v.ob.wants[0].pick(); v = a.v(); assert.equal(on(v), 'health');
+  v.ob.enter(); v = a.v(); assert.equal(on(v), 'health'); assert.equal(v.ob.nudge, true);
+  v.ob.health.flip(); v = a.v(); assert.equal(v.ob.nudge, false); v.ob.enter(); v = a.v();
+  assert.equal(on(v), 'coaches'); assert.equal(v.landing.on, true); assert.ok(v.landing.sub.includes('Run a race')); assert.equal(v.canBack, false);
+  const fits = v.list.map((c) => parseInt(c.fit, 10)); assert.deepEqual(fits, fits.slice().sort((x, y) => y - x)); assert.ok(v.fitNote.includes('run a race'));
+  // The same number on the coach's own page.
+  const topName = v.list[0].name, topFit = v.list[0].fit; v.list[0].open(); v = a.v(); assert.equal(v.pf.name, topName); assert.equal(v.pf.fitBig, topFit);
+  v.back(); v = a.v(); v.landing.dismiss(); v = a.v(); assert.equal(v.landing.on, false);
+  // Not right now skips the health screen; sign in is the other door.
+  const q = load('AppQuestions'); v = q.v(); v.ob.toCoaching(); v = q.v(); v.ob.notNow(); v = q.v(); assert.equal(on(v), 'coaches'); assert.ok(v.landing.sub.startsWith('No goal picked yet'));
+  const l = load('AppLogin'); v = l.v(); assert.equal(on(v), 'login'); v.ob.signIn(); v = l.v(); assert.equal(on(v), 'board'); assert.equal(v.f.fit, '94% fit for you');
+}
+// App, coach: what they would keep, seven steps, three boxes, review, two things, live.
+{
+  const a = load('AppCoachDoor'); let v = a.v();
+  assert.equal(on(v), 'coachdoor'); assert.equal(v.cd.big, '$4,560'); v.cd.prices[2].pick(); v = a.v(); assert.equal(v.cd.big, '$' + (250 * 10 + 250 * 24 * 0.85).toLocaleString('en-US'));
+  v.cd.asNutri(); v = a.v(); assert.equal(on(v), 'apply'); assert.equal(v.ap.n, '1'); assert.equal(v.ap.kind, 'Nutritionist'); assert.equal(v.ap.isNutri, true); assert.equal(v.ap.cta, 'Continue');
+  v.ap.roles[0].pick(); v = a.v(); assert.equal(v.ap.kind, 'Trainer'); assert.equal(v.ap.specs[0].label, 'Strength & Powerlifting');
+  const names = ['You', 'Credentials', 'Documents', 'Specialty', 'Rates', 'Review'];
+  for (let i = 0; i < 6; i++) { v.ap.next(); v = a.v(); assert.equal(v.ap.n, String(i + 2)); assert.equal(v.ap.cta, i < 5 ? 'Next: ' + names[i + 1] : 'Send application'); }
+  assert.ok(v.ap.is.review); v.back(); v = a.v(); assert.ok(v.ap.is.rates); assert.equal(on(v), 'apply');
+  v.ap.caps[3].pick(); v = a.v(); assert.equal(v.ap.keepBig, '$' + (250 * 40 * 0.85).toLocaleString('en-US')); v.ap.next(); v = a.v();
+  v.ap.next(); v = a.v(); assert.equal(on(v), 'apply'); assert.equal(v.ap.nudge, true);
+  v.ap.a1.flip(); v = a.v(); v.ap.a2.flip(); v = a.v(); v.ap.next(); v = a.v(); assert.equal(on(v), 'apply');
+  v.ap.a3.flip(); v = a.v(); v.ap.next(); v = a.v(); assert.equal(on(v), 'sent'); assert.equal(v.rd.stages.length, 4); assert.equal(v.rd.stages[0].mark, '✓');
+  v.rd.approve(); v = a.v(); assert.equal(on(v), 'ready'); assert.ok(v.rd.waiting && !v.rd.live); assert.equal(v.rd.leftLine, 'two things left'); assert.ok(v.rd.rows[0].sub.includes('$250')); assert.equal(v.rd.rows[0].hasAct, false);
+  v.rd.rows[1].go(); v = a.v(); assert.equal(v.rd.leftLine, 'one thing left'); assert.ok(v.rd.waiting);
+  v.rd.rows[2].go(); v = a.v(); assert.ok(v.rd.live && !v.rd.waiting); assert.ok(v.rd.liveText.includes('40 clients at $250'));
+  v.rd.toList(); v = a.v(); assert.equal(on(v), 'addclient'); v.ad.add(); v = a.v(); assert.equal(v.ad.count, '17 listed · 0% fee'); v.back(); v = a.v(); assert.equal(on(v), 'ready');
+  v.rd.toNew(); v = a.v(); assert.equal(on(v), 'coach'); assert.equal(v.pf.name, 'Nadia Chen');
+}
+// App, coach: Clients add up and open; Business lives under Me and its money adds up.
+{
+  const a = load('AppDash'); let v = a.v();
+  v.nav.clients(); v = a.v(); assert.equal(on(v), 'clients'); assert.equal(v.cl.rows.length, 12); assert.equal(v.cl.rows.filter((r) => r.hasHead).length, 3); assert.equal(v.cl.rows[0].name, 'Dana K.');
+  v.cl.views[1].pick(); v = a.v(); assert.equal(v.cl.rows.length, 6); assert.ok(v.cl.more && !v.cl.rows.some((r) => r.hasHead));
+  v.cl.views[2].pick(); v = a.v(); assert.equal(v.cl.rows.length, 0); assert.ok(v.cl.none);
+  v.cl.views[3].pick(); v = a.v(); assert.equal(v.cl.rows.length, 18); assert.equal(v.cl.rows.filter((r) => r.from === 'Your list · 0%').length, 6);
+  v.cl.rows.find((r) => r.name === 'Jo R.').open(); v = a.v(); assert.equal(on(v), 'client'); assert.equal(v.cx.name, 'Jo R.'); assert.equal(v.cx.stats[2].v, '0%'); assert.equal(v.cx.bars.length, 12);
+  v.back(); v = a.v(); assert.equal(on(v), 'clients'); v.cl.add(); v = a.v(); assert.equal(on(v), 'addclient'); assert.equal(v.ad.count, '16 listed · 0% fee');
+  v.nav.mypage(); v = a.v(); v.nav.business(); v = a.v(); assert.equal(on(v), 'business'); assert.ok(v.bz.money && !v.bz.plan);
+  assert.equal(4080 - 612 + 1992, 5460); assert.equal(v.bz.payouts.reduce((s, p) => s + Number(p.v.replace(/[$,]/g, '')), 0), 5460);
+  v.bz.tabs[1].pick(); v = a.v(); assert.ok(v.bz.plan); assert.equal(v.bz.planBig, '$6,072'); v.bz.levers[2].pick(); v = a.v(); assert.equal(v.bz.planBig, '$6,684'); assert.equal(v.bz.planBest, 'This is the lever that moves it most.');
+  v.bz.tabs[2].pick(); v = a.v(); assert.equal(v.bz.sources.reduce((s, b) => s + parseInt(b.v, 10), 0), 38); assert.equal(v.bz.rank, '5');
+  v.back(); v = a.v(); assert.equal(on(v), 'mypage'); v.back(); v = a.v(); assert.equal(on(v), 'dash');
+  const b = load('AppBusiness'); v = b.v(); assert.equal(on(v), 'business'); v.back(); v = b.v(); assert.equal(on(v), 'mypage');
+}
+console.log('app ways in ok');

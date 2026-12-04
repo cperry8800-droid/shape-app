@@ -1,8 +1,9 @@
-// The app: one phone, twelve screens, one state. The coach you pick, who you watch, what you
+// The app: one phone, every screen, one state. The coach you pick, who you watch, what you
 // booked and how the coach set up their page carry from screen to screen.
 import { page, PHONE_CSS, LIB } from './lib.mjs';
+import { SCREENS2, CSS2, PRE2, LOGIC2, RETURN2, more } from './app2.mjs';
 
-export const SCREENS = ['board', 'coaches', 'coach', 'book', 'program', 'leaderboard', 'challenges', 'compare', 'calendar', 'watch', 'dash', 'mypage'];
+export const SCREENS = ['board', 'coaches', 'coach', 'book', 'program', 'leaderboard', 'challenges', 'compare', 'calendar', 'watch', 'dash', 'mypage'].concat(SCREENS2);
 
 const IMG = {
   maya: '/_blob/cb080c4294d7003fe30d4b82c959c7cf',
@@ -46,7 +47,7 @@ const memberTabs = `<nav aria-label="Shape" class="tb">
 </nav>`;
 const coachTabs = (active) => `<nav aria-label="Shape for coaches" class="tb">
 <button onClick="{{nav.dash}}"${active === 'today' ? TAB_ON : ''}>Today</button>
-<button aria-disabled="true">Clients</button>
+<button onClick="{{nav.clients}}"${active === 'clients' ? TAB_ON : ''}>Clients</button>
 <button aria-disabled="true">Plans</button>
 <button aria-disabled="true">Chat</button>
 <button onClick="{{nav.mypage}}"${active === 'me' ? TAB_ON : ''}>Me</button>
@@ -129,10 +130,17 @@ ${memberTabs}`;
 const coaches = `${title('Coaches', 'Nine of them')}
 ${areaNav('coaches')}
 <div class="sc">
+${IF('landing.on', `<div class="p" style="display: flex; align-items: flex-start; gap: 8px; margin: 0 16px 12px; padding: 12px 4px 12px 14px; border-color: var(--teal)">
+<div style="flex: 1; min-width: 0">
+<div style="font-weight: 600; color: var(--teal)">{{landing.title}}</div>
+<div style="margin-top: 2px; font-size: 12.5px; line-height: 1.45; color: var(--ink2)">{{landing.sub}}</div>
+</div>
+<button class="bk" onClick="{{landing.dismiss}}" aria-label="Close" style="margin-top: -10px">×</button>
+</div>`)}
 <div class="hs" style="padding-bottom: 10px">
 ${CHIPS('sorts', 4)}
 </div>
-<p style="margin: 0; padding: 0 16px 12px; font-size: 12.5px; line-height: 1.5; color: var(--ink3)">Fit is how well a coach matches what you told us: build strength, up to $150 a session, mornings.</p>
+<p style="margin: 0; padding: 0 16px 12px; font-size: 12.5px; line-height: 1.5; color: var(--ink3)">{{fitNote}}</p>
 ${FOR('list', 'c', 9, `<button class="rw" onClick="{{c.open}}" style="min-height: 64px">
 <span aria-hidden="true" style="${AVATAR(36, 13)}">{{c.ini}}</span>
 <span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">{{c.name}}</span><span style="display: block; font-size: 12px; color: {{c.subTone}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.sub}}</span></span>
@@ -478,6 +486,10 @@ ${coachTabs('today')}`;
 const thumb = (k, label) => `<button onClick="{{my.set.${k}}}" aria-label="${label}" style="flex: 1; min-width: 0; height: 64px; padding: 0; border: 2px solid {{my.bd.${k}}}; border-radius: 8px; overflow: hidden; background: none"><img src="${IMG[k]}" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover"></button>`;
 const mypage = `${backBar('Make it yours', `<button class="c" onClick="{{my.save}}" style="color: {{my.saveTone}}; border-color: {{my.saveBd}}">{{my.saveLabel}}</button>`)}
 <div class="sc">
+<button class="rw" onClick="{{nav.business}}" style="min-height: 60px; border-top: 0; border-bottom: 1px solid var(--rule)">
+<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">Business</span><span style="display: block; font-size: 12.5px; color: var(--ink2)">You keep $5,460 this month · next payout $1,320 on Friday</span></span>
+<span aria-hidden="true" style="flex: none; font-size: 18px; color: var(--teal)">›</span>
+</button>
 <div style="position: relative; overflow: hidden; margin: 14px 16px 0; border: 1px solid var(--rule); border-top: 3px solid var(--acc); border-radius: 10px; background: var(--panel)">
 ${IF('my.cov.a', `<img src="${IMG.a}" alt="" style="${COVER}">`, true)}
 ${IF('my.cov.b', `<img src="${IMG.b}" alt="" style="${COVER}">`)}
@@ -585,7 +597,7 @@ ${EXAMPLE}
 </div>
 ${memberTabs}`;
 
-const MARKUP = { board, coaches, coach, book, program, leaderboard, challenges, compare, calendar, watch, dash, mypage };
+const MARKUP = Object.assign({ board, coaches, coach, book, program, leaderboard, challenges, compare, calendar, watch, dash, mypage }, more({ IF, FOR, title, backBar, CHIPS, SECTION, NOTE, EXAMPLE, KV, AVATAR, coachTabs }));
 
 const LOGIC = `${LIB}
     const set = (o) => this.setState(o);
@@ -593,13 +605,15 @@ const LOGIC = `${LIB}
     const hist = st.hist || [];
     const go = (to, extra) => () => set(Object.assign({ scr: to, hist: hist.concat([scr]) }, extra || {}));
     const top = (to) => () => set({ scr: to, hist: [] });
-    const COACH_SIDE = { dash: true, mypage: true };
-    const back = () => { const h = hist.slice(); const to = h.length ? h.pop() : COACH_SIDE[scr] ? 'dash' : 'board'; set({ scr: to, hist: h }); };
+    // Where Back goes when a screen is the one the phone opened on.
+    const HOME = { dash: 'dash', mypage: 'dash', clients: 'dash', client: 'clients', addclient: 'clients', business: 'mypage', ready: 'dash', welcome: 'welcome', join1: 'welcome', join2: 'join1', inbox: 'join2', intent: 'intent', coaching: 'intent', health: 'coaching', login: 'welcome', coachdoor: 'join1', apply: 'coachdoor', sent: 'welcome' };
+    const back = () => { if (scr === 'apply' && st.ap > 0) { set({ ap: st.ap - 1 }); return; } const h = hist.slice(); const to = h.length ? h.pop() : HOME[scr] || 'board'; set({ scr: to, hist: h }); };
     const is = {};
-    ['board', 'coaches', 'coach', 'book', 'program', 'leaderboard', 'challenges', 'compare', 'calendar', 'watch', 'dash', 'mypage'].forEach((k) => { is[k] = scr === k; });
-    const nav = { board: top('board'), coaches: top('coaches'), leaderboard: top('leaderboard'), challenges: top('challenges'), compare: top('compare'), calendar: top('calendar'), watch: top('watch'), dash: top('dash'), mypage: () => set({ scr: 'mypage', hist: ['dash'] }) };
+    /*SCREENS*/.forEach((k) => { is[k] = scr === k; });
+    const nav = { board: top('board'), coaches: top('coaches'), leaderboard: top('leaderboard'), challenges: top('challenges'), compare: top('compare'), calendar: top('calendar'), watch: top('watch'), dash: top('dash'), mypage: () => set({ scr: 'mypage', hist: ['dash'] }), clients: top('clients'), business: () => set({ scr: 'business', hist: ['dash', 'mypage'] }) };
     const chip = (label, on, pick) => ({ label, bd: on ? T : R, ink: on ? T : I2, bg: on ? 'var(--wash)' : 'transparent', pick });
     const kv = (k, v) => ({ k, v });
+/*PRE2*/
 
     // How Maya set up her page. The member's view of her reads the same three things.
     const ALL_ON = { clients: true, score: true, results: true, reply: true, stay: true };
@@ -719,7 +733,7 @@ const LOGIC = `${LIB}
       slotsOn: !full, slots: times.map((t, i) => ({ label: t, pick: go('book', { slot: i, mode: 'intro', step: 'pick' }) })),
       fitBig: cur.fit + '%',
       fitRows: [
-        [cur.goal === 'strength', cur.goal === 'strength' ? 'Coaches strength, your goal' : 'Coaches ' + cur.goal + ', not strength'],
+        [cur.goal === myCat, cur.goal === myCat ? 'Coaches ' + myCat + ', your goal' : 'Coaches ' + cur.goal + ', not ' + myCat],
         [true, cur.per === 'month' ? '$' + priceOf(cur) + ' a month' : '$' + cur.price + ' a session, inside your $150'],
         [!full && mornings, full ? 'No intro times while full' : mornings ? 'Free in the mornings' : 'Evenings only this week'],
         [!full, full ? 'Full right now' : left(cur) + ' spots open'],
@@ -957,7 +971,8 @@ const LOGIC = `${LIB}
       preview: go('coach', { coach: 'maya' }),
     };
 
-    return { acc, is, nav, back, canBack: hist.length > 0, watchN: watched.length, f, ticker, tape, sorts, list, pf, cov, por, bk, pg, cp, cal, wt, ds, my, lb, chl };`;
+/*LOGIC2*/
+    return { acc, is, nav, back, canBack: hist.length > 0, watchN: watched.length, f, ticker, tape, sorts, list, pf, cov, por, bk, pg, cp, cal, wt, ds, my, lb, chl, /*RETURN2*/ };`;
 
 // One phone file, opening on `start`.
 export const app = (start, name) => {
@@ -969,6 +984,6 @@ ${MARKUP[k]}
 </div>
 </sc-if>`).join('\n')}
 </div>`;
-  const logic = LOGIC.replace(`/*S*/'board'`, () => `/*S*/'${start}'`);
-  return page({ title: name, css: PHONE_CSS, root, props: { $preview: { width: 390, height: 844 } }, logic });
+  const logic = LOGIC.replace(`/*S*/'board'`, () => `/*S*/'${start}'`).replace('/*SCREENS*/', () => JSON.stringify(SCREENS)).replace('/*PRE2*/', () => PRE2).replace('/*LOGIC2*/', () => LOGIC2).replace('/*RETURN2*/', () => RETURN2);
+  return page({ title: name, css: PHONE_CSS + CSS2, root, props: { $preview: { width: 390, height: 844 } }, logic });
 };

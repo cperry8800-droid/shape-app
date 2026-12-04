@@ -15,6 +15,9 @@ not approved yet; no product code is written until the owner approves a design d
 - `build/lib.mjs` shared pieces: the two website headers, the styles, the example coaches and
   their helpers (`LIB`, pasted into each screen's logic), and `page()`.
 - `build/web.mjs`, `web2.mjs`, `web3.mjs` the website screens written from scratch.
+- `build/app2.mjs` the phone's ways in (first open, create account, the first questions, sign in,
+  apply to coach, review, getting listed) and the coach's Clients and Business; `app.mjs` pastes
+  its markup and logic in.
 - `build/app.mjs` the phone: ONE artboard with every app screen in it (state is shared), built
   once per start screen by `app(start, name)`. `SCREENS` lists the screens; the logic returns
   `is`, one flag per screen.
@@ -29,10 +32,10 @@ not approved yet; no product code is written until the owner approves a design d
 ## Run
 
 ```bash
-cd prototypes/coach-board/build && node build.mjs && node check.mjs Main Light Quiet Coaches Profile ProfileNew Dashboard Customize Compare Calendar Program Leaderboard Challenges Watchlist Earn Flow Join Apply Login Clients Business Phone AppProfile AppCompare AppCalendar AppLeaderboard AppChallenges AppDash AppMyPage && node flows.mjs && node canvas.mjs
+cd prototypes/coach-board/build && node build.mjs && node check.mjs Main Light Quiet Coaches Profile ProfileNew Dashboard Customize Compare Calendar Program Leaderboard Challenges Watchlist Earn Flow Join Apply Login Clients Business Phone AppProfile AppCompare AppCalendar AppLeaderboard AppChallenges AppDash AppMyPage AppWelcome AppJoin AppQuestions AppLogin AppCoachDoor AppApply AppReview AppReady AppClients AppBusiness && node flows.mjs && node canvas.mjs
 ```
 
-Every artboard must print `ok`, and `flows.mjs` must end with `flow pages ok`. A new artboard
+Every artboard must print `ok`, and `flows.mjs` must end with `app ways in ok`. A new artboard
 goes in `build.mjs`, in the `check.mjs` list above, and in `canvas.mjs`.
 
 ## Publish
