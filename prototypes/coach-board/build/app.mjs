@@ -43,7 +43,7 @@ const mTabs = (active) => `<nav aria-label="Shape" class="tb">
 <button onClick="{{nav.train}}"${active === 'train' ? TAB_ON : ''}>Train</button>
 <button onClick="{{nav.eat}}"${active === 'eat' ? TAB_ON : ''}>Eat</button>
 <button onClick="{{nav.board}}"${active === 'coaches' ? TAB_ON : ''}>Coaches</button>
-<button aria-disabled="true">Chat</button>
+<button onClick="{{nav.chat}}"${active === 'chat' ? TAB_ON : ''}>Chat</button>
 <button onClick="{{nav.me}}"${active === 'me' ? TAB_ON : ''}>Me</button>
 </nav>`;
 const memberTabs = mTabs('coaches');
@@ -599,7 +599,7 @@ ${EXAMPLE}
 </div>
 ${memberTabs}`;
 
-const MARKUP = Object.assign({ board, coaches, coach, book, program, leaderboard, challenges, compare, calendar, watch, dash, mypage }, more({ IF, FOR, title, backBar, CHIPS, SECTION, NOTE, EXAMPLE, KV, AVATAR, coachTabs }), more3({ IF, FOR, CHIPS, NOTE, EXAMPLE, KV, AVATAR, mTabs }));
+const MARKUP = Object.assign({ board, coaches, coach, book, program, leaderboard, challenges, compare, calendar, watch, dash, mypage }, more({ IF, FOR, title, backBar, CHIPS, SECTION, NOTE, EXAMPLE, KV, AVATAR, coachTabs }), more3({ IF, FOR, CHIPS, NOTE, EXAMPLE, KV, AVATAR, mTabs, backBar }));
 
 const LOGIC = `${LIB}
     const set = (o) => this.setState(o);
@@ -608,11 +608,11 @@ const LOGIC = `${LIB}
     const go = (to, extra) => () => set(Object.assign({ scr: to, hist: hist.concat([scr]) }, extra || {}));
     const top = (to) => () => set({ scr: to, hist: [] });
     // Where Back goes when a screen is the one the phone opened on.
-    const HOME = { dash: 'dash', mypage: 'dash', clients: 'dash', client: 'clients', addclient: 'clients', business: 'mypage', ready: 'dash', home: 'home', train: 'train', eat: 'eat', me: 'me', welcome: 'welcome', join1: 'welcome', join2: 'join1', inbox: 'join2', intent: 'intent', coaching: 'intent', health: 'coaching', login: 'welcome', coachdoor: 'join1', apply: 'coachdoor', sent: 'welcome' };
+    const HOME = { dash: 'dash', mypage: 'dash', clients: 'dash', client: 'clients', addclient: 'clients', business: 'mypage', ready: 'dash', home: 'home', train: 'train', eat: 'eat', me: 'me', chat: 'chat', thread: 'chat', welcome: 'welcome', join1: 'welcome', join2: 'join1', inbox: 'join2', intent: 'intent', coaching: 'intent', health: 'coaching', login: 'welcome', coachdoor: 'join1', apply: 'coachdoor', sent: 'welcome' };
     const back = () => { if (scr === 'apply' && st.ap > 0) { set({ ap: st.ap - 1 }); return; } const h = hist.slice(); const to = h.length ? h.pop() : HOME[scr] || 'board'; set({ scr: to, hist: h }); };
     const is = {};
     /*SCREENS*/.forEach((k) => { is[k] = scr === k; });
-    const nav = { board: top('board'), coaches: top('coaches'), leaderboard: top('leaderboard'), challenges: top('challenges'), compare: top('compare'), calendar: top('calendar'), watch: top('watch'), dash: top('dash'), mypage: () => set({ scr: 'mypage', hist: ['dash'] }), clients: top('clients'), home: top('home'), train: top('train'), eat: top('eat'), me: top('me'), business: () => set({ scr: 'business', hist: ['dash', 'mypage'] }) };
+    const nav = { board: top('board'), coaches: top('coaches'), leaderboard: top('leaderboard'), challenges: top('challenges'), compare: top('compare'), calendar: top('calendar'), watch: top('watch'), dash: top('dash'), mypage: () => set({ scr: 'mypage', hist: ['dash'] }), clients: top('clients'), home: top('home'), train: top('train'), eat: top('eat'), me: top('me'), chat: top('chat'), business: () => set({ scr: 'business', hist: ['dash', 'mypage'] }) };
     const chip = (label, on, pick) => ({ label, bd: on ? T : R, ink: on ? T : I2, bg: on ? 'var(--wash)' : 'transparent', pick });
     const kv = (k, v) => ({ k, v });
 /*PRE2*/

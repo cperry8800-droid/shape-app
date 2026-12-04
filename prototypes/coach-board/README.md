@@ -37,10 +37,10 @@ not approved yet; no product code is written until the owner approves a design d
 ## Run
 
 ```bash
-cd prototypes/coach-board/build && node build.mjs && node check.mjs Main Light Quiet Coaches Profile ProfileNew Dashboard Customize Compare Calendar Program Leaderboard Challenges Watchlist Earn Flow Join Apply Login Clients Business MyToday MyWorkouts MyNutrition MyProgress MyTeam MyScore Phone AppProfile AppCompare AppCalendar AppLeaderboard AppChallenges AppDash AppMyPage AppWelcome AppJoin AppQuestions AppLogin AppCoachDoor AppApply AppReview AppReady AppClients AppBusiness AppHome AppTrain AppEat AppMe && node flows.mjs && node canvas.mjs
+cd prototypes/coach-board/build && node build.mjs && node check.mjs Main Light Quiet Coaches Profile ProfileNew Dashboard Customize Compare Calendar Program Leaderboard Challenges Watchlist Earn Flow Join Apply Login Clients Business MyToday MyWorkouts MyNutrition MyProgress MyTeam MyScore Phone AppProfile AppCompare AppCalendar AppLeaderboard AppChallenges AppDash AppMyPage AppWelcome AppJoin AppQuestions AppLogin AppCoachDoor AppApply AppReview AppReady AppClients AppBusiness AppHome AppTrain AppEat AppMe AppChat AppThread && node flows.mjs && node canvas.mjs
 ```
 
-Every artboard must print `ok`, and `flows.mjs` must end with `member tabs ok`. A new artboard
+Every artboard must print `ok`, and `flows.mjs` must end with `chat ok`. A new artboard
 goes in `build.mjs`, in the `check.mjs` list above, and in `canvas.mjs`.
 
 ## Publish
