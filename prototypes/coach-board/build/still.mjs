@@ -50,7 +50,9 @@ const C = new Function('DCLogic', sm[2] + '\nreturn Component;')(DCLogic);
 const c = new C();
 // Optional clicks before the picture: dotted paths to handlers, e.g. periods.2.pick
 for (const path of clicks) { const v = c.renderVals(); get([v], path)(); }
-const html = '<!doctype html><html><head><meta charset="utf-8">' + helmet + '</head><body>' + fill(parse(tpl), [c.renderVals()]) + '</body></html>';
+let html = '<!doctype html><html><head><meta charset="utf-8">' + helmet + '</head><body>' + fill(parse(tpl), [c.renderVals()]) + '</body></html>';
+// NATURAL=1 drops the page's own min-height, so the size printed is what the content needs.
+if (process.env.NATURAL) html = html.replace(/min-height: \d+px; /, '');
 const outDir = new URL('../still/', import.meta.url);
 mkdirSync(outDir, { recursive: true });
 const tag = name + (clicks.length ? '-' + clicks.length : '');

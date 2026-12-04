@@ -15,6 +15,8 @@ not approved yet; no product code is written until the owner approves a design d
 - `build/lib.mjs` shared pieces: the two website headers, the styles, the example coaches and
   their helpers (`LIB`, pasted into each screen's logic), and `page()`.
 - `build/web.mjs`, `web2.mjs`, `web3.mjs` the website screens written from scratch.
+- `build/web4.mjs` the member's own pages (Today, Workouts, Nutrition, Progress, Team, Score) for the
+  example member Jo, who is "Jo R." on Maya's Clients page: her numbers agree across both sides.
 - `build/app2.mjs` the phone's ways in (first open, create account, the first questions, sign in,
   apply to coach, review, getting listed) and the coach's Clients and Business; `app.mjs` pastes
   its markup and logic in.
@@ -34,7 +36,7 @@ not approved yet; no product code is written until the owner approves a design d
 ## Run
 
 ```bash
-cd prototypes/coach-board/build && node build.mjs && node check.mjs Main Light Quiet Coaches Profile ProfileNew Dashboard Customize Compare Calendar Program Leaderboard Challenges Watchlist Earn Flow Join Apply Login Clients Business Phone AppProfile AppCompare AppCalendar AppLeaderboard AppChallenges AppDash AppMyPage AppWelcome AppJoin AppQuestions AppLogin AppCoachDoor AppApply AppReview AppReady AppClients AppBusiness AppHome AppTrain AppEat AppMe && node flows.mjs && node canvas.mjs
+cd prototypes/coach-board/build && node build.mjs && node check.mjs Main Light Quiet Coaches Profile ProfileNew Dashboard Customize Compare Calendar Program Leaderboard Challenges Watchlist Earn Flow Join Apply Login Clients Business MyToday MyWorkouts MyNutrition MyProgress MyTeam MyScore Phone AppProfile AppCompare AppCalendar AppLeaderboard AppChallenges AppDash AppMyPage AppWelcome AppJoin AppQuestions AppLogin AppCoachDoor AppApply AppReview AppReady AppClients AppBusiness AppHome AppTrain AppEat AppMe && node flows.mjs && node canvas.mjs
 ```
 
 Every artboard must print `ok`, and `flows.mjs` must end with `member tabs ok`. A new artboard
@@ -55,4 +57,7 @@ to another artboard is a plain `<a href="Name.dc.html">`.
   pictures from `still.mjs` are fine.
 - No colored emoji; typographic symbols only. Club Shape is not shown or named.
 - Each page's height in its markup, its `$preview` and its canvas frame is the height
-  `still.mjs` measures, so nothing is cut off.
+  `still.mjs` measures, so nothing is cut off. Run it with `NATURAL=1` to measure a page without its
+  own min-height, and measure the tallest state a page can reach.
+- Member pages stay calm: the one thing to do first, nothing ticking, no red on a member's own
+  numbers, nothing that grades food or body weight. (The builder's call; the owner can overrule it.)

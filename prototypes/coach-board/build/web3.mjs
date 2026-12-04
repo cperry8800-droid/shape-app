@@ -86,8 +86,8 @@ const FIX = (title, now, then) => `<div style="flex: 1 1 320px; min-width: 0; pa
 export const flow = page({
   title: 'The flow: who sees what',
   css: WEB_CSS,
-  props: { $preview: { width: 1440, height: 2013 } },
-  root: `<div id="top" class="bd" style="${ROOT(2013)}">
+  props: { $preview: { width: 1440, height: 2090 } },
+  root: `<div id="top" class="bd" style="${ROOT(2090)}">
 
 <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; padding: 6px 20px; border-bottom: 1px solid var(--rule)">
 <a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 15px; letter-spacing: .34em">
@@ -118,7 +118,7 @@ ${LANE('Member', 'Joins', 'A free account and no card, the same as today.', [
     ['look', 'Join free', 'Three steps, as today: You, Your goals, Coaching. The answers set their fit score.', [['Join free', 'Join.dc.html']]],
     ['today', 'Confirm email', 'A link in their inbox, then they are signed in.'],
     ['look', 'Back where they were', 'The intro they were booking is booked. It is the last step of Join free.'],
-    ['today', 'Their own area', 'Today, Progress, Workouts, Nutrition, Library, Team, Score, Habits, Goal. Nothing changes. Log in lands them here.', [['Log in', 'Login.dc.html']]],
+    ['look', 'Their own area', 'The same tabs as today, in the new look but calmer: the one thing to do comes first. Log in lands them here.', [['Today', 'MyToday.dc.html'], ['Workouts', 'MyWorkouts.dc.html'], ['Nutrition', 'MyNutrition.dc.html'], ['Progress', 'MyProgress.dc.html'], ['Team', 'MyTeam.dc.html'], ['Score', 'MyScore.dc.html'], ['Log in', 'Login.dc.html']]],
     ['fresh', 'Back to coaches', 'The coaches they watch and their alerts, the challenges they joined, what is coming up.', [['Watchlist', 'Watchlist.dc.html'], ['Calendar', 'Calendar.dc.html']]],
   ])}
 
@@ -287,7 +287,7 @@ ${NAV('back', 'create', 'Create account')}
 <a class="c" href="Main.dc.html" style="flex: 1 1 160px; justify-content: center; min-height: 48px; font-weight: 600">The Board →</a>
 <a class="c" href="Watchlist.dc.html" style="flex: 1 1 160px; justify-content: center; min-height: 48px; font-weight: 600">Your watchlist →</a>
 </div>
-<p style="margin: 16px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--ink3)">Your own Today, Workouts and Nutrition open from here too. They stay as they are today, so they are not drawn in this preview.</p>
+<p style="margin: 16px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--ink3)">Your own Today, Workouts and Nutrition open from here too. This preview shows them for Jo, a member nine months in: <a href="MyToday.dc.html" style="color: var(--teal)">Jo’s Today →</a></p>
 <button class="c" onClick="{{restart}}" style="margin-top: 14px; color: var(--ink2)">Start the sign-up again</button>
 </div>
 </sc-if>
@@ -595,7 +595,7 @@ ${FIELD('Password', 'Your password', 'password', '1 1 100%')}
 <section style="margin-top: 16px; padding: 16px; border: 1px dashed var(--rule); border-radius: 8px">
 <div class="l">In this preview, choose who you are</div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px">
-${WHO('Main.dc.html', 'A member', 'Lands back where they were, or on their own Today. Here: the Board.')}
+${WHO('MyToday.dc.html', 'A member', 'Lands back where they were, or on their own Today.')}
 ${WHO('Dashboard.dc.html', 'A coach', 'Lands on Today in the coach area.')}
 </div>
 </section>

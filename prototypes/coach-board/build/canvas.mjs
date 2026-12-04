@@ -9,7 +9,7 @@ const row = (items, startX = 0) => { let x = startX, tall = 0; for (const [name,
 const note = (id, text, maxW) => { notes[id] = { x: 0, y: y - NOTE, text, kind: 'title1', maxW }; };
 
 note('t0', 'Start here: the flow, then sign-up and log in', 6000);
-let tall = row([['Flow', 2013, 'Start here · The flow: who sees what'], ['Join', 900, 'Sign-up 1 · Join free, the member'], ['Apply', 1010, 'Sign-up 2 · Apply to coach'], ['Login', 800, 'Sign-up 3 · Log in']]);
+let tall = row([['Flow', 2090, 'Start here · The flow: who sees what'], ['Join', 900, 'Sign-up 1 · Join free, the member'], ['Apply', 1010, 'Sign-up 2 · Apply to coach'], ['Login', 800, 'Sign-up 3 · Log in']]);
 y += tall + ROWGAP + NOTE;
 note('t1', 'Shape Coach Board: click-through preview with example data', 4480);
 tall = row([['Main', 1200, '1 · The Board (website)'], ['Light', 1200, '2 · The Board, light'], ['Quiet', 1200, '3 · A quiet week, close to today']]);
@@ -22,6 +22,9 @@ tall = row([['Compare', 1200, '10 · Compare two coaches'], ['Calendar', 1250, '
 y += tall + ROWGAP + NOTE;
 note('t4', 'New: leaderboard, challenges, watchlist, and what a coach would earn', 6000);
 tall = row([['Leaderboard', 1260, '13 · Leaderboard'], ['Challenges', 1180, '14 · Challenges'], ['Watchlist', 940, '15 · Watchlist'], ['Earn', 1020, '16 · Coach on Shape: what you would earn']]);
+y += tall + ROWGAP + NOTE;
+note('t6', 'The member’s own pages in the new look: calm, the one thing to do first', 6000);
+tall = row([['MyToday', 1130, '17 · Member: Today'], ['MyWorkouts', 1260, '18 · Member: Workouts'], ['MyNutrition', 1080, '19 · Member: Nutrition'], ['MyProgress', 1280, '20 · Member: Progress'], ['MyTeam', 1000, '21 · Member: Team'], ['MyScore', 1180, '22 · Member: Score']]);
 y += tall + ROWGAP + NOTE;
 const phoneRow = (phones) => phones.forEach(([name, title], i) => { boards[name + '.dc.html'] = { x: i * (PW + GAP), y, w: PW, h: PH, title, is_interactive: true }; order.push(name + '.dc.html'); });
 note('t3', 'The app, member: one phone you tap through, from first open, through their own tabs, to the Coaches tab', 6500);
