@@ -290,3 +290,24 @@ console.log('app ways in ok');
   const c = load('AppClients'); let w = c.v(); const jo = w.cl.rows.find((r) => r.name === 'Jo R.'); assert.equal(jo.kept, '96%'); assert.equal(jo.from, 'Your list · 0%'); jo.open(); w = c.v(); assert.equal(w.cx.stats[1].v, '$180'); assert.equal(w.cx.lines[1].v, '9 mo');
 }
 console.log('member tabs ok');
+
+// App, Chat: the places, the Wall's filters, Team's threads, and the thread with Maya.
+{
+  const a = load('AppChat'); let v = a.v();
+  assert.equal(on(v), 'chat'); assert.ok(v.ch.is.wall && !v.ch.sheet); assert.equal(v.ch.place, 'The Wall'); assert.equal(v.ch.elsewhere, '1 unread elsewhere');
+  assert.equal(v.ch.posts.length, 6); assert.equal(v.ch.posts[0].who, 'Jo Rivera'); v.ch.posts[0].like(); v = a.v(); assert.equal(v.ch.posts[0].likes, '15');
+  v.ch.types[2].pick(); v = a.v(); assert.equal(v.ch.posts.length, 1); v.ch.lenses[1].pick(); v = a.v(); v.ch.types[5].pick(); v = a.v(); assert.ok(v.ch.noPosts);
+  v.ch.boost(); v = a.v(); assert.equal(v.ch.boostLabel, '✓ Boost sent');
+  v.ch.flipSheet(); v = a.v(); assert.ok(v.ch.sheet); assert.equal(v.ch.places.length, 5); assert.equal(v.ch.places[3].tag, '1 new');
+  v.ch.places[3].pick(); v = a.v(); assert.ok(v.ch.is.team && !v.ch.sheet); assert.equal(v.ch.threadCount, '3 threads'); assert.equal(v.ch.threads[0].badge, '1 new');
+  v.ch.who[2].pick(); v = a.v(); assert.equal(v.ch.threadCount, '1 thread'); v.ch.who[1].pick(); v = a.v(); assert.equal(v.ch.threads.length, 2);
+  v.ch.threads[0].open(); v = a.v(); assert.equal(on(v), 'thread'); assert.equal(v.th.msgs.length, 4); assert.ok(v.th.msgs[3].text.includes('85 kg')); assert.equal(v.th.msgs.filter((m) => m.hasDay).length, 2);
+  v.th.send(); v = a.v(); assert.equal(v.th.msgs.length, 5); assert.equal(v.th.sendLabel, 'Undo');
+  v.back(); v = a.v(); assert.equal(on(v), 'chat'); assert.equal(v.ch.threads[0].badge, ''); assert.ok(v.ch.threads[0].last.startsWith('You:')); assert.equal(v.ch.elsewhere, 'you are here');
+  v.ch.flipSheet(); v = a.v(); v.ch.places[4].pick(); v = a.v(); assert.ok(v.ch.is.channels); v.ch.channels[1].join(); v = a.v(); assert.equal(v.ch.channels[1].joinLabel, '✓ Joined');
+  v.ch.flipSheet(); v = a.v(); v.ch.places[1].pick(); v = a.v(); assert.ok(v.ch.is.other);
+  // Home's Message opens the same thread, and Back returns to Home.
+  const h = load('AppHome'); let w = h.v(); w.mh.toThread(); w = h.v(); assert.equal(on(w), 'thread'); w.back(); w = h.v(); assert.equal(on(w), 'home'); w.nav.chat(); w = h.v(); assert.equal(on(w), 'chat');
+  const t = load('AppThread'); w = t.v(); assert.equal(on(w), 'thread'); w.back(); w = t.v(); assert.equal(on(w), 'chat');
+}
+console.log('chat ok');

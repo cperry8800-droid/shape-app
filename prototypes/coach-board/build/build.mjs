@@ -61,3 +61,5 @@ out('AppHome', app('home', 'Shape app, the member’s Home'));
 out('AppTrain', app('train', 'Shape app, the member’s Train'));
 out('AppEat', app('eat', 'Shape app, the member’s Eat'));
 out('AppMe', app('me', 'Shape app, the member’s Me'));
+out('AppChat', app('chat', 'Shape app, the member’s Chat'));
+out('AppThread', app('thread', 'Shape app, a thread with the coach'));
