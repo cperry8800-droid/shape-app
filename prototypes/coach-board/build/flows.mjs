@@ -269,25 +269,30 @@ console.log('flow pages ok');
 }
 console.log('app ways in ok');
 
-// App, member's own tabs: each leads with one thing to do, and Jo is the website's Jo.
+// App, member's own tabs, full trading treatment: Jo's ticker, orders, fills, positions.
 {
   const a = load('AppHome'); let v = a.v();
-  assert.equal(on(v), 'home'); assert.equal(v.mh.pledgeLabel, 'I’ll train today →'); v.mh.pledge(); v = a.v(); assert.equal(v.mh.pledgeLabel, '✓ Planned for 6:00 pm');
-  assert.equal(v.mw.days.length, 7); assert.equal(v.mw.days.filter((d) => d.mark === '✓').length, 2); assert.equal(v.mw.days.filter((d) => d.mark === '●' || d.mark === '○').length, 2);
-  assert.equal(v.mh.line.split(' ').length, 12); assert.equal(2340 - 2309, 31); assert.equal(5000 - 2340, 2660);
-  assert.equal(v.mh.ciTitle, 'Checked in · 6:40 am'); v.mh.checkIn(); v = a.v(); assert.equal(v.mh.ciTitle, 'Morning check-in');
-  assert.equal(v.mh.water, '1.5 of 2.5 L'); v.mh.glass(); v = a.v(); assert.equal(v.mh.water, '1.75 of 2.5 L');
-  v.nav.train(); v = a.v(); assert.equal(on(v), 'train'); assert.equal(v.mt.moves.length, 5); assert.equal(v.mt.moves[0].load, '85 kg'); v.mt.start(); v = a.v(); assert.equal(v.mt.startLabel, '✓ Session open');
-  v.nav.eat(); v = a.v(); assert.equal(on(v), 'eat'); assert.equal(v.me2.left, '950'); assert.equal(520 + 680, 1200); assert.equal(v.me2.protein, '82'); assert.equal(v.me2.menu.filter((m) => m.tag === 'Logged').length, 2);
-  v.me2.log(); v = a.v(); assert.equal(v.me2.logLabel, '✓ Logged'); assert.equal(v.me2.left, '640'); assert.equal(v.me2.menu[2].tag, 'Logged');
-  v.nav.me(); v = a.v(); assert.equal(on(v), 'me'); assert.ok(v.mm.activity && !v.mm.signals); assert.ok(v.mm.plan[0].v.includes('$180')); assert.ok(v.mm.plan[1].v.includes('$140'));
-  v.mm.tabs[1].pick(); v = a.v(); assert.ok(v.mm.signals); assert.equal(v.mm.stats[0].v, '23'); assert.equal(v.mm.stats[1].v, '142');
-  v.mh.toMaya(); v = a.v(); assert.equal(on(v), 'coach'); assert.equal(v.pf.name, 'Maya Okafor'); v.back(); v = a.v(); assert.equal(on(v), 'me');
-  v.mh.toRae(); v = a.v(); assert.equal(v.pf.name, 'Rae Lindqvist'); assert.equal(v.pf.dockPrice, '$140'); v.back(); v = a.v();
+  assert.equal(on(v), 'home'); assert.equal(v.jt.length, 7); assert.equal(v.jt[0].mv, '▲31'); assert.equal(v.jt[4].tone, 'var(--coral)'); assert.equal(v.jt[6].v, '1 of 38');
+  assert.ok(v.mh.is.orders); assert.equal(v.mh.orders.length, 5); assert.equal(v.mh.orders.reduce((n, o) => n + (parseInt(o.pts, 10) || 0), 0), 16);
+  assert.equal(v.jc.line.split(' ').length, 12); assert.ok(v.jc.span.includes('355')); v.jc.frames[0].pick(); v = a.v(); assert.ok(v.jc.span.startsWith('▲ 31')); assert.equal(v.jc.bars.length, 4);
+  assert.equal(v.mh.pledgeLabel, 'I’ll train today →'); v.mh.pledge(); v = a.v(); assert.equal(v.mh.pledgeLabel, '✓ Planned');
+  assert.equal(v.mh.orders[2].sub, '1.5 of 2.5 L'); v.mh.orders[2].go(); v = a.v(); assert.equal(v.mh.orders[2].sub, '1.75 of 2.5 L'); assert.equal(v.mh.orders[2].w, '70%');
+  v.mh.tabs[1].pick(); v = a.v(); assert.ok(v.mh.is.fills); assert.equal(v.jf.reduce((n, f) => n + parseInt(f.pts, 10), 0), 31); assert.equal(2340 - 2309, 31); assert.equal(2340 - 1985, 355);
+  v.mh.tabs[2].pick(); v = a.v(); assert.ok(v.mh.is.pos); assert.equal(v.jp.length, 2); assert.ok(v.jp[0].plan.includes('$180')); assert.ok(v.jp[1].plan.includes('$140')); assert.equal(v.jp[0].score, '2,480');
+  v.jp[1].open(); v = a.v(); assert.equal(on(v), 'coach'); assert.equal(v.pf.name, 'Rae Lindqvist'); v.back(); v = a.v(); assert.equal(on(v), 'home');
+  v.mh.tabs[0].pick(); v = a.v(); v.mh.orders[0].go(); v = a.v(); assert.equal(on(v), 'train');
+  assert.equal(v.mt.big, '110 kg'); assert.equal(v.mt.lifts.length, 4); assert.equal(v.mt.moves.length, 5); assert.equal(v.mt.moves[0].load, '85 kg'); assert.equal(v.lc.line.split(' ').length, 12);
+  v.mt.lifts[1].pick(); v = a.v(); assert.equal(v.mt.big, '135 kg'); v.mt.lifts[2].pick(); v = a.v(); assert.equal(v.mt.mv, 'No change this week');
+  v.mt.start(); v = a.v(); assert.equal(v.mt.startLabel, '✓ Session open');
+  v.nav.eat(); v = a.v(); assert.equal(on(v), 'eat'); assert.equal(v.me2.big, '2 / 4'); assert.equal(v.me2.left, '950'); assert.equal(520 + 680, 1200); assert.equal(v.me2.book[1].filled, '82 g'); assert.equal(v.me2.book[1].left, '58 g');
+  assert.deepEqual(v.me2.menu.map((m) => m.tag), ['Filled', 'Filled', 'Open', 'Planned']); assert.equal(v.me2.menu.reduce((n, m) => n + Number(m.kcal), 0), 2150);
+  v.me2.log(); v = a.v(); assert.equal(v.me2.big, '3 / 4'); assert.equal(v.me2.left, '640'); assert.equal(v.me2.menu[2].tag, 'Filled');
+  v.nav.home(); v = a.v(); assert.ok(v.mh.orders[1].sub.startsWith('3 of 4'));
+  v.nav.me(); v = a.v(); assert.equal(on(v), 'me'); assert.ok(v.mm.is.pos); assert.equal(v.mm.alloc.reduce((n, x) => n + parseInt(x.v, 10), 0), 31);
+  v.mm.tabs[1].pick(); v = a.v(); assert.ok(v.mm.is.ledger); v.mm.tabs[2].pick(); v = a.v(); assert.ok(v.mm.is.stake); assert.equal(v.mm.stake[0].v, '2 of 3'); v.mm.accept(); v = a.v(); assert.equal(v.mm.acceptLabel, '✓ Accepted for next week');
   v.ob.toCoachDoor(); v = a.v(); assert.equal(on(v), 'coachdoor'); v.back(); v = a.v(); assert.equal(on(v), 'me');
-  v.nav.board(); v = a.v(); assert.equal(on(v), 'board'); v.nav.home(); v = a.v(); assert.equal(on(v), 'home');
   // The same Jo on the coach's side.
-  const c = load('AppClients'); let w = c.v(); const jo = w.cl.rows.find((r) => r.name === 'Jo R.'); assert.equal(jo.kept, '96%'); assert.equal(jo.from, 'Your list · 0%'); jo.open(); w = c.v(); assert.equal(w.cx.stats[1].v, '$180'); assert.equal(w.cx.lines[1].v, '9 mo');
+  const c = load('AppClients'); let w = c.v(); const jo = w.cl.rows.find((r) => r.name === 'Jo R.'); assert.equal(jo.kept, '96%'); jo.open(); w = c.v(); assert.equal(w.cx.stats[1].v, '$180');
 }
 console.log('member tabs ok');
 

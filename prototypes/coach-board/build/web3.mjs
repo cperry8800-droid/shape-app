@@ -140,7 +140,7 @@ ${LANE('Coach', 'Joins and runs it', 'Shape checks every coach before a page goe
 ${LANE('In the app', 'Member', 'The tabs stay Home, Train, Eat, Coaches, Chat, Me.', [
     ['look', 'Welcome', 'The first screen, then Create account in two steps. Sign in is the other door.', [['Welcome', 'AppWelcome.dc.html'], ['Create account', 'AppJoin.dc.html'], ['Sign in', 'AppLogin.dc.html']]],
     ['look', 'First questions', 'What brings you here today? Are you looking for coaching? The fit score reads both.', [['First questions', 'AppQuestions.dc.html']]],
-    ['look', 'Their own tabs', 'Home, Train, Eat, Chat and Me in the same skin, calmer: each leads with the one thing to do now.', [['Home', 'AppHome.dc.html'], ['Train', 'AppTrain.dc.html'], ['Eat', 'AppEat.dc.html'], ['Chat', 'AppChat.dc.html'], ['Me', 'AppMe.dc.html']]],
+    ['look', 'Their own tabs', 'Home, Train, Eat and Me get the full trading treatment: a ticker, a chart, orders and a ticket. Chat sits beside them.', [['Home', 'AppHome.dc.html'], ['Train', 'AppTrain.dc.html'], ['Eat', 'AppEat.dc.html'], ['Chat', 'AppChat.dc.html'], ['Me', 'AppMe.dc.html']]],
     ['look', 'The Coaches tab', 'The Board on a phone, with the leaderboard, challenges, compare, the calendar and Watching.', [['The Board', 'Phone.dc.html'], ['Leaderboard', 'AppLeaderboard.dc.html'], ['Challenges', 'AppChallenges.dc.html']]],
     ['look', 'A coach’s page', 'The intro is booked from the bar at the bottom.', [['A coach’s page', 'AppProfile.dc.html']]],
   ])}
