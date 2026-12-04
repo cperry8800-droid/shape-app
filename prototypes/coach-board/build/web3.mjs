@@ -86,8 +86,8 @@ const FIX = (title, now, then) => `<div style="flex: 1 1 320px; min-width: 0; pa
 export const flow = page({
   title: 'The flow: who sees what',
   css: WEB_CSS,
-  props: { $preview: { width: 1440, height: 1980 } },
-  root: `<div id="top" class="bd" style="${ROOT(1980)}">
+  props: { $preview: { width: 1440, height: 2075 } },
+  root: `<div id="top" class="bd" style="${ROOT(2075)}">
 
 <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; padding: 6px 20px; border-bottom: 1px solid var(--rule)">
 <a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 15px; letter-spacing: .34em">
@@ -138,17 +138,18 @@ ${LANE('Coach', 'Joins and runs it', 'Shape checks every coach before a page goe
   ])}
 
 ${LANE('In the app', 'Member', 'The tabs stay Home, Train, Eat, Coaches, Chat, Me.', [
-    ['today', 'Welcome', 'The first screen, then Create account in two steps.'],
-    ['today', 'First questions', 'What brings you here today? Are you looking for coaching? The fit score reads both.'],
+    ['look', 'Welcome', 'The first screen, then Create account in two steps. Sign in is the other door.', [['Welcome', 'AppWelcome.dc.html'], ['Create account', 'AppJoin.dc.html'], ['Sign in', 'AppLogin.dc.html']]],
+    ['look', 'First questions', 'What brings you here today? Are you looking for coaching? The fit score reads both.', [['First questions', 'AppQuestions.dc.html']]],
     ['look', 'The Coaches tab', 'The Board on a phone, with the leaderboard, challenges, compare, the calendar and Watching.', [['The Board', 'Phone.dc.html'], ['Leaderboard', 'AppLeaderboard.dc.html'], ['Challenges', 'AppChallenges.dc.html']]],
     ['look', 'A coach’s page', 'The intro is booked from the bar at the bottom.', [['A coach’s page', 'AppProfile.dc.html']]],
   ])}
 
 ${LANE('In the app', 'Coach', 'The tabs stay Today, Clients, Plans, Chat, Me.', [
-    ['today', 'Apply to coach', 'Seven steps: Role, You, Credentials, Documents, Specialty, Rates, Review.'],
-    ['today', 'Shape reviews', 'The same review as on the website.'],
+    ['look', 'Apply to coach', 'What they would keep, then seven steps: Role, You, Credentials, Documents, Specialty, Rates, Review.', [['Coach on Shape', 'AppCoachDoor.dc.html'], ['Apply', 'AppApply.dc.html']]],
+    ['look', 'Shape reviews, then listing', 'The same review as on the website. Then payouts, a photo and a price put the page on the Board.', [['Application sent', 'AppReview.dc.html'], ['Getting listed', 'AppReady.dc.html']]],
     ['look', 'Today', 'What to do next, the live feed from their page, and the numbers.', [['Today', 'AppDash.dc.html']]],
-    ['look', 'Me: Make it yours', 'Their look, cover photo and words. Clients, Plans and Chat stay as today.', [['Make it yours', 'AppMyPage.dc.html']]],
+    ['look', 'Clients', 'Who needs the coach today, and which clients pay Shape’s fee.', [['Clients', 'AppClients.dc.html']]],
+    ['look', 'Me: Make it yours, Business', 'Their look, cover photo and words, and the money. Plans and Chat stay as today.', [['Make it yours', 'AppMyPage.dc.html'], ['Business', 'AppBusiness.dc.html']]],
   ])}
 
 <section class="p" style="overflow: hidden">

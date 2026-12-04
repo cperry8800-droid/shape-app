@@ -9,7 +9,7 @@ const row = (items, startX = 0) => { let x = startX, tall = 0; for (const [name,
 const note = (id, text, maxW) => { notes[id] = { x: 0, y: y - NOTE, text, kind: 'title1', maxW }; };
 
 note('t0', 'Start here: the flow, then sign-up and log in', 6000);
-let tall = row([['Flow', 1980, 'Start here · The flow: who sees what'], ['Join', 900, 'Sign-up 1 · Join free, the member'], ['Apply', 1010, 'Sign-up 2 · Apply to coach'], ['Login', 800, 'Sign-up 3 · Log in']]);
+let tall = row([['Flow', 2075, 'Start here · The flow: who sees what'], ['Join', 900, 'Sign-up 1 · Join free, the member'], ['Apply', 1010, 'Sign-up 2 · Apply to coach'], ['Login', 800, 'Sign-up 3 · Log in']]);
 y += tall + ROWGAP + NOTE;
 note('t1', 'Shape Coach Board: click-through preview with example data', 4480);
 tall = row([['Main', 1200, '1 · The Board (website)'], ['Light', 1200, '2 · The Board, light'], ['Quiet', 1200, '3 · A quiet week, close to today']]);
@@ -23,12 +23,15 @@ y += tall + ROWGAP + NOTE;
 note('t4', 'New: leaderboard, challenges, watchlist, and what a coach would earn', 6000);
 tall = row([['Leaderboard', 1260, '13 · Leaderboard'], ['Challenges', 1180, '14 · Challenges'], ['Watchlist', 940, '15 · Watchlist'], ['Earn', 1020, '16 · Coach on Shape: what you would earn']]);
 y += tall + ROWGAP + NOTE;
-note('t5', 'The member’s own pages in the new look: calm, the one thing to do first', 6000);
+note('t6', 'The member’s own pages in the new look: calm, the one thing to do first', 6000);
 tall = row([['MyToday', 1130, '17 · Member: Today'], ['MyWorkouts', 1260, '18 · Member: Workouts'], ['MyNutrition', 1080, '19 · Member: Nutrition'], ['MyProgress', 1280, '20 · Member: Progress'], ['MyTeam', 1000, '21 · Member: Team'], ['MyScore', 1180, '22 · Member: Score']]);
 y += tall + ROWGAP + NOTE;
-note('t3', 'The app: one phone you tap through, shown opened on eight screens', 3680);
-const phones = [['Phone', '5 · The app (start here)'], ['AppProfile', '5b · App: a coach’s page'], ['AppLeaderboard', '5c · App: leaderboard'], ['AppChallenges', '5d · App: challenges'], ['AppCompare', '5e · App: compare'], ['AppCalendar', '5f · App: calendar'], ['AppDash', '5g · App, coach side: Today'], ['AppMyPage', '5h · App, coach side: Make it yours']];
-phones.forEach(([name, title], i) => { boards[name + '.dc.html'] = { x: i * (PW + GAP), y, w: PW, h: PH, title, is_interactive: true }; order.push(name + '.dc.html'); });
+const phoneRow = (phones) => phones.forEach(([name, title], i) => { boards[name + '.dc.html'] = { x: i * (PW + GAP), y, w: PW, h: PH, title, is_interactive: true }; order.push(name + '.dc.html'); });
+note('t3', 'The app, member: one phone you tap through, from first open to the Coaches tab', 4620);
+phoneRow([['AppWelcome', 'M1 · App: first open'], ['AppJoin', 'M2 · App: create account'], ['AppQuestions', 'M3 · App: the first questions'], ['AppLogin', 'M4 · App: sign in'], ['Phone', '5 · The app: the Coaches tab'], ['AppProfile', '5b · App: a coach’s page'], ['AppLeaderboard', '5c · App: leaderboard'], ['AppChallenges', '5d · App: challenges'], ['AppCompare', '5e · App: compare'], ['AppCalendar', '5f · App: calendar']]);
+y += PH + ROWGAP + NOTE;
+note('t5', 'The app, coach: apply, Shape’s review, getting listed, then running it', 3680);
+phoneRow([['AppCoachDoor', 'C1 · App: coach on Shape, what you would keep'], ['AppApply', 'C2 · App: apply to coach'], ['AppReview', 'C3 · App: application sent'], ['AppReady', 'C4 · App: getting listed'], ['AppDash', '5g · App, coach side: Today'], ['AppClients', 'C5 · App, coach side: Clients'], ['AppBusiness', 'C6 · App, coach side: Business'], ['AppMyPage', '5h · App, coach side: Make it yours']]);
 
 const doc = { v: 3, createdOnFiles: { v: 1, at: '2026-12-04T15:07:04Z' }, title: 'Shape Coach Board mockups', launch: { view: 'canvas' }, pages: [], boards, order, notes, designSystems: [] };
 writeFileSync(new URL('../project/canvas.json', import.meta.url), JSON.stringify(doc));
