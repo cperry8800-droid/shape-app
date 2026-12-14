@@ -32,9 +32,11 @@ ${IF('canBack', `<button class="bk" onClick="{{back}}" aria-label="Back" style="
 <span class="l" style="margin-left: auto">${note}</span>
 </div>`;
 
-const AREA = [['board', 'Board'], ['coaches', 'All coaches'], ['leaderboard', 'Leaderboard'], ['challenges', 'Challenges'], ['compare', 'Compare'], ['calendar', 'Calendar'], ['watch', 'Watching · {{watchN}}']];
+// Three places, not seven (owner, 2026-12-14: less busy). The leaderboard, compare and the
+// calendar are still there, one tap down from the list.
+const AREA = [['board', 'Find a coach'], ['challenges', 'Challenges'], ['watch', 'Saved · {{watchN}}']];
 const areaNav = (active) => `<nav aria-label="Coaches" class="hs" style="flex: none; padding-bottom: 10px">
-${AREA.map(([id, label]) => `<button class="c" onClick="{{nav.${id}}}"${id === active ? ` style="${ON}"` : ''}>${label}</button>`).join('\n')}
+${AREA.map(([id, label]) => `<button class="c" onClick="{{nav.${id}}}"${id === (active === 'coaches' ? 'board' : active) ? ` style="${ON}"` : ''}>${label}</button>`).join('\n')}
 </nav>`;
 
 const TAB_ON = ' style="color: var(--teal); box-shadow: inset 0 2px 0 var(--teal)"';
@@ -76,60 +78,45 @@ ${FOR(list, 'q', 40, '<span style="width: 11px; height: 11px; border-radius: 3px
 </div>`;
 
 // ───────────────────────── Member screens ─────────────────────────
-const board = `${title('Coaches', 'Trending this week')}
+const COACH_ROW = `<button class="rw" onClick="{{c.open}}" style="min-height: 68px">
+<span aria-hidden="true" style="${AVATAR(40, 14)}; border-radius: 50%">{{c.ini}}</span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">{{c.name}}</span><span style="display: block; font-size: 12.5px; color: var(--ink3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.role}}</span><span style="display: block; margin-top: 2px; font-size: 12.5px; color: {{c.factsTone}}">{{c.facts}}</span></span>
+<span style="flex: none; text-align: right"><span style="display: block; font-size: 16px; font-weight: 600; color: {{c.fitTone}}">{{c.fit}}</span><span style="display: block; font-size: 11.5px; color: var(--ink3)">fit</span></span>
+</button>`;
+const MORE = (label, sub, handler) => `<button class="rw" onClick="{{${handler}}}" style="min-height: 56px">
+<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">${label}</span><span style="display: block; font-size: 12.5px; color: var(--ink3)">${sub}</span></span>
+<span aria-hidden="true" style="flex: none; color: var(--teal)">›</span>
+</button>`;
+const board = `${title('Coaches', '')}
 ${areaNav('board')}
 <div class="sc">
-<div class="hs" style="padding-bottom: 12px">
-${FOR('ticker', 'c', 9, `<button class="c" onClick="{{c.pick}}" style="border-color: {{c.bd}}"><span style="font-weight: 600; letter-spacing: .06em">{{c.sym}}</span><span class="n" style="font-size: 12px; color: {{c.tone}}">{{c.move}}</span></button>`)}
-</div>
-<section class="p" style="margin: 0 16px; padding: 14px">
-<div style="display: flex; align-items: center; gap: 12px">
-<span aria-hidden="true" style="${AVATAR(44, 16)}; background: var(--wash); color: var(--teal)">{{f.ini}}</span>
+<section class="p" style="margin: 0 16px; padding: 16px">
+<div style="font-size: 12.5px; color: var(--ink2)">Your best fit · {{f.fit}}</div>
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 10px">
+<span aria-hidden="true" style="${AVATAR(48, 16)}; border-radius: 50%; background: var(--wash); color: var(--teal)">{{f.ini}}</span>
 <div style="flex: 1; min-width: 0">
-<h2 class="h2" style="font-size: 18px; line-height: 1.2">{{f.name}}</h2>
+<h2 class="h2" style="font-size: 20px; line-height: 1.2">{{f.name}}</h2>
 <div style="margin-top: 2px; font-size: 13px; color: var(--ink2)">{{f.role}}</div>
 </div>
-<button class="c" onClick="{{f.watch}}" aria-label="{{f.watchAria}}" style="width: 44px; padding: 0; color: {{f.watchTone}}">{{f.watchMark}}</button>
+<button class="c" onClick="{{f.watch}}" aria-label="{{f.watchAria}}" style="width: 44px; padding: 0; border: 0; font-size: 18px; color: {{f.watchTone}}">{{f.watchMark}}</button>
 </div>
-<div style="display: flex; align-items: baseline; gap: 8px; margin-top: 14px">
-<span class="n" style="font-size: 26px; font-weight: 600; line-height: 1">{{f.price}}</span>
-<span style="color: var(--ink2)">{{f.per}}</span>
-<span class="n" style="margin-left: auto; font-size: 12px; color: {{f.tone}}">{{f.week}}</span>
-</div>
-<svg viewBox="0 0 330 72" preserveAspectRatio="none" role="img" aria-label="{{f.chartLabel}}" style="display: block; width: 100%; height: 80px; margin-top: 12px">
-<polygon points="{{f.area}}" style="fill: var(--wash)"></polygon>
-<polyline points="{{f.line}}" style="fill: none; stroke: var(--teal); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke"></polyline>
-</svg>
-<div class="l" style="display: flex; justify-content: space-between; margin-top: 6px"><span>Shape Score · 12 weeks</span><span style="color: var(--ink)">{{f.score}}</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px">
-${CHIP('{{f.fit}}', true)}
-${CHIP('{{f.spots}}')}
-${CHIP('{{f.rating}}')}
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px">
+${FOR('f.three', 's', 3, `<div><div style="font-size: 12px; color: var(--ink3)">{{s.k}}</div><div style="margin-top: 2px; font-size: 17px; font-weight: 600">{{s.v}}</div></div>`)}
 </div>
 ${IF('f.hasOffer', `<div style="margin-top: 12px">
 ${OFFER('{{f.offer}}')}
 </div>`)}
-<div style="display: flex; gap: 8px; margin-top: 14px">
-<button class="c" onClick="{{f.open}}" style="flex: 1">Open profile</button>
-<button class="cta" onClick="{{f.book}}" style="flex: 1.3; width: auto; min-height: 44px; font-size: 14px">{{f.cta}}</button>
-</div>
+<button class="cta" onClick="{{f.book}}" style="margin-top: 14px; background: var(--teal)">{{f.cta}}</button>
+<button class="c" onClick="{{f.open}}" style="width: 100%; margin-top: 8px; border: 0; color: var(--teal)">See {{f.first}}’s page</button>
 </section>
-<section style="margin-top: 18px">
-<div class="l" style="display: flex; align-items: center; gap: 6px; padding: 0 16px 8px">Live<span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: var(--teal)"></span></div>
-${FOR('tape', 'e', 7, `<div>
-<button class="rw" onClick="{{e.open}}">
-<span aria-hidden="true" style="${AVATAR(32, 12)}">{{e.ini}}</span>
-<span style="flex: 1; min-width: 0"><span style="display: block; line-height: 1.35"><b style="font-weight: 600">{{e.who}}</b> {{e.what}}</span><span class="l" style="display: block; margin-top: 4px; color: {{e.tone}}">{{e.tag}}</span></span>
-<span class="n" style="flex: none; font-size: 11px; color: var(--ink3)">{{e.ago}}</span>
-</button>
-${IF('e.prog', `<button onClick="{{e.toProg}}" style="display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0 16px 0 58px; background: none; border: 0; text-align: left; font-weight: 600; color: var(--teal)">See the program →</button>`)}
-</div>`)}
-</section>
+<div style="padding: 20px 16px 8px; font-weight: 600; font-size: 16px">More coaches for you</div>
+${FOR('short', 'c', 4, COACH_ROW)}
+${MORE('All 9 coaches', 'Sort by fit, price or open spots', 'nav.coaches')}
 ${EXAMPLE}
 </div>
 ${memberTabs}`;
 
-const coaches = `${title('Coaches', 'Nine of them')}
+const coaches = `${title('Coaches', '9 coaches')}
 ${areaNav('coaches')}
 <div class="sc">
 ${IF('landing.on', `<div class="p" style="display: flex; align-items: flex-start; gap: 8px; margin: 0 16px 12px; padding: 12px 4px 12px 14px; border-color: var(--teal)">
@@ -143,13 +130,12 @@ ${IF('landing.on', `<div class="p" style="display: flex; align-items: flex-start
 ${CHIPS('sorts', 4)}
 </div>
 <p style="margin: 0; padding: 0 16px 12px; font-size: 12.5px; line-height: 1.5; color: var(--ink3)">{{fitNote}}</p>
-${FOR('list', 'c', 9, `<button class="rw" onClick="{{c.open}}" style="min-height: 64px">
-<span aria-hidden="true" style="${AVATAR(36, 13)}">{{c.ini}}</span>
-<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">{{c.name}}</span><span style="display: block; font-size: 12px; color: {{c.subTone}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.sub}}</span></span>
-<svg viewBox="0 0 56 24" preserveAspectRatio="none" aria-hidden="true" style="flex: none; width: 56px; height: 24px"><polyline points="{{c.spark}}" style="fill: none; stroke: {{c.stroke}}; stroke-width: 1.6; vector-effect: non-scaling-stroke"></polyline></svg>
-<span style="flex: none; width: 58px; text-align: right"><span class="n" style="display: block; font-size: 14px; font-weight: 600; color: {{c.fitTone}}">{{c.fit}}</span><span class="n" style="display: block; margin-top: 2px; font-size: 11px; color: {{c.tone}}">{{c.move}}</span></span>
-</button>`)}
-<p class="l" style="margin: 0; padding: 16px; border-top: 1px solid var(--rule); text-align: center">Right column: fit for you, then new clients this week</p>
+${FOR('list', 'c', 9, COACH_ROW)}
+<div style="padding: 20px 16px 8px; font-weight: 600; font-size: 16px">More ways to choose</div>
+${MORE('Leaderboard', 'Who is gaining the most this week', 'nav.leaderboard')}
+${MORE('Compare two coaches', 'Side by side', 'nav.compare')}
+${MORE('What’s on', 'Live sessions, launches and challenges', 'nav.calendar')}
+${EXAMPLE}
 </div>
 ${memberTabs}`;
 
@@ -665,6 +651,7 @@ const LOGIC = `${LIB}
       hasOffer: !!cur.offer, offer: offerLine(cur),
       open: go('coach'), book: go('book', { step: 'pick' }),
       cta: bkd ? 'Booked ✓' : full ? 'Join waiting list' : 'Book free intro',
+      first, three: [['A ' + cur.per, '$' + priceOf(cur)], ['Rating', cur.rating == null ? 'New' : cur.rating + ' / 10'], ['Spots', full ? 'Full' : left(cur) + ' left']].map(([k, v]) => ({ k, v })),
     };
     const ticker = COACHES.map((c) => ({ sym: c.first.toUpperCase(), move: move(c), tone: tone(c), bd: c.id === cur.id ? T : R, pick: () => set({ coach: c.id }) }));
     const ev = (id, who, what, tag, tn, ago, prog) => ({ ini: inits(byId(id).name), who, what, tag, tone: tn, ago, prog: !!prog, open: go('coach', { coach: id }), toProg: go('program', { coach: id }) });
@@ -691,7 +678,8 @@ const LOGIC = `${LIB}
       const cv = series(c, 'clients');
       const cr = span(cv);
       return {
-        ini: inits(c.name), name: c.name,
+        ini: inits(c.name), name: c.name, role: c.role + ' · ' + c.city, cid: c.id,
+        facts: (c.offer ? 'Launch offer · $' + c.offer.now : '$' + c.price) + ' a ' + c.per + ' · ' + (left(c) <= 0 ? 'full' : left(c) + ' spots left'), factsTone: c.offer ? A : I2,
         sub: c.offer ? 'Launch offer · $' + c.offer.now + ' a ' + c.per + ' for the first ' + c.offer.total : c.role, subTone: c.offer ? A : G,
         spark: plot(cv, cr[0], cr[1], 56, 24, 3), stroke: c.wk ? T : G,
         fit: c.fit + '%', fitTone: c.fit >= 80 ? T : c.fit >= 60 ? I : I2,
@@ -973,9 +961,10 @@ const LOGIC = `${LIB}
       preview: go('coach', { coach: 'maya' }),
     };
 
+    const shortList = COACHES.filter((c) => c.id !== cur.id).sort((a, b) => b.fit - a.fit).slice(0, 4).map((c) => list.find((x) => x.cid === c.id));
 /*LOGIC2*/
 /*LOGIC3*/
-    return { acc, is, nav, back, canBack: hist.length > 0, watchN: watched.length, f, ticker, tape, sorts, list, pf, cov, por, bk, pg, cp, cal, wt, ds, my, lb, chl, /*RETURN2*/, /*RETURN3*/ };`;
+    return { acc, is, nav, back, canBack: hist.length > 0, watchN: watched.length, f, ticker, tape, sorts, list, short: shortList, pf, cov, por, bk, pg, cp, cal, wt, ds, my, lb, chl, /*RETURN2*/, /*RETURN3*/ };`;
 
 // One phone file, opening on `start`.
 export const app = (start, name) => {

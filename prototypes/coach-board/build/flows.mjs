@@ -321,3 +321,14 @@ console.log('member tabs ok');
   const t = load('AppThread'); let w = t.v(); assert.equal(on(w), 'thread'); w.back(); w = t.v(); assert.equal(on(w), 'chat');
 }
 console.log('chat ok');
+
+// App, the Coaches tab simplified: one best fit, a short list, three places in the nav.
+{
+  const a = load('Phone'); let v = a.v();
+  assert.equal(on(v), 'board'); assert.equal(v.f.name, 'Maya Okafor'); assert.equal(v.f.three.length, 3); assert.equal(v.f.three[0].v, '$120'); assert.equal(v.f.three[0].k, 'A session'); assert.equal(v.f.three[2].v, '4 left');
+  assert.equal(v.short.length, 4); assert.ok(v.short.every((c) => c.name !== 'Maya Okafor')); assert.equal(v.short[0].name, 'Leo Martins'); assert.ok(v.short[0].facts.includes('spots left'));
+  v.short[0].open(); v = a.v(); assert.equal(on(v), 'coach'); assert.equal(v.pf.name, 'Leo Martins'); v.back(); v = a.v(); assert.equal(on(v), 'board');
+  v.nav.coaches(); v = a.v(); assert.equal(on(v), 'coaches'); assert.equal(v.list.length, 9); assert.ok(v.list.find((c) => c.name === 'Priya Natarajan').facts.endsWith('full')); assert.ok(v.list.find((c) => c.name === 'Nadia Chen').facts.startsWith('Launch offer'));
+  v.nav.leaderboard(); v = a.v(); assert.equal(on(v), 'leaderboard'); v.nav.board(); v = a.v(); assert.equal(on(v), 'board');
+}
+console.log('coaches tab ok');
