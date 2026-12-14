@@ -158,9 +158,8 @@ ${IF('por.none', `<span aria-hidden="true" style="${AVATAR(64, 20)}">{{pf.ini}}<
 </div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px">
-<span class="l" style="padding: 5px 0; color: var(--teal)">✓ Verified</span>
-${CHIP('{{pf.tier}}')}
-${CHIP('{{pf.fit}}', true)}
+<span style="font-size: 12.5px; color: var(--teal)">✓ Verified</span>
+<span style="font-size: 12.5px; color: var(--ink2)">· {{pf.fit}} for you</span>
 </div>
 <p style="margin: 10px 0 0; line-height: 1.5; color: var(--ink2)">{{pf.why}}</p>
 </div>
@@ -170,31 +169,16 @@ ${OFFER('{{pf.offer}}')}
 </div>`)}
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; ${SECTION}">
 ${FOR('pf.stats', 's', 6, `<div>
-<div class="l">{{s.k}}</div>
-<div class="n" style="margin-top: 5px; font-size: 17px; font-weight: 600; color: {{s.tone}}">{{s.v}}</div>
+<div style="font-size: 12px; color: var(--ink3)">{{s.k}}</div>
+<div style="margin-top: 2px; font-size: 17px; font-weight: 600; color: {{s.tone}}">{{s.v}}</div>
 <div style="margin-top: 1px; font-size: 11.5px; color: var(--ink3)">{{s.sub}}</div>
 </div>`)}
 </div>
-${IF('pf.chartOn', `<div style="${SECTION}">
-<div style="display: flex; align-items: center; gap: 6px">
-${CHIPS('pf.metrics', 2)}
-<span style="margin-left: auto; text-align: right"><span class="n" style="display: block; font-size: 17px; font-weight: 600">{{pf.big}}</span><span class="n" style="display: block; font-size: 11px; color: {{pf.deltaTone}}">{{pf.delta}}</span></span>
-</div>
-<svg viewBox="0 0 358 120" preserveAspectRatio="none" role="img" aria-label="{{pf.chartLabel}}" style="display: block; width: 100%; height: 120px; margin-top: 12px">
-<line x1="0" y1="20" x2="358" y2="20" style="stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke"></line>
-<line x1="0" y1="100" x2="358" y2="100" style="stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke"></line>
-<polygon points="{{pf.area}}" style="fill: color-mix(in srgb, var(--acc) 15%, transparent)"></polygon>
-<polyline points="{{pf.line}}" style="fill: none; stroke: var(--acc); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke"></polyline>
-</svg>
-<div class="l" style="display: flex; justify-content: space-between; margin-top: 6px"><span>12 weeks ago</span><span>This week</span></div>
-${IF('pf.fresh', `<p style="margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink2)">{{pf.first}} just listed. The line fills in week by week.</p>`)}
-</div>`, true)}
 <div style="${SECTION}">
 <div style="display: flex; align-items: baseline; gap: 10px">
 <span class="n" style="font-size: 28px; font-weight: 600; line-height: 1; color: {{pf.spotTone}}">{{pf.spotBig}}</span>
 <span style="color: var(--ink2)">{{pf.spotLabel}}</span>
 </div>
-${IF('pf.seatsOn', SEATS('pf.seats'), true)}
 ${IF('pf.slotsOn', `<div>
 <div class="l" style="margin-top: 16px">Open intro times · free, 20 minutes</div>
 <div class="hs" style="margin: 8px -16px 0">
@@ -331,33 +315,17 @@ const LEG = (dash, k) => `<div style="display: flex; align-items: center; gap: 8
 <span style="flex: 1; min-width: 0; font-weight: 600">{{cp.${k}.name}}</span>
 <span class="n" style="font-size: 13px">{{cp.${k}.val}}</span>
 </div>`;
-const compare = `${title('Coaches', 'Two on one chart')}
+const compare = `${title('Coaches', 'Side by side')}
 ${areaNav('compare')}
 <div class="sc">
-<div class="l" style="padding: 0 16px 6px">First · solid line</div>
+<div class="l" style="padding: 0 16px 6px">First coach</div>
 <div class="hs">
 ${CHIPS('cp.pickA', 9)}
 </div>
-<div class="l" style="padding: 12px 16px 6px">Second · dashed line</div>
+<div class="l" style="padding: 12px 16px 6px">Second coach</div>
 <div class="hs">
 ${CHIPS('cp.pickB', 9)}
 </div>
-<section class="p" style="margin: 14px 16px 0; padding: 14px">
-<div style="display: flex; gap: 6px">
-${CHIPS('cp.metrics', 2)}
-</div>
-<svg viewBox="0 0 330 150" preserveAspectRatio="none" role="img" aria-label="{{cp.chartLabel}}" style="display: block; width: 100%; height: 150px; margin-top: 12px">
-<line x1="0" y1="10" x2="330" y2="10" style="stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke"></line>
-<line x1="0" y1="75" x2="330" y2="75" style="stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke"></line>
-<line x1="0" y1="140" x2="330" y2="140" style="stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke"></line>
-<polyline points="{{cp.lineA}}" style="fill: none; stroke: var(--teal); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke"></polyline>
-<polyline points="{{cp.lineB}}" style="fill: none; stroke: var(--amber); stroke-width: 2.5; stroke-dasharray: 7 5; stroke-linejoin: round; vector-effect: non-scaling-stroke"></polyline>
-</svg>
-<div class="l" style="display: flex; justify-content: space-between; margin-top: 6px"><span>12 weeks ago</span><span>This week</span></div>
-${LEG(false, 'a')}
-${LEG(true, 'b')}
-${IF('cp.hasShort', `<p style="margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink2)">{{cp.shortNote}}</p>`)}
-</section>
 <section class="p" style="margin: 12px 16px 0">
 <div class="l" style="display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 12px 14px"><span>Side by side</span><span>{{cp.a.first}}</span><span>{{cp.b.first}}</span></div>
 ${FOR('cp.rows', 'r', 9, `<div style="display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: center; min-height: 44px; padding: 0 14px; border-top: 1px solid var(--rule)">
@@ -685,7 +653,7 @@ const LOGIC = `${LIB}
         { k: 'Price', v: '$' + priceOf(cur), sub: cur.offer ? 'then $' + cur.offer.was : 'per ' + cur.per, tone: cur.offer ? A : I },
         look.show.clients ? { k: 'Clients', v: String(cur.clients), sub: 'of ' + cur.cap + ' spots', tone: I } : null,
         { k: 'Rating', v: cur.rating == null ? 'New' : cur.rating + '/10', sub: cur.reviews ? fmt(cur.reviews) + ' reviews' : 'No reviews yet', tone: I },
-        { k: 'This week', v: cur.wk ? '▲ ' + cur.wk : '—', sub: cur.wk ? 'new clients' : 'no change', tone: cur.wk ? T : I },
+        look.show.score ? { k: 'Shape Score', v: fmt(cur.score), sub: cur.tier, tone: I } : null,
         look.show.reply ? { k: 'Replies in', v: cur.reply, sub: 'typically', tone: I } : null,
         look.show.stay ? { k: 'Clients stay', v: cur.stay, sub: cur.stay === '—' ? 'Too early to say' : 'on average', tone: I } : null,
       ].filter(Boolean),
@@ -930,7 +898,7 @@ const LOGIC = `${LIB}
       set: { a: () => touch({ cover: 'a' }), b: () => touch({ cover: 'b' }), c: () => touch({ cover: 'c' }), none: () => touch({ cover: '' }) },
       bd: { a: sel(myCover === 'a'), b: sel(myCover === 'b'), c: sel(myCover === 'c'), none: sel(!myCover) },
       swatches: [['#e07a5f', 'Clay'], ['#34d6c5', 'Teal'], ['#d8b25a', 'Gold'], ['#8fb8ff', 'Sky']].map(([hex, name]) => ({ hex, name, bd: hex === myAccent ? I : 'transparent', pick: () => touch({ accent: hex }) })),
-      toggles: [['clients', 'Client count', 'How many you coach, and the seat map'], ['score', 'Shape Score chart', 'Your line over 12 weeks'], ['results', 'Client results', 'What your clients did, never their names'], ['reply', 'Reply time', 'How fast you usually answer'], ['stay', 'How long clients stay', 'Your average, in months']].map(([id, label, sub]) => {
+      toggles: [['clients', 'Client count', 'How many you coach, and the seat map'], ['score', 'Shape Score', 'Your points and tier'], ['results', 'Client results', 'What your clients did, never their names'], ['reply', 'Reply time', 'How fast you usually answer'], ['stay', 'How long clients stay', 'Your average, in months']].map(([id, label, sub]) => {
         const on = myShow[id];
         return { label, sub, on: on ? 'true' : 'false', track: on ? 'var(--acc)' : 'var(--seat)', x: on ? '21px' : '3px', knob: on ? '#04211e' : I2, flip: () => touch({ show: Object.assign({}, myShow, { [id]: !on }) }) };
       }),
