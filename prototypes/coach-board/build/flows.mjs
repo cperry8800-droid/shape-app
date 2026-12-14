@@ -278,14 +278,11 @@ console.log('flow pages ok');
   const a = load('AppDash'); let v = a.v();
   v.nav.clients(); v = a.v(); assert.equal(on(v), 'clients'); assert.equal(v.cl.rows.length, 12); assert.equal(v.cl.rows.filter((r) => r.hasHead).length, 3); assert.equal(v.cl.rows[0].name, 'Dana K.');
   v.cl.views[1].pick(); v = a.v(); assert.equal(v.cl.rows.length, 6); assert.ok(v.cl.more && !v.cl.rows.some((r) => r.hasHead));
-  v.cl.views[2].pick(); v = a.v(); assert.equal(v.cl.rows.length, 0); assert.ok(v.cl.none);
-  v.cl.views[3].pick(); v = a.v(); assert.equal(v.cl.rows.length, 18); assert.equal(v.cl.rows.filter((r) => r.from === 'Your list · 0%').length, 6);
+  v.cl.views[2].pick(); v = a.v(); assert.equal(v.cl.rows.length, 18); assert.equal(v.cl.rows.filter((r) => r.from === 'Your list · 0%').length, 6);
   v.cl.rows.find((r) => r.name === 'Jo R.').open(); v = a.v(); assert.equal(on(v), 'client'); assert.equal(v.cx.name, 'Jo R.'); assert.equal(v.cx.stats[2].v, '0%'); assert.equal(v.cx.bars.length, 12);
   v.back(); v = a.v(); assert.equal(on(v), 'clients'); v.cl.add(); v = a.v(); assert.equal(on(v), 'addclient'); assert.equal(v.ad.count, '16 listed · 0% fee');
-  v.nav.mypage(); v = a.v(); v.nav.business(); v = a.v(); assert.equal(on(v), 'business'); assert.ok(v.bz.money && !v.bz.plan);
+  v.nav.mypage(); v = a.v(); v.nav.business(); v = a.v(); assert.equal(on(v), 'business'); assert.equal(v.bz.lines.length, 3);
   assert.equal(4080 - 612 + 1992, 5460); assert.equal(v.bz.payouts.reduce((s, p) => s + Number(p.v.replace(/[$,]/g, '')), 0), 5460);
-  v.bz.tabs[1].pick(); v = a.v(); assert.ok(v.bz.plan); assert.equal(v.bz.planBig, '$6,072'); v.bz.levers[2].pick(); v = a.v(); assert.equal(v.bz.planBig, '$6,684'); assert.equal(v.bz.planBest, 'This is the lever that moves it most.');
-  v.bz.tabs[2].pick(); v = a.v(); assert.equal(v.bz.sources.reduce((s, b) => s + parseInt(b.v, 10), 0), 38); assert.equal(v.bz.rank, '5');
   v.back(); v = a.v(); assert.equal(on(v), 'mypage'); v.back(); v = a.v(); assert.equal(on(v), 'dash');
   const b = load('AppBusiness'); v = b.v(); assert.equal(on(v), 'business'); v.back(); v = b.v(); assert.equal(on(v), 'mypage');
 }
@@ -332,3 +329,13 @@ console.log('chat ok');
   v.nav.leaderboard(); v = a.v(); assert.equal(on(v), 'leaderboard'); v.nav.board(); v = a.v(); assert.equal(on(v), 'board');
 }
 console.log('coaches tab ok');
+
+// App, coach side simplified: Today is a to-do list, who needs the coach, and a feed.
+{
+  const a = load('AppDash'); let v = a.v();
+  assert.equal(on(v), 'dash'); assert.equal(v.ds.todo.length, 3); assert.equal(v.dn.three[0].v, '38 of 42'); assert.equal(v.dn.needs.length, 3); assert.equal(v.dn.needs[0].name, 'Dana K.');
+  v.dn.feed[0].boost(); v = a.v(); assert.equal(v.dn.feed[0].heart, '♥');
+  v.dn.needs[1].open(); v = a.v(); assert.equal(on(v), 'client'); assert.equal(v.cx.name, 'Jo R.'); v.back(); v = a.v(); assert.equal(on(v), 'dash');
+  v.nav.clients(); v = a.v(); assert.equal(v.cl.views.length, 3);
+}
+console.log('coach side ok');

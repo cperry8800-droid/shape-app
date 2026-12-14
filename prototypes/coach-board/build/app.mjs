@@ -420,51 +420,32 @@ ${EXAMPLE}
 ${memberTabs}`;
 
 // ───────────────────────── Coach screens ─────────────────────────
-const dash = `${title('Today', 'Maya Okafor · Coach')}
+const dash = `${title('Today', 'Maya Okafor')}
 <div class="sc">
-<div class="l" style="padding: 6px 16px 8px">Your page this week</div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 16px">
-${FOR('ds.tiles', 's', 4, `<div class="p" style="padding: 12px">
-<div class="l">{{s.k}}</div>
-<div class="n" style="margin-top: 6px; font-size: 22px; font-weight: 600">{{s.v}}</div>
-<div class="n" style="margin-top: 2px; font-size: 11.5px; color: {{s.tone}}">{{s.sub}}</div>
+<section class="p" style="margin: 6px 16px 0; padding: 6px 14px">
+<div style="padding: 10px 0 6px; font-weight: 600; font-size: 16px">Do next</div>
+${FOR('ds.todo', 'x', 3, `<div style="display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--rule)">
+<span aria-hidden="true" style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--teal)"></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">{{x.t}}</span><span style="display: block; font-size: 12.5px; color: var(--ink3)">{{x.s}}</span></span>
 </div>`)}
-</div>
-<section class="p" style="margin: 12px 16px 0; padding: 14px">
-<div class="hs" style="margin: 0 -14px; padding: 0 14px">
-${CHIPS('ds.metrics', 3)}
-</div>
-<div style="display: flex; align-items: baseline; gap: 10px; margin-top: 12px">
-<span class="n" style="font-size: 24px; font-weight: 600; line-height: 1">{{ds.big}}</span>
-<span class="n" style="font-size: 12px; color: {{ds.deltaTone}}">{{ds.delta}}</span>
-</div>
-<svg viewBox="0 0 330 96" preserveAspectRatio="none" role="img" aria-label="{{ds.chartLabel}}" style="display: block; width: 100%; height: 96px; margin-top: 10px">
-<polygon points="{{ds.area}}" style="fill: var(--wash)"></polygon>
-<polyline points="{{ds.line}}" style="fill: none; stroke: var(--teal); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke"></polyline>
-</svg>
-<div class="l" style="display: flex; justify-content: space-between; margin-top: 6px"><span>12 weeks ago</span><span>This week</span></div>
-<p style="margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink2)">{{ds.note}}</p>
 </section>
-<section class="p" style="margin: 12px 16px 0; padding: 14px">
-<div class="l" style="color: var(--teal)">On the board</div>
-<div style="margin-top: 6px; font-weight: 600; font-size: 16px; line-height: 1.3">No. 1 trending in Strength this week</div>
-<div aria-hidden="true" style="height: 6px; margin-top: 12px; border-radius: 3px; background: var(--rule); overflow: hidden"><div style="height: 100%; width: {{ds.ladderW}}; background: var(--teal)"></div></div>
-<div class="l" style="display: flex; justify-content: space-between; margin-top: 8px"><span>Elite</span><span>{{ds.ladder}}</span></div>
-</section>
-<div class="l" style="padding: 18px 16px 8px">Do next</div>
-${FOR('ds.todo', 'x', 3, `<div style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--rule)">
-<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">{{x.t}}</span><span style="display: block; font-size: 12.5px; color: var(--ink2)">{{x.s}}</span></span>
-<span class="l" style="flex: none">{{x.tag}}</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 20px 16px 0">
+${FOR('dn.three', 's', 3, `<div><div style="font-size: 12px; color: var(--ink3)">{{s.k}}</div><div style="margin-top: 2px; font-size: 20px; font-weight: 600">{{s.v}}</div></div>`)}
+</div>
+<div style="padding: 22px 16px 8px; font-weight: 600; font-size: 16px">Needs you</div>
+${FOR('dn.needs', 'r', 3, `<button class="rw" onClick="{{r.open}}" style="min-height: 60px">
+<span aria-hidden="true" style="${AVATAR(36, 13)}; border-radius: 50%">{{r.ini}}</span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">{{r.name}}</span><span style="display: block; font-size: 12.5px; color: var(--ink3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.why}}</span></span>
+<span aria-hidden="true" style="flex: none; color: var(--teal)">›</span>
+</button>`)}
+${MORE('All clients', '38 of 42 spots filled', 'nav.clients')}
+<div style="padding: 22px 16px 8px; font-weight: 600; font-size: 16px">Your clients trained</div>
+${FOR('dn.feed', 'x', 3, `<div style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-top: 1px solid var(--rule)">
+<span aria-hidden="true" style="${AVATAR(36, 13)}; border-radius: 50%">{{x.ini}}</span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">{{x.who}}</span><span style="display: block; font-size: 12.5px; color: var(--ink2)">{{x.what}}</span></span>
+<button class="c" onClick="{{x.boost}}" aria-label="{{x.aria}}" style="border: 0; padding: 0 4px; color: {{x.tone}}">{{x.heart}}</button>
 </div>`)}
-<section class="p" style="margin: 16px 16px 0; padding: 14px">
-<div style="display: flex; align-items: baseline; gap: 10px">
-<span class="n" style="font-size: 28px; font-weight: 600; line-height: 1; color: var(--amber)">{{ds.spots}}</span>
-<span style="color: var(--ink2)">{{ds.spotsLabel}}</span>
-</div>
-${SEATS('ds.seats')}
-</section>
-<div style="display: flex; flex-direction: column; gap: 8px; padding: 16px">
-<button class="cta" onClick="{{nav.mypage}}">Make it yours</button>
+<div style="padding: 16px">
 <button class="c" onClick="{{ds.asMember}}" style="width: 100%">See my page as a member</button>
 </div>
 ${EXAMPLE}
@@ -510,10 +491,6 @@ ${FOR('my.toggles', 'g', 5, `<button class="rw" onClick="{{g.flip}}" role="switc
 <span aria-hidden="true" style="flex: none; position: relative; width: 44px; height: 26px; border-radius: 13px; background: {{g.track}}"><span style="position: absolute; top: 3px; left: {{g.x}}; width: 20px; height: 20px; border-radius: 50%; background: {{g.knob}}"></span></span>
 </button>`)}
 <p style="margin: 0; padding: 12px 16px; border-top: 1px solid var(--rule); font-size: 12.5px; line-height: 1.5; color: var(--ink3)">Price, rating and open spots always show.</p>
-<div class="p" style="margin: 4px 16px 0; padding: 12px 14px">
-<div class="l" style="color: var(--amber)">Launch offer</div>
-<div style="margin-top: 4px; line-height: 1.45; color: var(--ink2)">New coaches can set a lower price for their first 5 clients. Yours ended at client 5.</div>
-</div>
 <div style="padding: 16px">
 <button class="cta" onClick="{{my.preview}}">See as a member</button>
 </div>

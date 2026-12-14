@@ -378,33 +378,22 @@ ${EXAMPLE}
   // ───────────────────────── Coach: Clients ─────────────────────────
   const clients = `${title('Clients', '38 of 42 spots')}
 <div class="sc">
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 6px 16px 0">
-${FOR('cl.stats', 's', 3, `<div class="p" style="padding: 10px 12px">
-<div class="l">{{s.k}}</div>
-<div class="n" style="margin-top: 5px; font-size: 20px; font-weight: 600; color: {{s.tone}}">{{s.v}}</div>
-</div>`)}
-</div>
-<div class="hs" style="padding-top: 12px">
-${CHIPS('cl.views', 4)}
+<div class="hs" style="padding-top: 6px">
+${CHIPS('cl.views', 3)}
 </div>
 <div style="display: flex; gap: 8px; padding: 10px 16px 12px">
 <input class="in" type="search" placeholder="Search 38 clients" aria-label="Search clients" style="flex: 1; min-width: 0; margin-top: 0; min-height: 44px; font-size: 14px">
 <button class="c" onClick="{{cl.add}}" aria-label="Add a client" style="color: var(--teal); border-color: var(--teal)">＋ Add</button>
 </div>
 ${FOR('cl.rows', 'r', 12, `<div>
-${IF('r.hasHead', `<div class="l" style="padding: 14px 16px 8px; color: var(--ink)">{{r.head}}</div>`, true)}
-<button class="rw" onClick="{{r.open}}" style="align-items: flex-start; padding-top: 12px; padding-bottom: 12px">
-<span aria-hidden="true" style="${AVATAR(36, 13)}">{{r.ini}}</span>
-<span style="flex: 1; min-width: 0">
-<span style="display: flex; align-items: baseline; gap: 8px"><span style="font-weight: 600">{{r.name}}</span><span class="l" style="color: {{r.tone}}">{{r.status}}</span></span>
-<span style="display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.4; color: var(--ink2)">{{r.why}}</span>
-<span class="l" style="display: block; margin-top: 6px">{{r.plan}} · {{r.from}}</span>
-</span>
-<span style="flex: none; text-align: right"><span class="n" style="display: block; font-size: 14px; font-weight: 600; color: {{r.keptTone}}">{{r.kept}}</span><span class="l" style="display: block; margin-top: 2px">Kept</span></span>
+${IF('r.hasHead', `<div style="padding: 16px 16px 8px; font-weight: 600; font-size: 16px">{{r.head}}</div>`, true)}
+<button class="rw" onClick="{{r.open}}" style="min-height: 60px">
+<span aria-hidden="true" style="${AVATAR(36, 13)}; border-radius: 50%">{{r.ini}}</span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">{{r.name}}</span><span style="display: block; font-size: 12.5px; color: var(--ink3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.why}}</span></span>
+<span aria-hidden="true" style="flex: none; color: var(--teal)">›</span>
 </button>
 </div>`)}
 ${IF('cl.more', NOTE('20 more on track, not listed in this example.'))}
-${IF('cl.none', NOTE('Nobody has left in this example. Past clients show here, with what they did while they were with you.'))}
 ${EXAMPLE}
 </div>
 ${coachTabs('clients')}`;
@@ -467,64 +456,24 @@ ${EXAMPLE}
 <div style="display: flex; justify-content: space-between; gap: 10px"><span>{{b.k}}</span><span class="n" style="font-size: 13px">{{b.v}}</span></div>
 <span aria-hidden="true" style="display: block; height: 4px; margin-top: 5px; border-radius: 2px; background: var(--seat); overflow: hidden"><span style="display: block; height: 100%; width: {{b.w}}; background: {{b.tone}}"></span></span>
 </div>`);
-  const business = `${backBar('Business', '<span class="l">Your practice</span>')}
+  const business = `${backBar('Business')}
 <div class="sc">
-<div style="display: flex; gap: 6px; padding: 12px 16px">
-${FOR('bz.tabs', 'm', 3, `<button class="c" onClick="{{m.pick}}" style="flex: 1; font-weight: 600; border-color: {{m.bd}}; color: {{m.ink}}; background: {{m.bg}}">{{m.label}}</button>`)}
+<div style="padding: 18px 16px 0">
+<div style="font-size: 12.5px; color: var(--ink2)">You keep this month</div>
+<div style="display: flex; align-items: baseline; gap: 10px; margin-top: 4px"><span style="font-size: 36px; font-weight: 600; line-height: 1">$5,460</span><span style="font-size: 13px; color: var(--teal)">▲ $380 on last month</span></div>
 </div>
-${IF('bz.money', `<div>
-<section class="p" style="margin: 0 16px; padding: 14px">
-<div class="l">You keep this month</div>
-<div style="display: flex; align-items: baseline; gap: 10px; margin-top: 6px"><span class="n" style="font-size: 32px; font-weight: 600; line-height: 1">$5,460</span><span class="n" style="font-size: 12px; color: var(--teal)">▲ $380 on last month</span></div>
-<svg viewBox="0 0 330 96" preserveAspectRatio="none" role="img" aria-label="What you kept each month over the last twelve months, rising from $3,120 to $5,460" style="display: block; width: 100%; height: 96px; margin-top: 12px">
-<polygon points="{{bz.area}}" style="fill: var(--wash)"></polygon>
-<polyline points="{{bz.line}}" style="fill: none; stroke: var(--teal); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke"></polyline>
-</svg>
-<div class="l" style="display: flex; justify-content: space-between; margin-top: 6px"><span>12 months ago</span><span>This month</span></div>
-</section>
-<section class="p" style="margin: 12px 16px 0; padding: 14px">
-<div class="l" style="color: var(--teal)">Next payout</div>
-<div style="margin-top: 6px; font-size: 16px; line-height: 1.4">The next payout, <b class="n" style="font-weight: 600">$1,320</b>, lands Friday.</div>
+<section class="p" style="margin: 16px 16px 0; padding: 14px">
+<div style="font-size: 16px; line-height: 1.4">The next payout, <b style="font-weight: 600">$1,320</b>, lands Friday.</div>
 <span class="c" style="width: 100%; margin-top: 12px; color: var(--ink2)">Open your Stripe ↗</span>
 </section>
-<section class="p" style="margin: 12px 16px 0; padding: 8px 14px">
+<div style="padding: 22px 16px 4px; font-weight: 600; font-size: 16px">How it adds up</div>
+<div style="padding: 0 16px">
 ${KV('bz.lines')}
-<div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--rule); font-weight: 600"><span>You keep</span><span class="n">$5,460</span></div>
-</section>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 12px 16px 0">
-<div class="p" style="padding: 12px"><div class="l">Renewing this week</div><div class="n" style="margin-top: 6px; font-size: 22px; font-weight: 600">4</div><div style="margin-top: 2px; font-size: 12px; color: var(--ink3)">worth $720</div></div>
-<div class="p" style="padding: 12px"><div class="l">Money at risk</div><div class="n" style="margin-top: 6px; font-size: 22px; font-weight: 600; color: var(--amber)">$360</div><div style="margin-top: 2px; font-size: 12px; color: var(--ink3)">2 clients gone quiet</div></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--rule); font-weight: 600"><span>You keep</span><span>$5,460</span></div>
 </div>
-<div class="l" style="padding: 18px 16px 8px">Paid out</div>
-${FOR('bz.payouts', 'p', 4, `<div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--rule)"><span style="color: var(--ink2)">{{p.when}}</span><span class="n">{{p.v}}</span></div>`)}
-</div>`, true)}
-${IF('bz.plan', `<div>
-<section class="p" style="margin: 0 16px; padding: 14px">
-<div class="l">If you pull one lever</div>
-<div style="display: flex; align-items: baseline; gap: 10px; margin-top: 6px"><span class="n" style="font-size: 32px; font-weight: 600; line-height: 1; color: var(--teal)">{{bz.planBig}}</span><span style="color: var(--ink2)">a month</span></div>
-<p style="margin: 10px 0 0; line-height: 1.5; color: var(--ink2)">{{bz.planText}}</p>
-<p style="margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink3)">{{bz.planBest}}</p>
-</section>
-<div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 0">
-${FOR('bz.levers', 'v', 3, `<button class="c" onClick="{{v.pick}}" aria-pressed="{{v.on}}" style="width: 100%; min-height: 52px; justify-content: space-between; border-color: {{v.bd}}; color: {{v.ink}}; background: {{v.bg}}"><span style="font-weight: 600">{{v.label}}</span><span class="n" style="font-size: 13px">{{v.gain}}</span></button>`)}
-</div>
-${NOTE('The full planner stays as today: new clients a month, monthly churn, the rate for new clients, and a goal for what you net.')}
-</div>`)}
-${IF('bz.clients', `<div>
-<section class="p" style="margin: 0 16px; padding: 14px">
-<div class="l">Where your 38 clients came from</div>
-${BARS('bz.sources', 5)}
-<p style="margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink3)">Clients with no Shape fee: 16 of your 38, the ones on your own list. The other 22 signed up through Shape and pay its 15%.</p>
-</section>
-<section class="p" style="margin: 12px 16px 0; padding: 14px">
-<div class="l">From the Board to a client · this month</div>
-${BARS('bz.funnel', 4)}
-</section>
-<section class="p" style="margin: 12px 16px 0; padding: 14px">
-<div class="l" style="color: var(--teal)">On the leaderboard</div>
-<div style="margin-top: 6px; font-size: 16px; line-height: 1.4">No. <span class="n" style="font-weight: 600">{{bz.rank}}</span> this week, by points gained. 2 clients found you there.</div>
-</section>
-</div>`)}
+<div style="padding: 22px 16px 8px; font-weight: 600; font-size: 16px">Paid out</div>
+${FOR('bz.payouts', 'p', 4, `<div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--rule)"><span style="color: var(--ink2)">{{p.when}}</span><span>{{p.v}}</span></div>`)}
+${NOTE('The planner, with new clients a month, churn and your rate, stays as it is today, one tap from here.')}
 ${EXAMPLE}
 </div>
 ${coachTabs('me')}`;
@@ -651,13 +600,19 @@ export const LOGIC2 = `
     let lastB = '';
     const cl = {
       stats: [['Need you', '12', A], ['Avg adherence', '86%', I], ['Active', '38', I]].map(([k, v, tn]) => ({ k, v, tone: tn })),
-      views: [['need', 'Needs you · 12'], ['ok', 'On track · 26'], ['past', 'Past'], ['all', 'All · 38']].map(([id, label]) => chip(label, id === cview, () => set({ cview: id }))),
+      views: [['need', 'Needs you · 12'], ['ok', 'On track · 26'], ['all', 'All · 38']].map(([id, label]) => chip(label, id === cview, () => set({ cview: id }))),
       rows: shownC.map((c) => {
         const hasHead = c.bucket !== lastB && cview !== 'ok';
         lastB = c.bucket;
         return { hasHead, head: BK[c.bucket][0], ini: inits(c.name), name: c.name, status: c.status, tone: BK[c.bucket][1], why: c.why, plan: c.plan, from: c.shape ? 'Shape · 15%' : 'Your list · 0%', kept: c.kept + '%', keptTone: c.kept >= 80 ? T : A, open: go('client', { csel: c.id }) };
       }),
       more: cview === 'ok' || cview === 'all', none: cview === 'past', add: go('addclient'),
+    };
+    const cboost = st.cboost || {};
+    const dn = {
+      three: [['Clients', '38 of 42'], ['New this week', '3'], ['Intros booked', '6']].map(([k, v]) => ({ k, v })),
+      needs: CL.filter((c) => c.bucket === 'need').slice(0, 3).map((c) => ({ ini: inits(c.name), name: c.name, why: c.why, open: go('client', { csel: c.id }) })),
+      feed: [['jo', 'Jo R.', 'Squatted 100 kg × 3, a new best · Monday'], ['noor', 'Noor A.', 'First session done · today'], ['kai', 'Kai D.', 'Lower body, every set done · 3 hours ago']].map(([id, who, what]) => ({ ini: inits(who), who, what, heart: cboost[id] ? '♥' : '♡', tone: cboost[id] ? T : I2, aria: (cboost[id] ? 'Take back the boost for ' : 'Send a boost to ') + who, boost: () => set({ cboost: Object.assign({}, cboost, { [id]: !cboost[id] }) }) })),
     };
     const cs = CL.find((c) => c.id === st.csel) || CL[0];
     const cBars = [];
@@ -701,4 +656,4 @@ export const LOGIC2 = `
     };
 `;
 
-export const RETURN2 = 'ob, landing, fitNote, cd, ap: apx, rd, cl, cx, ad, bz';
+export const RETURN2 = 'ob, landing, fitNote, cd, ap: apx, rd, cl, cx, ad, bz, dn';
