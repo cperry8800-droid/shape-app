@@ -108,7 +108,7 @@ ${LANE('Member', 'Just looking', 'No account. Everything on this row is open to 
     ['today', 'Home page', 'Shape’s home page. In the menu, Marketplace becomes Coaches.'],
     ['look', 'Find a coach', 'Their best fit first, then a short list by fit. One button books a free intro.', [['Find a coach', 'Main.dc.html']]],
     ['fresh', 'Look around', 'Every coach in one table, the leaderboard, challenges, the calendar, two coaches side by side.', [['All coaches', 'Coaches.dc.html'], ['Leaderboard', 'Leaderboard.dc.html'], ['Challenges', 'Challenges.dc.html'], ['Calendar', 'Calendar.dc.html'], ['Compare', 'Compare.dc.html']]],
-    ['look', 'A coach’s page', 'Their own look, results, reviews, and the program behind a result.', [['Profile', 'Profile.dc.html'], ['See the program', 'Program.dc.html']]],
+    ['look', 'A coach’s page', 'Their own photo and colour, six plain facts, your fit, client results, and the program behind a result.', [['Profile', 'Profile.dc.html'], ['See the program', 'Program.dc.html']]],
     ['look', 'Shape asks for an account', 'At the first thing that needs one: booking an intro, hiring, watching a coach, joining a challenge.', [['Join free', 'Join.dc.html']]],
   ])}
 

@@ -1,10 +1,8 @@
-// The existing website pages, wired into the click-through: one header, links between
-// pages, the fit score, "See the program", the launch offer, and a ticket that confirms.
+// The one website page still built from its first hand-made file (orig/Coaches.dc.html): the
+// table of every coach, wired into the click-through with the shared header, the fit column
+// and links to the two coaches whose pages are drawn.
 import { readFileSync } from 'node:fs';
-import { webHeader, coachHeader, LIB } from './lib.mjs';
-
-// Where each coach stands on this week's leaderboard, read from the same data the leaderboard page ranks.
-const RANK = new Function(LIB + "\nconst o = {}; board('week', 'score', 'all').forEach((x) => { o[x.c.id] = x.rank; }); return o;")();
+import { webHeader } from './lib.mjs';
 
 const read = (name) => readFileSync(new URL('../orig/' + name + '.dc.html', import.meta.url), 'utf8');
 
@@ -22,99 +20,6 @@ const between = (src, open, close, repl, label) => {
   return src.slice(0, a) + repl + src.slice(b + close.length);
 };
 const header = (src, html, label) => between(src, '<header', '</header>', html, label + ' header');
-
-const CTA_CSS = (bg, ink) => `.cta{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:48px;border:0;border-radius:6px;background:${bg};color:${ink};font-weight:600;font-size:15px}
-textarea{font:inherit;color:inherit}`;
-
-const LINES = `<sc-for list="{{lines}}" as="x" hint-placeholder-count="3">
-<div style="display: flex; justify-content: space-between; gap: 12px; padding: 6px 0"><span style="color: var(--ink2)">{{x.k}}</span><span class="n" style="font-size: 13px; text-align: right">{{x.v}}</span></div>
-</sc-for>`;
-
-// The ticket: pick, then check and confirm, then done. Three siblings, one shown at a time.
-const TICKET = `<section class="p" style="padding: 14px">
-<sc-if value="{{hasOffer}}" hint-placeholder-val="{{ false }}">
-<div style="margin-bottom: 12px; padding: 10px 12px; border: 1px solid var(--amber); border-radius: 6px">
-<div class="l" style="color: var(--amber)">Launch offer</div>
-<div style="margin-top: 4px; line-height: 1.45">{{offerText}}</div>
-</div>
-</sc-if>
-<sc-if value="{{tkOpen}}" hint-placeholder-val="{{ true }}">
-<div>
-<div style="display: flex; gap: 6px">
-<sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
-<button class="c" onClick="{{m.pick}}" style="flex: 1; justify-content: center; min-height: 44px; font-weight: 600; border-color: {{m.bd}}; color: {{m.ink}}; background: {{m.bg}}">{{m.label}}</button>
-</sc-for>
-</div>
-<div style="margin-top: 12px">
-${LINES}
-</div>
-<button class="cta" onClick="{{tkNext}}" style="margin-top: 10px">{{cta}}</button>
-<p style="margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink3)">{{fine}}</p>
-<button class="c" onClick="{{toggleAlert}}" style="width: 100%; justify-content: center; min-height: 44px; margin-top: 10px; color: {{alertTone}}">{{alertLabel}}</button>
-</div>
-</sc-if>
-<sc-if value="{{tkConfirm}}" hint-placeholder-val="{{ false }}">
-<div>
-<div class="l">Check and confirm</div>
-<h2 style="margin: 6px 0 0; font-size: 17px; font-weight: 600; line-height: 1.3">{{confirmTitle}}</h2>
-<div style="margin-top: 10px">
-${LINES}
-</div>
-<label style="display: block; margin-top: 10px">
-<span class="l">What do you want help with?</span>
-<textarea placeholder="A line or two is plenty" style="display: block; width: 100%; box-sizing: border-box; height: 76px; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel2); resize: none"></textarea>
-</label>
-<button class="cta" onClick="{{tkConfirmGo}}" style="margin-top: 10px">{{confirmCta}}</button>
-<p style="margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink3)">No account yet? This is the moment Shape asks for one. <a href="Join.dc.html" style="color: var(--teal); text-decoration: underline; text-underline-offset: 3px">Join free</a>: three steps, no card, and you land back here.</p>
-<button class="c" onClick="{{tkReset}}" style="width: 100%; justify-content: center; min-height: 44px; margin-top: 8px">Back</button>
-</div>
-</sc-if>
-<sc-if value="{{tkDone}}" hint-placeholder-val="{{ false }}">
-<div>
-<div class="l" style="color: var(--teal)">{{doneTag}}</div>
-<h2 style="margin: 6px 0 0; font-size: 19px; font-weight: 600; line-height: 1.3">{{doneTitle}}</h2>
-<p style="margin: 8px 0 0; line-height: 1.55; color: var(--ink2)">{{doneText}}</p>
-<a class="c" href="Calendar.dc.html" style="width: 100%; box-sizing: border-box; justify-content: center; min-height: 44px; margin-top: 12px">See the calendar →</a>
-<button class="c" onClick="{{tkReset}}" style="width: 100%; justify-content: center; min-height: 44px; margin-top: 8px; color: var(--ink2)">{{doneBack}}</button>
-</div>
-</sc-if>
-</section>`;
-
-// Logic the ticket needs, placed once the coach on screen (cur, first) is known.
-const TK_HEAD = (full) => `
-    const price = cur.offer ? cur.offer.now : cur.price;
-    const tkStage = st.tk && st.tk.id === cur.id ? st.tk.stage : 'open';
-    const booked = tkStage === 'done' && (st.mode || 'intro') === 'intro' && !(${full});
-    const alerts = st.alerts || {};`;
-
-// What the ticket returns. time, full and waiting are expressions in the page's own logic.
-const TK_VALS = (time, full, waiting) => `      hasOffer: !!cur.offer && tkStage !== 'done',
-      offerText: cur.offer ? '$' + cur.offer.now + ' a ' + cur.per + ' for ' + first + '’s first ' + cur.offer.total + ' clients, then $' + cur.offer.was + '. ' + cur.offer.left + ' of ' + cur.offer.total + ' left.' : '',
-      tkOpen: tkStage === 'open', tkConfirm: tkStage === 'confirm', tkDone: tkStage === 'done',
-      tkNext: () => this.setState({ tk: { id: cur.id, stage: 'confirm' } }),
-      tkConfirmGo: () => this.setState({ tk: { id: cur.id, stage: 'done' } }),
-      tkReset: () => this.setState({ tk: null }),
-      confirmTitle: ${full} ? 'Join ' + first + '’s waiting list' : mode === 'intro' ? 'Free intro with ' + first + ', ' + ${time} : 'Start coaching with ' + first,
-      confirmCta: ${full} ? 'Join the list' : mode === 'intro' ? 'Confirm intro' : 'Pay $' + price + ' and start',
-      doneTag: ${full} ? '✓ On the list' : mode === 'intro' ? '✓ Intro booked' : '✓ You are in',
-      doneTitle: ${full} ? 'You are number ' + (${waiting} + 1) + ' on ' + first + '’s list' : mode === 'intro' ? ${time} + ' with ' + first : first + ' is your coach',
-      doneText: ${full} ? 'We tell you the day a spot opens. Nothing to pay until then.'
-        : mode === 'intro' ? 'It is in your Shape calendar and ' + first + ' has your note. Nothing to pay.'
-        : 'In the real thing you pay by card at this step. ' + first + ' writes your first week within a day.',
-      doneBack: ${full} ? 'Leave the list' : mode === 'intro' ? 'Change or cancel' : 'Back',
-      alertLabel: alerts[cur.id] ? '✓ Alert on' : ${full} ? 'Tell me when a spot opens' : 'Tell me if spots run low',
-      alertTone: alerts[cur.id] ? T : I,
-      toggleAlert: () => this.setState({ alerts: Object.assign({}, alerts, { [cur.id]: !alerts[cur.id] }) }),
-`;
-
-const PRICE_STAT_OLD = `{ k: 'Price', v: '$' + cur.price, sub: 'per ' + cur.per, tone: I },`;
-const PRICE_STAT_NEW = `{ k: 'Price', v: '$' + price, sub: cur.offer ? 'a ' + cur.per + ', then $' + cur.offer.was : 'per ' + cur.per, tone: cur.offer ? A : I },`;
-const PRICE_LINE_OLD = `'$' + cur.price + ' per ' + cur.per)`;
-const PRICE_LINE_NEW = `'$' + price + ' per ' + cur.per)`;
-const PROG_LINK = `<sc-if value="{{x.prog}}" hint-placeholder-val="{{ false }}">
-<a class="c" href="Program.dc.html" style="flex: none; min-height: 40px">See the program →</a>
-</sc-if>
-`;
 
 // ───────────────────────── All coaches ─────────────────────────
 const COACH_CELL_INNER = `<span style="flex: none; width: 30px; height: 30px; border-radius: 6px; background: var(--panel2); display: grid; place-items: center; font-weight: 600; font-size: 11.5px" aria-hidden="true">{{c.ini}}</span>
@@ -155,7 +60,7 @@ ${COACH_CELL_INNER}
 
 <section class="p" style="padding: 14px">
 <h2 style="margin: 0; font-size: 15px; font-weight: 600">Compare two coaches</h2>
-<p style="margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink2)">Two coaches on one chart, then side by side.</p>
+<p style="margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink2)">Two coaches, side by side.</p>
 <a class="c" href="Compare.dc.html" style="width: 100%; box-sizing: border-box; justify-content: center; min-height: 44px; margin-top: 12px">Compare Maya and Leo →</a>
 </section>
 `, L + ' compare panel');
@@ -173,92 +78,4 @@ ${COACH_CELL_INNER}
         toMaya: c.id === 'maya', toNadia: c.id === 'nadia', plain: c.id !== 'maya' && c.id !== 'nadia',
         fit: FIT[c.id] + '%', fitTone: FIT[c.id] >= 80 ? T : FIT[c.id] >= 60 ? I : I2,`, L + ' row vals');
   return s;
-};
-
-// ───────────────────────── Coach profile ─────────────────────────
-export const profile = () => {
-  let s = read('Profile');
-  const L = 'Profile';
-  s = header(s, webHeader('coaches'), L);
-  s = once(s, 'min-height: 2180px', 'min-height: 2360px', L + ' min-height');
-  s = once(s, '"height":2180}', '"height":2360}', L + ' preview');
-  s = once(s, `.cta{width:100%;min-height:48px;border:0;border-radius:6px;background:var(--acc);color:#0a1114;font-weight:600;font-size:15px}`, CTA_CSS('var(--acc)', '#0a1114'), L + ' css');
-  s = once(s, `<span class="l" style="padding: 4px 8px; border: 1px solid var(--rule); border-radius: 4px">{{kind}}</span>
-</div>`, `<span class="l" style="padding: 4px 8px; border: 1px solid var(--rule); border-radius: 4px">{{kind}}</span>
-<span class="l" style="padding: 4px 8px; border: 1px solid var(--teal); border-radius: 4px; color: var(--teal)">{{fit}}</span>
-<a class="l" href="Leaderboard.dc.html" style="padding: 4px 8px; border: 1px solid var(--rule); border-radius: 4px; color: var(--ink)">Rank ${RANK.maya} this week →</a>
-</div>`, L + ' fit chip');
-  s = once(s, `<button class="c" style="background: var(--panel)">Share</button>`, `<a class="c" href="Compare.dc.html" style="background: var(--panel)">Compare</a>`, L + ' compare');
-  s = once(s, `<div class="n" style="margin-top: 10px; font-size: 16px; font-weight: 600">$59</div></div>`,
-    `<div class="n" style="margin-top: 10px; font-size: 16px; font-weight: 600">$59</div><a class="c" href="Program.dc.html" style="width: 100%; box-sizing: border-box; justify-content: center; margin-top: 10px">See the program →</a></div>`, L + ' studio card');
-  s = once(s, `<div class="n" style="margin-top: 10px; font-size: 16px; font-weight: 600">$125 <span style="font-size: 12px; font-weight: 400; color: var(--ink3)">per month</span></div>`,
-    `<div class="n" style="margin-top: 10px; font-size: 16px; font-weight: 600; color: var(--amber)">$95 <span style="font-size: 12px; font-weight: 400; color: var(--ink3)">per month for the first 5 clients, then $125</span></div>`, L + ' nadia price');
-  s = once(s, `<div style="font-weight: 500">{{x.a}}</div><div style="margin-top: 2px; font-size: 12.5px; color: var(--ink3)">{{x.b}}</div></div><span class="n" style="flex: none; font-size: 12px; color: var(--ink2)">{{x.c}}</span></div>
-</sc-for>
-<p style="margin: 0; padding: 12px 16px; border-top: 1px solid var(--rule); color: var(--ink2); line-height: 1.5">{{resultNote}}</p>`,
-    `<div style="font-weight: 500">{{x.a}}</div><div style="margin-top: 2px; font-size: 12.5px; color: var(--ink3)">{{x.b}}</div></div>
-${PROG_LINK}<span class="n" style="flex: none; font-size: 12px; color: var(--ink2)">{{x.c}}</span></div>
-</sc-for>
-<p style="margin: 0; padding: 12px 16px; border-top: 1px solid var(--rule); color: var(--ink2); line-height: 1.5">{{resultNote}}</p>`, L + ' result rows');
-  s = between(s, '<section class="p" style="padding: 14px">', '</section>', TICKET + `
-
-<section class="p">
-<div style="display: flex; align-items: baseline; gap: 10px; padding: 12px 14px">
-<h2 class="h" style="font-size: 15px">Your fit</h2>
-<span class="n" style="margin-left: auto; font-size: 20px; font-weight: 600; color: var(--teal)">{{fitBig}}</span>
-</div>
-<sc-for list="{{fitRows}}" as="f" hint-placeholder-count="4">
-<div style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--rule)">
-<span class="n" aria-hidden="true" style="flex: none; width: 16px; color: {{f.tone}}">{{f.mark}}</span>
-<span style="flex: 1; min-width: 0">{{f.t}}</span>
-</div>
-</sc-for>
-<p style="margin: 0; padding: 12px 14px; border-top: 1px solid var(--rule); font-size: 12.5px; line-height: 1.5; color: var(--ink3)">From what you told us: build strength, up to $150 a session, mornings.</p>
-</section>`, L + ' ticket');
-
-  // Logic.
-  s = once(s, `const pack = (a) => a.map(([x, y, z, tone]) => ({ a: x, b: y, c: z, tone: tone || G }));`, `const pack = (a, prog) => a.map(([x, y, z, tone]) => ({ a: x, b: y, c: z, tone: tone || G, prog: !!prog }));`, L + ' pack');
-  s = once(s, `results: [['A client squatted 100 kg for the first time', '12 weeks in', 'This week'], ['A client added 15 kg to their deadlift', 'Strength Block 3', 'Last week'], ['A client logged 24 sessions in a row', 'No missed weeks', 'Last week']],`,
-    `results: [['A client squatted 100 kg for the first time', 'On Strength Block 3 · second round', 'This week'], ['A client added 15 kg to their deadlift', 'On Strength Block 3 · two rounds', 'Last week'], ['A client logged 24 sessions in a row', 'On Strength Block 3 · no missed weeks', 'Last week']],`, L + ' maya results');
-  s = once(s, `price: 120, per: 'session', clients: 38, cap: 42, wk: 3, rating: 9.9, reviews: 284, score: 2480, reply: '~2 h', stay: '7 mo', weeks: 12,`,
-    `price: 120, per: 'session', clients: 38, cap: 42, wk: 3, rating: 9.9, reviews: 284, score: 2480, reply: '~2 h', stay: '7 mo', weeks: 12, offer: null,`, L + ' maya offer');
-  s = once(s, `price: 125, per: 'month', clients: 1, cap: 10, wk: 0, rating: null, reviews: 0, score: 40, reply: '—', stay: '—', weeks: 2,`,
-    `price: 125, per: 'month', clients: 2, cap: 10, wk: 2, rating: null, reviews: 0, score: 120, reply: '~1 h', stay: '—', weeks: 2, offer: { now: 95, was: 125, total: 5, left: 3 },`, L + ' nadia numbers');
-  s = once(s, `rank: 'Just listed · 2 days ago',`, `rank: 'Just listed · 9 days ago',`, L + ' nadia rank');
-  s = once(s, `activity: [['Opened 5 intro times for this week', 'Intros', '2 d', T], ['Listed on Shape', 'Just listed', '2 d', A], ['Certificate and insurance checked by Shape', 'Verified', '3 d', T]],`,
-    `activity: [['Took on a second client', 'New client', '1 d', T], ['Opened 5 intro times for this week', 'Intros', '2 d', T], ['Listed on Shape, with a launch offer', 'Just listed', '9 d', A], ['Certificate and insurance checked by Shape', 'Verified', '10 d', T]],`, L + ' nadia activity');
-  s = once(s, `    const first = cur.name.split(' ')[0];
-`, `    const first = cur.name.split(' ')[0];${TK_HEAD('false')}
-    const FITS = fresh
-      ? { big: '44%', rows: [[false, 'Coaches nutrition, not strength'], [true, '$95 a month with the launch offer'], [true, 'Free on Sat and Mon mornings'], [true, '8 spots open']] }
-      : { big: '94%', rows: [[true, 'Coaches strength, your goal'], [true, '$120 a session, inside your $150'], [true, 'Free on Sat and Mon mornings'], [true, '4 spots open']] };
-`, L + ' head');
-  s = once(s, PRICE_STAT_OLD, PRICE_STAT_NEW, L + ' price stat');
-  s = once(s, PRICE_LINE_OLD, PRICE_LINE_NEW, L + ' price line');
-  s = once(s, `note: i === slotIx ? 'Picked ✓' : '20 min', tone: i === slotIx ? AC : G`, `note: i === slotIx ? (booked ? 'Booked ✓' : 'Picked ✓') : '20 min', tone: i === slotIx ? AC : G`, L + ' slot note');
-  s = once(s, `results: pack(cur.results),`, `results: pack(cur.results, !fresh),`, L + ' results');
-  s = once(s, `      footNote: 'Example data · numbers made up for the mockup',`, `      fit: FITS.big + ' fit for you', fitBig: FITS.big,
-      fitRows: FITS.rows.map(([ok, t]) => ({ mark: ok ? '✓' : '–', tone: ok ? T : G, t })),
-${TK_VALS('cur.times[slotIx]', 'false', '0')}      footNote: 'Example data · numbers made up for the mockup',`, L + ' return');
-  return s;
-};
-
-export const profileNew = (src) => {
-  let s = once(src, '<title>Coach profile</title>', '<title>Profile of a coach who just listed</title>', 'ProfileNew title');
-  s = once(s, 'min-height: 2360px', 'min-height: 1890px', 'ProfileNew min-height');
-  s = once(s, '"default":"#e07a5f"', '"default":"#d8b25a"', 'ProfileNew accent default');
-  s = once(s, '"cover":{"editor":"boolean","default":true', '"cover":{"editor":"boolean","default":false', 'ProfileNew cover default');
-  s = once(s, '"fresh":{"editor":"boolean","default":false', '"fresh":{"editor":"boolean","default":true', 'ProfileNew fresh default');
-  s = once(s, '"height":2360}', '"height":1890}', 'ProfileNew preview');
-  s = once(s, '/*F*/false', '/*F*/true', 'ProfileNew F');
-  s = once(s, `/*A*/'#e07a5f'`, `/*A*/'#d8b25a'`, 'ProfileNew A');
-  s = once(s, 'Rank ' + RANK.maya + ' this week →', 'Rank ' + RANK.nadia + ' this week →', 'ProfileNew rank');
-  return once(s, '/*C*/true', '/*C*/false', 'ProfileNew C');
-};
-
-// ───────────────────────── The coach's side ─────────────────────────
-export const customize = () => {
-  let s = header(read('Customize'), coachHeader('page', { page: '#top' }), 'Customize');
-  s = once(s, 'min-height: 1120px', 'min-height: 1180px', 'Customize min-height');
-  return once(s, '"height":1120}', '"height":1180}', 'Customize preview');
 };

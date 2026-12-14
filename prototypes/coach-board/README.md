@@ -11,15 +11,17 @@ not approved yet; no product code is written until the owner approves a design d
 
 ## Layout
 
-- `orig/` the first six screens as first drawn. `build/patch.mjs` rewrites four of them (All
-  coaches, the two profiles, Make it yours), each replacement required to match exactly once.
-  The Board and the coach dashboard are no longer built from `orig/`: `web5.mjs` draws them.
+- `orig/` the first six screens as first drawn. `build/patch.mjs` rewrites one of them (All
+  coaches), each replacement required to match exactly once. The rest are no longer built from
+  `orig/`: `web5.mjs` and `web6.mjs` draw them.
 - `build/lib.mjs` shared pieces: the two website headers, the styles, the example coaches and
   their helpers (`LIB`, pasted into each screen's logic), and `page()`.
 - `build/web.mjs`, `web2.mjs`, `web3.mjs` the website screens written from scratch.
 - `build/web4.mjs` the member's own pages (Home, Train, Eat, Me: the phone's tabs on a wide
   screen), for the example member Jo, who is "Jo R." on Maya's Clients page and Today.
 - `build/web5.mjs` Find a coach (`Main`, and `Light`), and the coach's Today, Clients and Business.
+- `build/web6.mjs` a coach's page (`Profile` for Maya, `ProfileNew` for Nadia, who just listed),
+  Compare, and the coach's Make it yours (`Customize`).
 - `build/app2.mjs` the phone's ways in (first open, create account, the first questions, sign in,
   apply to coach, review, getting listed) and the coach's Clients and Business; `app.mjs` pastes
   its markup and logic in.
@@ -64,13 +66,14 @@ to another artboard is a plain `<a href="Name.dc.html">`.
   own min-height, and measure the tallest state a page can reach.
 - The website follows the phone (the owner, 2026-12-14: the phone became "a Strava for the gym",
   then "simplify website so data matches"). The member's pages, Find a coach, and the coach's
-  Today, Clients and Business are each the phone's screen set out for a wide screen: a short
+  Today, Clients, Business and Make it yours, a coach's page and Compare are each the phone's
+  screen set out for a wide screen: a short
   column of cards and lists, plain sentence-case labels, at most three numbers together, no ticker
   and no chart wall (`CALM_CSS` and the `c*` helpers in `lib.mjs`). One card a page may take the
   teal ring: the thing to do next. Their figures are the phone's own, and `flows.mjs` compares the
-  two: change a figure in `app*.mjs` and change it in `web4.mjs` or `web5.mjs`.
-- The other website pages (All coaches, a coach's profile, Compare, Calendar, Program, Leaderboard,
-  Challenges, Watchlist, Earn) still carry the trading look. They follow once the phone's versions
+  two: change a figure in `app*.mjs` and change it in `web4.mjs`, `web5.mjs` or `web6.mjs`.
+- The other website pages (All coaches, Calendar, Program, Leaderboard, Challenges, Watchlist,
+  Earn) still carry the trading look. They follow once the phone's versions
   are simplified, the phone first (the owner: "need to focus on simplifying app first").
 - Two things hold whatever the look (the builder's call; the owner can overrule it): body weight
   gets no colour and no verdict, and food is only "done" and "left", never over or under.

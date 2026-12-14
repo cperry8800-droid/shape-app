@@ -6,6 +6,7 @@ import * as web2 from './web2.mjs';
 import * as web3 from './web3.mjs';
 import * as web4 from './web4.mjs';
 import * as web5 from './web5.mjs';
+import * as web6 from './web6.mjs';
 import { app } from './app.mjs';
 
 mkdirSync(new URL('../project/', import.meta.url), { recursive: true });
@@ -14,12 +15,11 @@ const out = (name, text) => { writeFileSync(new URL('../project/' + name + '.dc.
 out('Main', web5.main);
 out('Light', web5.light);
 out('Coaches', patch.coaches());
-const profile = patch.profile();
-out('Profile', profile);
-out('ProfileNew', patch.profileNew(profile));
+out('Profile', web6.profile);
+out('ProfileNew', web6.profileNew);
 out('Dashboard', web5.dashboard);
-out('Customize', patch.customize());
-out('Compare', web.compare);
+out('Customize', web6.customize);
+out('Compare', web6.compare);
 out('Calendar', web.calendar);
 out('Program', web.program);
 out('Leaderboard', web2.leaderboard);

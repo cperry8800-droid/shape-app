@@ -7,14 +7,14 @@
 import { page, webHeader, coachHeader, WEB_CSS, CALM_CSS, LIB, FOOT, C_ROOT as ROOT, C_COLS as COLS, C_COL as COL, C_SIDE as SIDE, C_TEAL as TEAL, C_GO as GO, pTitle as TITLE, cIf as IF, cFor as FOR, cStats as STATS, cFace as FACE, cList as LIST, cTwo as TWO } from './lib.mjs';
 
 const LIGHT = '\n.bd.lt{--bg:#eef2f2;--panel:#fff;--panel2:#f1f5f5;--rule:#d6e0e0;--ink:#0c1a1d;--ink2:#3d5055;--ink3:#5a6e73;--teal:#087a73;--wash:rgba(8,122,115,.1);--amber:#8a5a00;--coral:#b93a27;--on:#fff;--seat:#c3d0d0}';
-const CSS = WEB_CSS + CALM_CSS + LIGHT;
-const WRAP = 'width: 100%; max-width: 1040px; box-sizing: border-box; margin: 0 auto; padding-left: 24px; padding-right: 24px';
-const MAIN = `flex: 1; ${WRAP}; padding-top: 32px; padding-bottom: 48px; display: flex; flex-direction: column; gap: 24px`;
-const NARROW = 'flex: 1; width: 100%; max-width: 760px; box-sizing: border-box; margin: 0 auto; padding: 32px 24px 48px; display: flex; flex-direction: column; gap: 24px';
-const H2 = 'margin: 0; font-size: 16px; font-weight: 600';
+export const CSS = WEB_CSS + CALM_CSS + LIGHT;
+export const WRAP = 'width: 100%; max-width: 1040px; box-sizing: border-box; margin: 0 auto; padding-left: 24px; padding-right: 24px';
+export const MAIN = `flex: 1; ${WRAP}; padding-top: 32px; padding-bottom: 48px; display: flex; flex-direction: column; gap: 24px`;
+export const NARROW = 'flex: 1; width: 100%; max-width: 760px; box-sizing: border-box; margin: 0 auto; padding: 32px 24px 48px; display: flex; flex-direction: column; gap: 24px';
+export const H2 = 'margin: 0; font-size: 16px; font-weight: 600';
 const KV = (list, n) => FOR(list, 'x', n, `<div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 20px; border-top: 1px solid var(--rule)"><span style="color: var(--ink2)">{{x.k}}</span><span style="text-align: right">{{x.v}}</span></div>`);
 
-const SET = `
+export const SET = `
     const set = (o) => this.setState(o);
     const chip = (label, on, pick) => ({ label, pick, on: on ? 'true' : 'false', bd: on ? T : R, ink: on ? T : I, bg: on ? 'var(--wash)' : 'transparent' });
     const kv = (k, v) => ({ k, v });

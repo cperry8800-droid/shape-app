@@ -13,12 +13,12 @@ let tall = row([['Flow', 2090, 'Start here · The flow: who sees what'], ['Join'
 y += tall + ROWGAP + NOTE;
 note('t1', 'Find a coach, and the coach’s own pages: click-through preview with example data', 4480);
 tall = row([['Main', 1050, '1 · Find a coach (website)'], ['Light', 1050, '2 · Find a coach, light']]);
-tall = Math.max(tall, row([['Customize', 1180, '8 · Make it yours, the coach customizes'], ['Dashboard', 950, '9 · Coach: Today'], ['Clients', 1750, '9b · Coach: Clients'], ['Business', 740, '9c · Coach: Business']], 3510));
+tall = Math.max(tall, row([['Customize', 980, '8 · Coach: Make it yours'], ['Dashboard', 950, '9 · Coach: Today'], ['Clients', 1750, '9b · Coach: Clients'], ['Business', 740, '9c · Coach: Business']], 3510));
 y += tall + ROWGAP;
-tall = row([['Coaches', 1320, '4 · All coaches'], ['Profile', 2360, '6 · Coach profile'], ['ProfileNew', 1890, '7 · Profile of a coach who just listed']]);
+tall = row([['Coaches', 1320, '4 · All coaches'], ['Profile', 1250, '6 · A coach’s page'], ['ProfileNew', 1160, '7 · The page of a coach who just listed']]);
 y += tall + ROWGAP + NOTE;
 note('t2', 'Website pages: compare, calendar, see the program', 4480);
-tall = row([['Compare', 1200, '10 · Compare two coaches'], ['Calendar', 1250, '11 · Calendar'], ['Program', 1370, '12 · See the program']]);
+tall = row([['Compare', 1140, '10 · Compare two coaches'], ['Calendar', 1250, '11 · Calendar'], ['Program', 1370, '12 · See the program']]);
 y += tall + ROWGAP + NOTE;
 note('t4', 'New: leaderboard, challenges, watchlist, and what a coach would earn', 6000);
 tall = row([['Leaderboard', 1260, '13 · Leaderboard'], ['Challenges', 1180, '14 · Challenges'], ['Watchlist', 940, '15 · Watchlist'], ['Earn', 1020, '16 · Coach on Shape: what you would earn']]);

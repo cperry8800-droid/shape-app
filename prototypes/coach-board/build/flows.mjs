@@ -67,9 +67,51 @@ const on = (v) => Object.keys(v.is).find((k) => v.is[k]);
   assert.equal(load('Light').v().f.name, 'Maya Okafor');
 }
 {
-  const p = load('Profile').v(); assert.equal(p.fitBig, '94%'); assert.ok(p.results.every((r) => r.prog)); assert.ok(!p.hasOffer);
-  const n = load('ProfileNew'); let v = n.v(); assert.equal(v.fitBig, '44%'); assert.ok(v.hasOffer); assert.equal(v.stats[0].v, '$95'); assert.equal(v.results.length, 0);
-  v.modes[1].pick(); v = n.v(); v.tkNext(); v = n.v(); assert.equal(v.confirmCta, 'Pay $95 and start');
+  // A coach's page says what the phone's says: the same six facts, fit, results and booking words.
+  const facts = (l) => l.map((x) => [x.k, x.v, x.sub, x.tone]);
+  const rows3 = (l) => l.map((x) => [x.a, x.b, x.c]);
+  const fits = (l) => l.map((x) => [x.mark, x.t]);
+  const kvs = (l) => l.map((x) => [x.k, x.v]);
+  const pm = load('Profile'); let v = pm.v(); const am = load('AppProfile'); let w = am.v();
+  assert.equal(v.pf.name, 'Maya Okafor'); assert.equal(v.acc, '#e07a5f'); assert.equal(v.cover, true); assert.ok(!v.pf.hasOffer);
+  assert.deepEqual(facts(v.pf.stats).map((f) => f[0] + ' ' + f[1] + ' ' + f[2]), ['Price $120 per session', 'Clients 38 of 42 spots', 'Rating 9.9/10 284 reviews', 'Shape Score 2,480 Elite', 'Replies in ~2 h typically', 'Clients stay 7 mo on average']);
+  assert.deepEqual(facts(v.pf.stats), facts(w.pf.stats)); assert.deepEqual(fits(v.pf.fitRows), fits(w.pf.fitRows)); assert.deepEqual(rows3(v.pf.results), rows3(w.pf.results));
+  assert.equal(v.pf.fitBig, '94%'); assert.equal(v.pf.fitBig, w.pf.fitBig); assert.equal(v.pf.why, w.pf.why); assert.equal(v.pf.role, w.pf.role); assert.equal(v.pf.fit, w.pf.fit);
+  assert.equal(v.tk.spots, '4 spots left of 42'); assert.deepEqual(v.tk.slots.map((x) => x.label), w.pf.slots.map((x) => x.label));
+  assert.deepEqual(kvs(v.tk.lines), kvs(w.bk.lines)); assert.equal(v.tk.fine, w.bk.fine); assert.equal(v.tk.confirmTitle, w.bk.confirmTitle); assert.equal(v.tk.confirmCta, w.bk.confirmCta);
+  assert.equal(v.pf.saveLabel, '★ Saved'); v.pf.save(); v = pm.v(); assert.equal(v.pf.saveLabel, '☆ Save');
+  // Book an intro: pick a time, check it, done; cancelling comes back to the start.
+  assert.ok(v.tk.pick && v.tk.modesOn && v.tk.slotsOn); assert.equal(v.tk.cta, 'Book free intro · Sat 9:00 am');
+  v.tk.slots[1].pick(); v = pm.v(); const t1 = v.tk.slots[1].label; assert.equal(v.tk.slots[1].on, 'true'); assert.equal(v.tk.cta, 'Book free intro · ' + t1);
+  v.tk.next(); v = pm.v(); assert.ok(v.tk.confirm && !v.tk.pick); assert.equal(v.tk.confirmTitle, 'Free intro with Maya, ' + t1); assert.equal(v.tk.lines[2].v, 'Nothing');
+  v.tk.confirmGo(); v = pm.v(); assert.ok(v.tk.done); assert.equal(v.tk.doneTag, 'Intro booked'); assert.equal(v.tk.doneTitle, t1 + ' with Maya');
+  v.tk.cancel(); v = pm.v(); assert.ok(v.tk.pick); v.pf.toggleAlert(); v = pm.v(); assert.equal(v.pf.alertLabel, '✓ Alert on');
+  // The coach who just listed: the launch offer, no results yet, and paying to start.
+  const n = load('ProfileNew'); v = n.v(); am.c.state = { coach: 'nadia' }; w = am.v();
+  assert.equal(v.pf.name, 'Nadia Chen'); assert.equal(v.acc, '#d8b25a'); assert.equal(v.pf.fitBig, '44%'); assert.ok(v.pf.hasOffer); assert.equal(v.pf.offer, w.pf.offer);
+  assert.equal(v.pf.stats[0].v, '$95'); assert.equal(v.pf.stats[2].v, 'New'); assert.equal(v.pf.stats[5].sub, 'Too early to say'); assert.equal(v.pf.results.length, 0); assert.ok(v.pf.noResults);
+  assert.deepEqual(facts(v.pf.stats), facts(w.pf.stats)); assert.deepEqual(fits(v.pf.fitRows), fits(w.pf.fitRows)); assert.equal(v.pf.why, w.pf.why);
+  assert.equal(v.tk.price, '$95'); assert.equal(v.tk.per, 'per month · launch offer'); assert.equal(v.tk.spots, '8 spots left of 10');
+  v.tk.modes[1].pick(); v = n.v(); assert.ok(!v.tk.slotsOn); assert.equal(v.tk.cta, 'Start coaching · $95 a month'); v.tk.next(); v = n.v(); assert.equal(v.tk.confirmCta, 'Pay $95 and start');
+  v.tk.confirmGo(); v = n.v(); assert.equal(v.tk.doneTitle, 'Nadia is your coach');
+  // Compare is the phone's table, line for line.
+  const cw = load('Compare'); v = cw.v(); const ca = load('AppCompare'); w = ca.v();
+  const lines = (l) => l.map((r) => [r.k, r.a, r.b, r.aTone, r.bTone]);
+  assert.equal(v.rows.length, 9); assert.deepEqual(lines(v.rows), lines(w.cp.rows)); assert.deepEqual(v.pickA.map((x) => x.label), w.cp.pickA.map((x) => x.label));
+  assert.equal(v.a.name, 'Maya Okafor'); assert.equal(v.b.name, 'Leo Martins'); assert.equal(v.rows[0].a, '94% ✓'); assert.equal(v.rows[1].b, '$105/session ✓');
+  assert.ok(v.sides[0].toMaya && v.sides[1].noPage);
+  v.pickB[8].pick(); v = cw.v(); w.cp.pickB[8].pick(); w = ca.v(); assert.equal(v.b.name, 'Nadia Chen'); assert.ok(v.sides[1].toNadia); assert.deepEqual(lines(v.rows), lines(w.cp.rows));
+  assert.equal(v.rows[1].a, '$120/session'); assert.equal(v.rows[1].b, '$95/month');
+  v.pickA[8].pick(); v = cw.v(); assert.equal(v.a.name, 'Nadia Chen'); assert.equal(v.b.name, 'Maya Okafor');
+  v.pickB[8].pick(); v = cw.v(); assert.equal(v.a.name, 'Maya Okafor'); assert.equal(v.b.name, 'Nadia Chen');
+  // Make it yours: the phone's photos, colours and five switches; a switch takes its fact off the page.
+  const mw = load('Customize'); v = mw.v(); w = load('AppMyPage').v();
+  assert.deepEqual(v.my.toggles.map((g) => g.label), w.my.toggles.map((g) => g.label)); assert.deepEqual(v.my.swatches.map((x) => [x.hex, x.name]), w.my.swatches.map((x) => [x.hex, x.name]));
+  assert.equal(v.my.stats.length, 6); assert.ok(v.my.resultsOn && v.my.cov.a); assert.equal(v.acc, '#e07a5f'); assert.equal(v.my.saveLabel, 'Save');
+  v.my.toggles[1].flip(); v = mw.v(); assert.equal(v.my.toggles[1].on, 'false'); assert.deepEqual(v.my.stats.map((x) => x.k), ['Price', 'Clients', 'Rating', 'Replies in', 'Clients stay']);
+  v.my.toggles[0].flip(); v = mw.v(); v.my.toggles[2].flip(); v = mw.v(); assert.deepEqual(v.my.stats.map((x) => x.k), ['Price', 'Rating', 'Replies in', 'Clients stay']); assert.ok(!v.my.resultsOn);
+  v.my.swatches[2].pick(); v = mw.v(); assert.equal(v.acc, '#d8b25a'); v.my.set.none(); v = mw.v(); assert.ok(!v.my.cov.any); assert.equal(v.my.on.none, 'true');
+  v.my.save(); v = mw.v(); assert.equal(v.my.saveLabel, '✓ Saved'); v.my.set.b(); v = mw.v(); assert.equal(v.my.saveLabel, 'Save');
   const c = load('Coaches'); v = c.v(); assert.equal(v.rows.filter((r) => r.toMaya).length, 1); assert.equal(v.rows.filter((r) => r.plain).length, 12);
   v.sorts[1].pick(); v = c.v(); assert.equal(v.rows[0].fit, '94%'); assert.equal(v.rows[13].fit, '44%');
 }
