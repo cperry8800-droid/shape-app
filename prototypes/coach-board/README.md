@@ -22,7 +22,7 @@ not approved yet; no product code is written until the owner approves a design d
   apply to coach, review, getting listed) and the coach's Clients and Business; `app.mjs` pastes
   its markup and logic in.
 - `build/app3.mjs` the member's own tabs on the phone (Home, Train, Eat, Me), for Jo Rivera, who is
-  "Jo R." in Maya's client list. The Board's full trading treatment: ticker, chart, orders, a ticket.
+  "Jo R." in Maya's client list. A Strava for the gym (owner, 2026-12-14): a feed, one thing up next, no tickers or tables.
 - `build/app.mjs` the phone: ONE artboard with every app screen in it (state is shared), built
   once per start screen by `app(start, name)`. `SCREENS` lists the screens; the logic returns
   `is`, one flag per screen.
