@@ -1,14 +1,10 @@
 // The flow, end to end: a map of who sees what, the member's sign-up, the coach's
 // application, log in, and the coach's Clients and Business tabs as pages of their own.
-import { page, coachHeader, WEB_CSS, LIB, FOOT, pTitle, pSection, P_COLS, P_WIDE, P_SIDE, P_HALF, P_RING } from './lib.mjs';
+import { page, WEB_CSS, LIB, FOOT } from './lib.mjs';
 
 const ROOT = (h) => `min-height: ${h}px; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: 'Saira', system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column`;
 const WIDE = 'flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 16px 20px';
-const MAIN = 'flex: 1; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; padding: 16px 20px';
-// The coach's own pages: a title, then named sections down the page.
-const PAGE = 'flex: 1; display: flex; flex-direction: column; gap: 44px; padding: 32px 20px 48px';
-const COL = 'flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 12px';
-const RAIL = 'flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px';
+// The flow map's title.
 const HEAD = (h, sub) => `<div>
 <h1 style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.2">${h}</h1>
 <p style="margin: 4px 0 0; color: var(--ink2)">${sub}</p>
@@ -95,7 +91,7 @@ export const flow = page({
 <a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 15px; letter-spacing: .34em">
 ${LOGO}</a>
 <span class="l">The map · not a page of the site</span>
-<a class="c" href="Main.dc.html" style="margin-left: auto; min-height: 40px">Start clicking at the Board →</a>
+<a class="c" href="Main.dc.html" style="margin-left: auto; min-height: 40px">Start clicking at Find a coach →</a>
 </header>
 
 <main style="${WIDE}">
@@ -110,7 +106,7 @@ ${KEY('today', 'stays as it is, so it is not drawn here')}
 
 ${LANE('Member', 'Just looking', 'No account. Everything on this row is open to anyone.', [
     ['today', 'Home page', 'Shape’s home page. In the menu, Marketplace becomes Coaches.'],
-    ['look', 'The Board', 'Who is trending, a live feed, spots left, and a ticket to book.', [['The Board', 'Main.dc.html']]],
+    ['look', 'Find a coach', 'Their best fit first, then a short list by fit. One button books a free intro.', [['Find a coach', 'Main.dc.html']]],
     ['fresh', 'Look around', 'Every coach in one table, the leaderboard, challenges, the calendar, two coaches side by side.', [['All coaches', 'Coaches.dc.html'], ['Leaderboard', 'Leaderboard.dc.html'], ['Challenges', 'Challenges.dc.html'], ['Calendar', 'Calendar.dc.html'], ['Compare', 'Compare.dc.html']]],
     ['look', 'A coach’s page', 'Their own look, results, reviews, and the program behind a result.', [['Profile', 'Profile.dc.html'], ['See the program', 'Program.dc.html']]],
     ['look', 'Shape asks for an account', 'At the first thing that needs one: booking an intro, hiring, watching a coach, joining a challenge.', [['Join free', 'Join.dc.html']]],
@@ -120,7 +116,7 @@ ${LANE('Member', 'Joins', 'A free account and no card, the same as today.', [
     ['look', 'Join free', 'Three steps, as today: You, Your goals, Coaching. The answers set their fit score.', [['Join free', 'Join.dc.html']]],
     ['today', 'Confirm email', 'A link in their inbox, then they are signed in.'],
     ['look', 'Back where they were', 'The intro they were booking is booked. It is the last step of Join free.'],
-    ['look', 'Their own area', 'The same tabs as today, in the new look but calmer: the one thing to do comes first. Log in lands them here.', [['Today', 'MyToday.dc.html'], ['Workouts', 'MyWorkouts.dc.html'], ['Nutrition', 'MyNutrition.dc.html'], ['Progress', 'MyProgress.dc.html'], ['Team', 'MyTeam.dc.html'], ['Score', 'MyScore.dc.html'], ['Log in', 'Login.dc.html']]],
+    ['look', 'Their own area', 'The phone’s tabs on a wide screen: Home is a feed of workouts with one thing up next. Train, Eat and Me each do one job. Log in lands them here.', [['Home', 'MyToday.dc.html'], ['Train', 'MyWorkouts.dc.html'], ['Eat', 'MyNutrition.dc.html'], ['Me', 'Me.dc.html'], ['Log in', 'Login.dc.html']]],
     ['fresh', 'Back to coaches', 'The coaches they watch and their alerts, the challenges they joined, what is coming up.', [['Watchlist', 'Watchlist.dc.html'], ['Calendar', 'Calendar.dc.html']]],
   ])}
 
@@ -135,21 +131,21 @@ ${LANE('Coach', 'Joins and runs it', 'Shape checks every coach before a page goe
     ['look', 'Apply', 'Four steps, as today: You, Credentials, Specialty, Availability and pricing.', [['Apply to coach', 'Apply.dc.html']]],
     ['today', 'Shape reviews', 'Usually 2 to 3 business days, with a background check. An email either way.'],
     ['look', 'Get ready to list', 'Payouts, a photo and a price are required, as today. Then the coach makes the page theirs.', [['Make it yours', 'Customize.dc.html']]],
-    ['fresh', 'The page goes live', 'On the Board, marked New, with a launch offer for their first clients.', [['A new coach’s page', 'ProfileNew.dc.html']]],
-    ['look', 'Runs it', 'Four tabs are redrawn. Week, Schedule, Programs, Playlists, Goal, Score and Settings stay as today.', [['Today', 'Dashboard.dc.html'], ['Clients', 'Clients.dc.html'], ['Business', 'Business.dc.html'], ['My page', 'Customize.dc.html']]],
+    ['fresh', 'The page goes live', 'Among the coaches, marked New, with a launch offer for their first clients.', [['A new coach’s page', 'ProfileNew.dc.html']]],
+    ['look', 'Runs it', 'Four tabs are redrawn, each as simple as the phone’s. Week, Schedule, Programs, Playlists, Goal, Score and Settings stay as today.', [['Today', 'Dashboard.dc.html'], ['Clients', 'Clients.dc.html'], ['Business', 'Business.dc.html'], ['My page', 'Customize.dc.html']]],
   ])}
 
 ${LANE('In the app', 'Member', 'The tabs stay Home, Train, Eat, Coaches, Chat, Me.', [
     ['look', 'Welcome', 'The first screen, then Create account in two steps. Sign in is the other door.', [['Welcome', 'AppWelcome.dc.html'], ['Create account', 'AppJoin.dc.html'], ['Sign in', 'AppLogin.dc.html']]],
     ['look', 'First questions', 'What brings you here today? Are you looking for coaching? The fit score reads both.', [['First questions', 'AppQuestions.dc.html']]],
     ['look', 'Their own tabs', 'A Strava for the gym: Home is a feed of workouts with one thing up next. Train, Eat, Chat and Me each do one job.', [['Home', 'AppHome.dc.html'], ['Train', 'AppTrain.dc.html'], ['Eat', 'AppEat.dc.html'], ['Chat', 'AppChat.dc.html'], ['Me', 'AppMe.dc.html']]],
-    ['look', 'The Coaches tab', 'Your best fit, a short list, and every coach one tap away. Challenges and Saved sit beside it.', [['The Board', 'Phone.dc.html'], ['Leaderboard', 'AppLeaderboard.dc.html'], ['Challenges', 'AppChallenges.dc.html']]],
+    ['look', 'The Coaches tab', 'Your best fit, a short list, and every coach one tap away. Challenges and Saved sit beside it.', [['Coaches', 'Phone.dc.html'], ['Leaderboard', 'AppLeaderboard.dc.html'], ['Challenges', 'AppChallenges.dc.html']]],
     ['look', 'A coach’s page', 'The intro is booked from the bar at the bottom.', [['A coach’s page', 'AppProfile.dc.html']]],
   ])}
 
 ${LANE('In the app', 'Coach', 'The tabs stay Today, Clients, Plans, Chat, Me.', [
     ['look', 'Apply to coach', 'What they would keep, then seven steps: Role, You, Credentials, Documents, Specialty, Rates, Review.', [['Coach on Shape', 'AppCoachDoor.dc.html'], ['Apply', 'AppApply.dc.html']]],
-    ['look', 'Shape reviews, then listing', 'The same review as on the website. Then payouts, a photo and a price put the page on the Board.', [['Application sent', 'AppReview.dc.html'], ['Getting listed', 'AppReady.dc.html']]],
+    ['look', 'Shape reviews, then listing', 'The same review as on the website. Then payouts, a photo and a price put the page among the coaches.', [['Application sent', 'AppReview.dc.html'], ['Getting listed', 'AppReady.dc.html']]],
     ['look', 'Today', 'What to do next, the live feed from their page, and the numbers.', [['Today', 'AppDash.dc.html']]],
     ['look', 'Clients', 'Who needs the coach today, and which clients pay Shape’s fee.', [['Clients', 'AppClients.dc.html']]],
     ['look', 'Me: Make it yours, Business', 'Their look, cover photo and words, and the money. Plans and Chat stay as today.', [['Make it yours', 'AppMyPage.dc.html'], ['Business', 'AppBusiness.dc.html']]],
@@ -286,7 +282,7 @@ ${NAV('back', 'create', 'Create account')}
 <p style="margin: 10px 0 0; max-width: 480px; line-height: 1.55; color: var(--ink2)">{{doneText}}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px">
 <a class="cta" href="Profile.dc.html" style="flex: 1 1 200px; width: auto">Back to Maya’s page →</a>
-<a class="c" href="Main.dc.html" style="flex: 1 1 160px; justify-content: center; min-height: 48px; font-weight: 600">The Board →</a>
+<a class="c" href="Main.dc.html" style="flex: 1 1 160px; justify-content: center; min-height: 48px; font-weight: 600">Find a coach →</a>
 <a class="c" href="Watchlist.dc.html" style="flex: 1 1 160px; justify-content: center; min-height: 48px; font-weight: 600">Your watchlist →</a>
 </div>
 <p style="margin: 16px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--ink3)">Your own Today, Workouts and Nutrition open from here too. This preview shows them for Jo, a member nine months in: <a href="MyToday.dc.html" style="color: var(--teal)">Jo’s Today →</a></p>
@@ -313,7 +309,7 @@ ${FOOT}
     };
     const fits = COACHES.map((c) => ({ c, f: fitOf(c) })).sort((x, y) => y.f - x.f).slice(0, 3).map((x) => ({ ini: inits(x.c.name), name: x.c.name, role: x.c.role + ' · ' + x.c.city, fit: x.f + '%' }));
     const agree = !!st.agree;
-    const WANT = { trainer: 'Maya has your goal, and trainers come first on your Board.', nutritionist: 'Maya has your goal. Nutritionists come first on your Board from here.', both: 'Maya has your goal. Your Board shows trainers and nutritionists together.', none: 'Maya has your goal. The Board stays one tab away for whenever you want more.' };
+    const WANT = { trainer: 'Maya has your goal, and trainers come first when you look for a coach.', nutritionist: 'Maya has your goal. Nutritionists come first when you look for a coach.', both: 'Maya has your goal. Your coaches list shows trainers and nutritionists together.', none: 'Maya has your goal. Coaches stays one tab away for whenever you want more.' };
     return {
       is, inForm: at < 3,
       steps: stepper(['You', 'Your goals', 'Coaching'], at),
@@ -368,7 +364,7 @@ ${plainHeader('Already coaching here?', 'Log in', 'Login.dc.html')}
 <button onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="min-height: 40px; padding: 0 14px; border: 0; border-radius: 6px; font-weight: 500; background: {{s.bg}}; color: {{s.ink}}">{{s.label}}</button>
 </sc-for>
 </div>
-<p style="margin: 16px 0 0; max-width: 460px; font-size: 16px; line-height: 1.5; color: var(--ink2)">Shape checks every coach before a page goes up, so a member can trust anyone they find on the Board.</p>
+<p style="margin: 16px 0 0; max-width: 460px; font-size: 16px; line-height: 1.5; color: var(--ink2)">Shape checks every coach before a page goes up, so a member can trust anyone they find on Shape.</p>
 
 <div class="p" style="max-width: 460px; box-sizing: border-box; margin-top: 20px">
 <div style="padding: 12px 16px"><h2 class="h" style="font-size: 15px">From here to your first client</h2></div>
@@ -470,7 +466,7 @@ ${NAV('back', 'submit', 'Send application')}
 <div>
 <div class="l" style="color: var(--teal)">✓ Approved</div>
 <h2 style="margin: 8px 0 0; font-size: 24px; font-weight: 600; line-height: 1.2">{{readyTitle}}</h2>
-<p style="margin: 8px 0 6px; line-height: 1.55; color: var(--ink2)">Your page stays off the Board until these three are done. They are the same three Shape asks for today.</p>
+<p style="margin: 8px 0 6px; line-height: 1.55; color: var(--ink2)">Your page stays unlisted until these three are done. They are the same three Shape asks for today.</p>
 ${TODO}
 <div style="margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--rule)">
 <div class="l">Worth doing before you list</div>
@@ -518,7 +514,7 @@ ${FOOT}
       ['Shape reviews', 'Usually 2 to 3 business days, with a background check'],
       ['Get ready to list', 'Payouts, a photo and your price'],
       ['Make it yours', 'Your look, your spots, a launch offer'],
-      ['Your page is live', 'On the Board, marked New'],
+      ['Your page is live', 'Listed, marked New'],
     ].map(([label, sub], i) => ({ label, sub, mark: i < stageAt ? '✓' : String(i + 1), tone: i < stageAt ? T : i === stageAt ? I : R, ink: i <= stageAt ? I : I2 }));
     const tick = (on) => ({ mark: on ? '✓' : '', on: on ? 'true' : 'false', tone: on ? T : R });
     const todo = [
@@ -559,9 +555,9 @@ ${FOOT}
       offerLabel: offer ? '✓ Launch offer: $' + Math.round(price * 0.76 / 5) * 5 + ' for your first 5 clients' : '＋ Add a launch offer for your first 5 clients',
       toggleOffer: () => this.setState({ offer: !offer }),
       listBg: leftToDo === 0 ? T : 'var(--panel2)', listInk: leftToDo === 0 ? 'var(--on)' : G,
-      listLabel: leftToDo === 0 ? 'Put my page on the Board' : 'Finish the list above first',
+      listLabel: leftToDo === 0 ? 'List my page' : 'Finish the list above first',
       list: () => this.setState(leftToDo === 0 ? { at: 6 } : {}),
-      liveText: 'You are on the Board, marked New' + (offer ? ', with your launch offer showing' : '') + '. You take up to ' + cap + ' clients at $' + price + ' a month, and your first intro times are open.',
+      liveText: 'You are listed, marked New' + (offer ? ', with your launch offer showing' : '') + '. You take up to ' + cap + ' clients at $' + price + ' a month, and your first intro times are open.',
       restart: () => this.setState({ at: 0, payouts: false, photo: false, consent: false, nudge: false }),
     };`,
 });
@@ -609,344 +605,4 @@ ${WHO('Dashboard.dc.html', 'A coach', 'Lands on Today in the coach area.')}
 ${FOOT}
 </div>`,
   logic: `    return {};`,
-});
-
-// ───────────────────────── Coach: Clients ─────────────────────────
-export const clients = page({
-  title: 'Coach dashboard: Clients',
-  css: WEB_CSS + FORM_CSS + `
-.cg{display:grid;grid-template-columns:minmax(150px,1.35fr) 62px minmax(108px,.9fr) minmax(128px,1.15fr) minmax(92px,.8fr) 70px minmax(112px,.9fr) minmax(128px,1fr);gap:10px;align-items:center;padding:0 16px}
-.cr{width:100%;box-sizing:border-box;min-height:54px;border:0;border-top:1px solid var(--rule);text-align:left}
-.cr:hover{background:var(--panel2)}`,
-  props: { $preview: { width: 1440, height: 1772 } },
-  root: `<div id="top" class="bd" style="${ROOT(1772)}">
-
-${coachHeader('clients')}
-
-<main style="${PAGE}">
-
-${pTitle('Clients', '38 of your 42 spots are taken.')}
-
-${pSection('Your list', 'Who needs you first is at the top. Score is what their Shape Score did this week.', '', `<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
-<sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
-<button class="c" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="min-height: 44px; border-color: {{f.bd}}; color: {{f.ink}}; background: {{f.bg}}">{{f.label}}<span class="n" style="font-size: 12px; color: var(--ink3)">{{f.count}}</span></button>
-</sc-for>
-<label style="flex: 1 1 200px; min-width: 0; margin-left: auto; max-width: 260px"><input class="in" type="search" placeholder="Search clients" aria-label="Search clients" style="margin-top: 0"></label>
-<button class="c" style="min-height: 44px">Export</button>
-</div>
-<div style="${P_COLS}">
-
-<div class="p" style="flex: 999 1 620px; min-width: 0; overflow: hidden">
-<div style="overflow-x: auto">
-<div style="min-width: 980px">
-<div class="cg l" style="min-height: 38px"><span>Client</span><span>Score</span><span>Kept · 42 d</span><span>On</span><span>Last contact</span><span>A month</span><span>Found you</span><span>Status</span></div>
-<sc-for list="{{rows}}" as="c" hint-placeholder-count="18">
-<button class="cg cr" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="background: {{c.bg}}">
-<span style="min-width: 0"><span style="display: block; font-weight: 600">{{c.name}}</span><span style="display: block; font-size: 12px; color: var(--ink3)">{{c.since}}</span></span>
-<span class="n" style="font-size: 12.5px; color: {{c.scoreTone}}">{{c.score}}</span>
-<span style="display: flex; align-items: center; gap: 8px"><span class="n" style="font-size: 12.5px; width: 34px">{{c.kept}}</span><span aria-hidden="true" style="flex: 1; height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden"><span style="display: block; height: 100%; width: {{c.kept}}; background: {{c.keptTone}}"></span></span></span>
-<span style="font-size: 13px; color: var(--ink2); ${CLIP}">{{c.plan}}</span>
-<span style="font-size: 13px; color: var(--ink2)">{{c.last}}</span>
-<span class="n" style="font-size: 12.5px">{{c.pay}}</span>
-<span style="font-size: 12.5px; color: var(--ink2)">{{c.from}}</span>
-<span class="l" style="color: {{c.tone}}">{{c.status}}</span>
-</button>
-</sc-for>
-</div>
-</div>
-<sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}">
-<div style="padding: 12px 16px; border-top: 1px solid var(--rule); color: var(--ink3)">20 more clients are on track. They are left out of this example.</div>
-</sc-if>
-</div>
-
-<div class="p" style="flex: 1 1 320px; min-width: 0; ${P_RING}">
-<div style="padding: 20px">
-<div class="l" style="color: {{sel.tone}}">{{sel.status}}</div>
-<div style="margin-top: 8px; font-size: 22px; font-weight: 600; line-height: 1.2">{{sel.name}}</div>
-<div style="margin-top: 2px; color: var(--ink2)">{{sel.plan}} · {{sel.since}}</div>
-<p style="margin: 12px 0 0; line-height: 1.5">{{sel.why}}</p>
-</div>
-<div style="display: flex; border-top: 1px solid var(--rule); overflow: hidden">
-<sc-for list="{{sel.stats}}" as="s" hint-placeholder-count="3">
-<div style="flex: 1; padding: 12px 20px; margin-left: -1px; border-left: 1px solid var(--rule)"><div class="l">{{s.k}}</div><div class="n" style="margin-top: 5px; font-size: 16px; font-weight: 600">{{s.v}}</div></div>
-</sc-for>
-</div>
-<div style="padding: 16px 20px 20px; border-top: 1px solid var(--rule)">
-<div class="l">Sessions kept, 12 weeks</div>
-<div role="img" aria-label="{{sel.barsLabel}}" style="display: flex; align-items: flex-end; gap: 4px; height: 64px; margin-top: 10px">
-<sc-for list="{{sel.bars}}" as="b" hint-placeholder-count="12">
-<span style="flex: 1; height: {{b.h}}; border-radius: 2px; background: {{b.bg}}"></span>
-</sc-for>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px">
-<button class="cta" style="flex: 1 1 120px; width: auto; min-height: 44px">Message</button>
-<button class="c" style="flex: 1 1 120px; justify-content: center; min-height: 44px">Open their plan</button>
-</div>
-</div>
-</div>
-
-</div>`)}
-
-${pSection('Room for more', 'Your open spots, and where your clients found you', '', `<div style="${P_COLS}">
-
-<div class="p" style="${P_HALF}; padding: 20px">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px">
-<span class="n" style="font-size: 30px; font-weight: 600; line-height: 1">4</span>
-<span style="color: var(--ink2)">spots left of 42</span>
-<button class="c" style="margin-left: auto; min-height: 44px">Change my spots</button>
-</div>
-<div role="img" aria-label="38 of 42 client spots taken" style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 14px">
-<sc-for list="{{seats}}" as="q" hint-placeholder-count="42">
-<span style="width: 12px; height: 12px; border-radius: 3px; background: {{q.bg}}"></span>
-</sc-for>
-</div>
-<p style="margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink3)">The Board shows “4 spots left” on your card. At this pace you are full in about 10 days.</p>
-</div>
-
-<div class="p" style="${P_HALF}; overflow: hidden">
-<div class="row" style="padding: 14px 20px; border-top: 0"><span style="flex: 1">Found you on Shape<span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink3)">15% Shape fee</span></span><span class="n" style="font-size: 13px">22 clients</span></div>
-<div class="row" style="padding: 14px 20px"><span style="flex: 1">Your own list<span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink3)">No Shape fee, for as long as they stay</span></span><span class="n" style="font-size: 13px">16 clients</span></div>
-<p style="margin: 0; padding: 12px 20px; border-top: 1px solid var(--rule); font-size: 12.5px; line-height: 1.5; color: var(--ink3)">Your list took new names for your first 60 days. It is closed now.</p>
-</div>
-
-</div>`)}
-
-</main>
-
-<footer style="display: flex; flex-wrap: wrap; align-items: center; padding: 10px 20px; border-top: 1px solid var(--rule)">
-<span class="l" style="margin-left: auto">Example data · numbers and client names made up for the mockup</span>
-</footer>
-
-</div>`,
-  logic: `${LIB}
-    const BUCKET = { need: ['Needs you', A], watch: ['Watch', I2], fresh: ['New', T], ok: ['On track', G] };
-    // id, name, since, score this week, % kept, on, last contact, $ a month, found on Shape?, bucket, status, why
-    const ALL = [
-      ['dana', 'Dana K.', '4 mo', -22, 58, 'Monthly coaching', '6 days ago', 180, true, 'need', 'Gone quiet', 'No session logged in 6 days, and no reply to your last message.'],
-      ['jo', 'Jo R.', '9 mo', 31, 96, 'Monthly coaching', '3 hours ago', 180, false, 'need', 'Waiting on you', 'Asked about knee pain 3 hours ago. Jo squatted 100 kg this week.'],
-      ['morgan', 'Morgan L.', '6 wk', -14, 50, 'Hypertrophy 8', '9 days ago', 49, true, 'need', 'Gone quiet', 'Stopped at week 5 of 8. Nothing logged in 9 days.'],
-      ['riley', 'Riley P.', '2 mo', -9, 67, 'Monthly coaching', '4 days ago', 180, true, 'need', 'Missed 2 sessions', 'Missed both sessions this week after a good first month.'],
-      ['sam', 'Sam T.', '11 mo', 12, 91, 'Monthly coaching', 'Yesterday', 180, false, 'watch', 'Renews in 3 days', 'Renews in 3 days. On a 31-week streak.'],
-      ['lena', 'Lena F.', '5 mo', -4, 74, 'Monthly coaching', '2 days ago', 180, true, 'watch', 'Slipping', 'Sessions kept fell from 92% to 74% over three weeks.'],
-      ['omar', 'Omar H.', '7 mo', 8, 88, 'Monthly coaching', 'Yesterday', 180, true, 'watch', 'Card expires', 'The card on file expires before the next renewal.'],
-      ['tess', 'Tess W.', '8 wk', 15, 90, 'Strength Block 3', 'Today', 59, true, 'watch', 'Program ends', 'Finishes Strength Block 3 this week. Nothing lined up after it.'],
-      ['ines', 'Ines G.', '1 yr', 2, 81, '1:1 sessions', '3 days ago', 240, false, 'watch', 'Travelling', 'Away for two weeks. Asked for hotel-gym sessions.'],
-      ['chris', 'Chris B.', '1 wk', 18, 67, 'Monthly coaching', 'Yesterday', 180, true, 'fresh', 'New this week', 'Joined after an intro on Saturday. One session done of three.'],
-      ['noor', 'Noor A.', '5 days', 9, 100, 'Monthly coaching', 'Today', 180, true, 'fresh', 'New this week', 'Found you on the leaderboard. First session done.'],
-      ['ben', 'Ben C.', '3 days', 0, 0, 'Hypertrophy 8', '—', 49, true, 'fresh', 'New this week', 'Bought Hypertrophy 8 from “See the program”. Has not started.'],
-      ['priya', 'Priya S.', '3 wk', 26, 100, 'Strength Block 3', 'Today', 59, true, 'ok', 'On track', 'Every session kept since she started.'],
-      ['alex', 'Alex M.', '2 yr', 6, 94, '1:1 sessions', '2 days ago', 240, false, 'ok', 'On track', 'Two years in. A 9-week streak.'],
-      ['kai', 'Kai D.', '14 mo', 11, 92, 'Monthly coaching', 'Yesterday', 180, false, 'ok', 'On track', 'Steady. Up 5 kg on the squat this month.'],
-      ['mia', 'Mia V.', '6 mo', 19, 97, 'Monthly coaching', 'Today', 180, true, 'ok', 'On track', 'Best month so far.'],
-      ['theo', 'Theo N.', '10 mo', 4, 86, 'Monthly coaching', '2 days ago', 180, false, 'ok', 'On track', 'Steady.'],
-      ['ana', 'Ana L.', '4 mo', 13, 93, 'Monthly coaching', 'Yesterday', 180, true, 'ok', 'On track', 'Steady.'],
-    ].map(([id, name, since, score, kept, plan, last, pay, shape, bucket, status, why]) => ({ id, name, since, score, kept, plan, last, pay, shape, bucket, status, why }));
-    const filter = st.filter || 'all';
-    const COUNT = { all: 38, need: 4, watch: 5, fresh: 3, ok: 26 };
-    const filters = [['all', 'All'], ['need', 'Needs you'], ['watch', 'Watch'], ['fresh', 'New'], ['ok', 'On track']].map(([id, label]) => ({ label, count: String(COUNT[id]), on: id === filter ? 'true' : 'false', bd: id === filter ? T : R, ink: id === filter ? T : I, bg: id === filter ? 'var(--wash)' : 'transparent', pick: () => this.setState({ filter: id }) }));
-    const shown = ALL.filter((c) => filter === 'all' || c.bucket === filter);
-    const selId = shown.some((c) => c.id === st.sel) ? st.sel : shown[0].id;
-    const rows = shown.map((c) => ({
-      name: c.name, since: 'With you ' + c.since, plan: c.plan, last: c.last, pay: '$' + c.pay,
-      score: (c.score > 0 ? '+' : c.score < 0 ? '−' : '') + Math.abs(c.score), scoreTone: c.score > 0 ? T : c.score < 0 ? A : G,
-      kept: c.kept + '%', keptTone: c.kept >= 80 ? T : A,
-      from: c.shape ? 'Shape · 15%' : 'Your list · 0%',
-      status: c.status, tone: BUCKET[c.bucket][1],
-      on: c.id === selId ? 'true' : 'false', bg: c.id === selId ? 'var(--panel2)' : 'transparent',
-      pick: () => this.setState({ sel: c.id }),
-    }));
-    const s = shown.find((c) => c.id === selId);
-    const r = rng(seed(s.id + 'bars'));
-    const bars = [];
-    for (let i = 0; i < 12; i++) {
-      const drift = s.bucket === 'need' && i > 8 ? 0.35 : 1;
-      const v = Math.max(0.08, Math.min(1, (s.kept / 100) * (0.75 + r() * 0.4) * drift));
-      bars.push({ h: Math.round(v * 100) + '%', bg: i === 11 ? (s.kept >= 80 ? T : A) : 'var(--seat)' });
-    }
-    const seats = [];
-    for (let i = 0; i < 42; i++) seats.push({ bg: i < 38 ? 'var(--seat)' : T });
-    return {
-      filters, rows, seats,
-      hasMore: filter === 'all' || filter === 'ok',
-      sel: {
-        name: s.name, plan: s.plan, since: 'with you ' + s.since, status: s.status, tone: BUCKET[s.bucket][1], why: s.why,
-        stats: [['Kept', s.kept + '%'], ['A month', '$' + s.pay], ['Shape fee', s.shape ? '15%' : '0%']].map(([k, v]) => ({ k, v })),
-        bars, barsLabel: s.name + ' kept ' + s.kept + '% of sessions over the last six weeks',
-      },
-    };`,
-});
-
-// ───────────────────────── Coach: Business ─────────────────────────
-const BAR_ROW = (list, n) => `<sc-for list="{{${list}}}" as="b" hint-placeholder-count="${n}">
-<div style="display: flex; align-items: center; gap: 12px; padding: 10px 20px; border-top: 1px solid var(--rule)">
-<span style="flex: none; width: 168px">{{b.k}}</span>
-<span aria-hidden="true" style="flex: 1; height: 8px; border-radius: 4px; background: var(--rule); overflow: hidden"><span style="display: block; height: 100%; width: {{b.w}}; background: {{b.tone}}"></span></span>
-<span class="n" style="flex: none; width: 96px; text-align: right; font-size: 13px">{{b.v}}</span>
-</div>
-</sc-for>`;
-
-export const business = page({
-  title: 'Coach dashboard: Business',
-  css: WEB_CSS,
-  props: { $preview: { width: 1440, height: 1897 } },
-  root: `<div id="top" class="bd" style="${ROOT(1897)}">
-
-${coachHeader('business')}
-
-<main style="${PAGE}">
-
-${pTitle('Business', 'Revenue, payouts and your plan.')}
-
-${pSection('This month', 'What you keep, and when it lands', '', `<div class="p" style="display: flex; flex-wrap: wrap; overflow: hidden">
-<sc-for list="{{kpis}}" as="s" hint-placeholder-count="4">
-<div style="flex: 1 1 200px; padding: 16px 20px; margin-left: -1px; border-left: 1px solid var(--rule)">
-<div class="l">{{s.k}}</div>
-<div class="n" style="margin-top: 8px; font-size: 24px; font-weight: 600; color: {{s.tone}}">{{s.v}}</div>
-<div style="margin-top: 4px; font-size: 12.5px; color: var(--ink3)">{{s.sub}}</div>
-</div>
-</sc-for>
-</div>
-<div style="${P_COLS}; align-items: stretch">
-
-<div class="p" style="${P_WIDE}; box-sizing: border-box; padding: 20px">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px">
-<h3 class="h">What you keep a month</h3>
-<span class="l" style="margin-left: auto">12 months</span>
-</div>
-<svg viewBox="0 0 600 170" preserveAspectRatio="none" role="img" aria-label="What you keep a month, over the last 12 months, rising from $3,120 to $5,460" style="display: block; width: 100%; height: 210px; margin-top: 12px">
-<line x1="0" y1="32" x2="600" y2="32" style="stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke"></line>
-<line x1="0" y1="91" x2="600" y2="91" style="stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke"></line>
-<line x1="0" y1="150" x2="600" y2="150" style="stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke"></line>
-<polygon points="{{area}}" style="fill: var(--wash)"></polygon>
-<polyline points="{{line}}" style="fill: none; stroke: var(--teal); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke"></polyline>
-</svg>
-<div class="l" style="display: flex; justify-content: space-between; margin-top: 8px"><span>12 months ago</span><span>This month</span></div>
-</div>
-
-<div class="p" style="${P_SIDE}; overflow: hidden">
-<div style="padding: 20px">
-<h3 class="h">When do I get paid?</h3>
-<div style="display: flex; align-items: baseline; gap: 10px; margin-top: 12px">
-<span class="n" style="font-size: 28px; font-weight: 600; line-height: 1">$1,320</span>
-<span style="color: var(--ink2)">on Friday</span>
-</div>
-<div style="display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--ink2)"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: var(--teal)"></span>Payouts are active with Stripe</div>
-</div>
-<sc-for list="{{payouts}}" as="p" hint-placeholder-count="4">
-<div class="row" style="padding: 12px 20px"><span style="flex: 1; color: var(--ink2)">{{p.when}}</span><span class="n" style="font-size: 13px">{{p.v}}</span></div>
-</sc-for>
-</div>
-
-</div>`)}
-
-${pSection('Your plan', 'A year from now: pick a lever and see what it is worth', '', `<div style="${P_COLS}">
-
-<div class="p" style="${P_WIDE}; ${P_RING}; overflow: hidden">
-<div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 20px">
-<sc-for list="{{levers}}" as="v" hint-placeholder-count="3">
-<button class="c" onClick="{{v.pick}}" aria-pressed="{{v.on}}" style="flex: 1 1 200px; min-width: 0; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 68px; padding: 10px 14px; text-align: left; border-color: {{v.bd}}; background: {{v.bg}}">
-<span style="font-weight: 600; color: {{v.ink}}">{{v.label}}</span>
-<span class="n" style="font-size: 12.5px; color: var(--teal)">{{v.gain}}</span>
-</button>
-</sc-for>
-</div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 20px; border-top: 1px solid var(--rule)">
-<div style="flex: none">
-<div class="l">You would keep a month</div>
-<div class="n" style="margin-top: 8px; font-size: 36px; font-weight: 600; line-height: 1">{{planBig}}</div>
-</div>
-<p style="flex: 1 1 320px; margin: 0; line-height: 1.55; color: var(--ink2)">{{planText}}</p>
-</div>
-<div style="padding: 12px 20px; border-top: 1px solid var(--rule); font-size: 12.5px; color: var(--ink3)">{{planBest}}</div>
-</div>
-
-<div class="p" style="${P_SIDE}; overflow: hidden">
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 20px 20px 14px">
-<h3 class="h">Who might leave first</h3>
-<a href="Clients.dc.html" style="margin-left: auto; color: var(--teal)">Clients →</a>
-</div>
-<div class="row" style="padding: 12px 20px"><span style="flex: 1">Dana K.<span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--amber)">No session logged in 6 days</span></span><span class="n" style="font-size: 13px">$180</span></div>
-<div class="row" style="padding: 12px 20px"><span style="flex: 1">Riley P.<span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--amber)">Missed both sessions this week</span></span><span class="n" style="font-size: 13px">$180</span></div>
-<div style="display: flex; border-top: 1px solid var(--rule)">
-<div style="flex: 1; padding: 14px 20px"><div class="l">Clients stay</div><div class="n" style="margin-top: 5px; font-size: 18px; font-weight: 600">7 mo</div></div>
-<div style="flex: 1; padding: 14px 20px; border-left: 1px solid var(--rule)"><div class="l">Each is worth</div><div class="n" style="margin-top: 5px; font-size: 18px; font-weight: 600">$1,260</div></div>
-</div>
-</div>
-
-</div>`)}
-
-${pSection('Where clients come from', 'The Board this week, and all 38 so far', '<a href="Leaderboard.dc.html" style="color: var(--teal)">You are rank {{rank}} this week →</a>', `<div style="${P_COLS}">
-
-<div class="p" style="${P_HALF}; overflow: hidden">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding: 16px 20px">
-<h3 class="h">From the Board to a client</h3>
-<span class="l" style="margin-left: auto">This week</span>
-</div>
-${BAR_ROW('funnel', 4)}
-</div>
-
-<div class="p" style="${P_HALF}; overflow: hidden">
-<div style="padding: 16px 20px"><h3 class="h">Where your 38 clients came from</h3></div>
-${BAR_ROW('sources', 5)}
-</div>
-
-</div>`)}
-
-${pSection('The Shape fee', '15% on a client who signs up through Shape. Nothing on your own list.', '', `<div style="${P_COLS}">
-
-<div class="p" style="${P_WIDE}; overflow: hidden">
-<p style="margin: 0; padding: 20px; font-size: 15px; line-height: 1.5">Your clients paid $6,072 this month. Shape took $612 of it.</p>
-<div class="row" style="padding: 14px 20px"><span style="flex: 1">Found you on Shape<span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink3)">22 clients paid $4,080 · 15% fee</span></span><span class="n" style="font-size: 13px">−$612</span></div>
-<div class="row" style="padding: 14px 20px"><span style="flex: 1">Your own list<span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink3)">16 clients paid $1,992 · no fee</span></span><span class="n" style="font-size: 13px">$0</span></div>
-</div>
-
-<div class="p" style="${P_SIDE}; padding: 20px">
-<h3 class="h">Your link</h3>
-<div style="display: flex; align-items: center; gap: 8px; margin-top: 12px">
-<span class="n" style="flex: 1; min-width: 0; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; padding: 0 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel2); font-size: 13px">theshapecommunity.com/maya</span>
-<button class="c" onClick="{{copy}}" style="flex: none; min-height: 44px; color: {{copyTone}}">{{copyLabel}}</button>
-</div>
-<p style="margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink3)">A client who signs up through your link still counts as signing up through Shape.</p>
-</div>
-
-</div>`)}
-
-</main>
-
-<footer style="display: flex; flex-wrap: wrap; align-items: center; padding: 10px 20px; border-top: 1px solid var(--rule)">
-<span class="l" style="margin-left: auto">Example data · numbers and client names made up for the mockup</span>
-</footer>
-
-</div>`,
-  logic: `${LIB}
-    // Four, not six: the next payout and Shape's fee each have a panel of their own below.
-    const kpis = [
-      ['You keep this month', '$5,460', '▲ $380 on last month', T], ['Clients', '38', 'of 42 spots', I],
-      ['Renewing this week', '4', 'worth $720', I], ['Money at risk', '$360', '2 clients gone quiet', A],
-    ].map(([k, v, sub, tone]) => ({ k, v, sub, tone }));
-    const NET = [3120, 3340, 3390, 3610, 3870, 4020, 4230, 4410, 4690, 4880, 5080, 5460];
-    const lo = Math.min.apply(null, NET), hi = Math.max.apply(null, NET);
-    const line = NET.map((v, i) => (25 + i * 50) + ',' + Math.round(150 - ((v - lo) / (hi - lo)) * 118)).join(' ');
-    const LEVERS = {
-      fill: ['Fill your 4 open spots', 612, 'Four more clients at $180 a month, all from Shape, so 15% comes off: 4 × $180 × 0.85.'],
-      price: ['Raise your price $10', 347, '$10 more from all 38 clients is $380. The 15% on the 22 from Shape takes $33 of it.'],
-      spots: ['Open 8 more spots', 1224, 'Going from 42 spots to 50, once they fill: 8 × $180 × 0.85. At your pace that takes about five weeks.'],
-    };
-    const lever = st.lever || 'fill';
-    const best = Object.keys(LEVERS).sort((a, b) => LEVERS[b][1] - LEVERS[a][1])[0];
-    const levers = Object.keys(LEVERS).map((id) => ({ label: LEVERS[id][0], gain: '+$' + fmt(LEVERS[id][1]) + ' a month', on: id === lever ? 'true' : 'false', bd: id === lever ? T : R, ink: id === lever ? T : I, bg: id === lever ? 'var(--wash)' : 'transparent', pick: () => this.setState({ lever: id }) }));
-    const bar = (rows, top) => rows.map(([k, n, tone, unit]) => ({ k, v: fmt(n) + (unit || ''), w: Math.max(2, Math.round((Math.sqrt(n) / Math.sqrt(top)) * 100)) + '%', tone: tone || T }));
-    const copied = !!st.copied;
-    return {
-      kpis, line, area: line + ' 575,170 25,170', levers,
-      planBig: '$' + fmt(5460 + LEVERS[lever][1]),
-      planText: LEVERS[lever][2],
-      planBest: lever === best ? 'This is the lever that moves it most.' : 'The lever that moves it most is “' + LEVERS[best][0] + '”.',
-      funnel: bar([['Saw you on the Board', 1940, T], ['Opened your page', 212, T], ['Booked an intro', 9, T], ['Became a client', 3, T]], 1940),
-      sources: bar([['Your own list', 16, 'var(--ink3)', ' clients'], ['The Board', 9, T, ' clients'], ['All coaches and search', 7, T, ' clients'], ['Challenges', 4, T, ' clients'], ['The leaderboard', 2, T, ' clients']], 16),
-      rank: String(board('week', 'score', 'all').find((x) => x.c.id === 'maya').rank),
-      payouts: [['Last Friday', '$1,290'], ['Two Fridays ago', '$1,410'], ['Three Fridays ago', '$1,180'], ['Four Fridays ago', '$1,580']].map(([when, v]) => ({ when, v })),
-      copyLabel: copied ? '✓ Copied' : 'Copy', copyTone: copied ? T : I,
-      copy: () => this.setState({ copied: !copied }),
-    };`,
 });

@@ -15,7 +15,7 @@ export const webHeader = (active) => {
 <a href="Main.dc.html" style="${LOGO_STYLE}">
 ${LOGO}</a>
 <nav aria-label="Coaches" style="display: flex; flex-wrap: wrap">
-${item('board', 'Board', 'Main.dc.html')}
+${item('board', 'Find a coach', 'Main.dc.html')}
 ${item('coaches', 'All coaches', 'Coaches.dc.html')}
 ${item('leaderboard', 'Leaderboard', 'Leaderboard.dc.html')}
 ${item('challenges', 'Challenges', 'Challenges.dc.html')}
@@ -31,32 +31,32 @@ ${item('watchlist', 'Watchlist', 'Watchlist.dc.html')}
 </header>`;
 };
 
-// The coach's header: every tab the coach area has today, in today's order. Four are in the
-// preview; the rest stay as they are and are shown dimmed. `here` maps a tab to an anchor.
-export const coachHeader = (active, here = {}) => {
+// The coach's header. Four tabs are drawn; the rest of the coach area stays as it is today and
+// sits behind More. `here` maps a tab to an anchor; `wrap` centres the row over a page's column.
+export const coachHeader = (active, here = {}, wrap = '') => {
   const item = (id, label, href) => `<a class="k" href="${here[id] || href}"${id === active ? ON : ''}>${label}</a>`;
-  const asToday = (label) => `<span class="k" title="Stays as it is today, not in this preview" style="color: var(--ink3); opacity: .55">${label}</span>`;
-  return `<header style="${HEADER_STYLE}">
-<a href="Dashboard.dc.html" style="${LOGO_STYLE}">
+  const inner = `<a href="Dashboard.dc.html" style="${LOGO_STYLE}">
 ${LOGO}</a>
 <span class="l">Coach</span>
 <nav aria-label="Coach" style="display: flex; flex-wrap: wrap">
 ${item('today', 'Today', 'Dashboard.dc.html')}
-${asToday('Week')}
-${asToday('Schedule')}
 ${item('clients', 'Clients', 'Clients.dc.html')}
-${asToday('Programs')}
 ${item('business', 'Business', 'Business.dc.html')}
-${asToday('Playlists')}
-${asToday('Goal')}
-${asToday('Score')}
 ${item('page', 'My page', 'Customize.dc.html')}
-${asToday('Settings')}
+<span class="k" title="Week, Schedule, Programs, Playlists, Goal, Score and Settings stay as they are today. Not drawn in this preview" style="color: var(--ink3); opacity: .6">More</span>
 </nav>
 <div style="margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px">
 <a class="c" href="Profile.dc.html" style="min-height: 40px">See my page</a>
 <a class="c" href="Main.dc.html" style="min-height: 40px">Visitor view</a>
+</div>`;
+  return wrap
+    ? `<header style="border-bottom: 1px solid var(--rule)">
+<div style="${wrap}; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; padding-top: 6px; padding-bottom: 6px">
+${inner}
 </div>
+</header>`
+    : `<header style="${HEADER_STYLE}">
+${inner}
 </header>`;
 };
 
@@ -219,15 +219,7 @@ export const LIB = `
     const KIND = { live: ['Live session', T], launch: ['Program launch', A], challenge: ['Challenge starts', I] };
 `;
 
-// One artboard file. `root` is the markup inside <x-dc>, after <helmet>.
-// A page, as opposed to a terminal: a title, then named sections that read top to bottom.
-// Sections sit well apart; the panels inside one sit close. One panel a page takes the ring:
-// the thing to act on.
-export const P_COLS = 'display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px';
-export const P_WIDE = 'flex: 2 1 560px; min-width: 0';
-export const P_SIDE = 'flex: 1 1 320px; min-width: 0';
-export const P_HALF = 'flex: 1 1 440px; min-width: 0';
-export const P_RING = 'border-color: var(--teal); box-shadow: 0 0 0 4px var(--wash)';
+// A page's title and the line under it.
 export const pTitle = (h1, sub, right = '') => `<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px">
 <div style="flex: 1 1 320px; min-width: 0">
 <h1 style="margin: 0; font-size: 32px; font-weight: 600; line-height: 1.15">${h1}</h1>
@@ -235,15 +227,48 @@ export const pTitle = (h1, sub, right = '') => `<div style="display: flex; flex-
 </div>
 ${right}
 </div>`;
-export const pSection = (title, sub, right, body) => `<section style="display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; min-height: 44px; padding-bottom: 8px; border-bottom: 1px solid var(--rule)">
-<h2 style="margin: 0; font-size: 20px; font-weight: 600">${title}</h2>
-<span style="color: var(--ink3)">${sub}</span>
-${right ? `<span style="margin-left: auto">${right}</span>` : ''}
-</div>
+
+// The simpler look (owner, 2026-12-14: the phone became "a Strava for the gym", then "simplify
+// website so data matches"). A page is a short column of cards and lists, as on the phone:
+// plain sentence-case labels, at most three numbers together, no ticker, no chart wall. The
+// figures are the phone's own (app.mjs, app2.mjs, app3.mjs): change one there, change it here.
+export const CALM_CSS = `
+input{font:inherit;color:inherit}
+input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.p{border-radius:10px}
+.ring{border-color:var(--teal);box-shadow:0 0 0 4px var(--wash)}
+.rw{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;min-height:60px;padding:10px 20px;border:0;border-top:1px solid var(--rule);background:none;text-align:left}
+button.rw:hover,a.rw:hover{background:var(--panel2);color:inherit}
+.t2{display:block;font-size:12.5px;color:var(--ink3)}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.in{display:block;width:100%;box-sizing:border-box;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:6px;background:var(--panel2)}
+.in::placeholder{color:var(--ink3)}`;
+export const C_ROOT = (h, cls = '') => `class="bd${cls ? ' ' + cls : ''}" style="min-height: ${h}px; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: 'Saira', system-ui, sans-serif; font-size: 15px; display: flex; flex-direction: column"`;
+export const C_COLS = 'display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px';
+export const C_COL = 'flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px';
+export const C_SIDE = 'flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px';
+export const cIf = (value, body, on = false) => `<sc-if value="{{${value}}}" hint-placeholder-val="{{ ${on} }}">
+${body}
+</sc-if>`;
+export const cFor = (list, as, n, body) => `<sc-for list="{{${list}}}" as="${as}" hint-placeholder-count="${n}">
+${body}
+</sc-for>`;
+export const cStat = (k, v, size = 20) => `<div><div style="font-size: 12.5px; color: var(--ink3)">${k}</div><div style="margin-top: 2px; font-size: ${size}px; font-weight: 600">${v}</div></div>`;
+// Three numbers together, never more.
+export const cStats = (list, n = 3, size = 20) => `<div style="display: grid; grid-template-columns: repeat(${n}, minmax(0, 1fr)); gap: 12px">
+${cFor(list, 's', n, cStat('{{s.k}}', '{{s.v}}', size))}
+</div>`;
+export const cFace = (text, size = 40, tint = '') => `<span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: ${size}px; height: ${size}px; border-radius: 50%; background: var(--panel2); color: var(--ink); font-weight: 600; font-size: ${Math.round(size * 0.36)}px${tint ? '; ' + tint : ''}">${text}</span>`;
+export const C_TEAL = 'background: var(--wash); color: var(--teal)';
+// A card that is a list: its name, then rows.
+export const cList = (title, right, body) => `<section class="p" style="overflow: hidden">
+<div style="display: flex; align-items: baseline; gap: 12px; padding: 16px 20px 12px"><h2 style="margin: 0; font-size: 16px; font-weight: 600">${title}</h2>${right ? `<span class="t2" style="margin-left: auto">${right}</span>` : ''}</div>
 ${body}
 </section>`;
+export const cTwo = (a, b, clip = false) => `<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">${a}</span><span class="t2${clip ? ' ell' : ''}">${b}</span></span>`;
+export const C_GO = '<span aria-hidden="true" style="flex: none; color: var(--teal)">›</span>';
 
+// One artboard file. `root` is the markup inside <x-dc>, after <helmet>.
 export const page = ({ title, css, root, props, logic }) => `<!doctype html>
 <html lang="en">
 <head>

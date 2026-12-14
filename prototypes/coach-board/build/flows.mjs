@@ -51,15 +51,20 @@ const on = (v) => Object.keys(v.is).find((k) => v.is[k]);
   assert.equal(v.pf.resultsOn, false); assert.equal(v.pf.seatsOn, false); assert.ok(!v.pf.stats.some((s) => s.k === 'Clients')); assert.equal(v.pf.metrics.length, 1);
   v.back(); v = a.v(); assert.equal(on(v), 'mypage'); v.back(); v = a.v(); assert.equal(on(v), 'dash');
 }
-// Website: the ticket on the board.
+// Website: Find a coach. The best fit first and a short list by fit, the same as the phone's Coaches tab.
 {
   const a = load('Main'); let v = a.v();
-  assert.ok(v.tkOpen && v.toMaya && !v.toNadia && !v.hasOffer); assert.equal(v.fit, '94% fit for you');
-  assert.ok(v.rows.every((r) => r.prog)); assert.equal(v.tape.filter((e) => e.prog).length, 1);
-  v.tkNext(); v = a.v(); assert.ok(v.tkConfirm); v.tkConfirmGo(); v = a.v(); assert.ok(v.tkDone); assert.ok(v.slots.some((s) => s.note === 'Booked ✓'));
-  v.ticker.find((c) => c.sym === 'NADIA').pick(); v = a.v(); assert.ok(v.tkOpen && v.hasOffer && v.toNadia && !v.toMaya); assert.equal(v.stats[0].v, '$95'); assert.ok(v.rows.every((r) => !r.prog));
-  v.ticker.find((c) => c.sym === 'PRIYA').pick(); v = a.v(); v.tkNext(); v = a.v(); assert.equal(v.confirmCta, 'Join the list'); v.tkConfirmGo(); v = a.v(); assert.equal(v.doneTitle, 'You are number 6 on Priya’s list');
-  const q = load('Quiet').v(); assert.ok(!q.toMaya && q.toNadia && q.hasOffer);
+  assert.equal(v.f.name, 'Maya Okafor'); assert.equal(v.f.kick, 'Your best fit · 94% fit for you'); assert.ok(v.f.toMaya && !v.f.hasOffer);
+  assert.deepEqual(v.f.three.map((s) => s.v), ['$120', '9.9 / 10', '4 left']);
+  assert.deepEqual(v.short.map((c) => c.name), ['Leo Martins', 'Tomás Reyes', 'Diego Alvarez', 'Rae Lindqvist']);
+  assert.deepEqual(v.short.map((c) => c.fit), ['88%', '81%', '62%', '58%']); assert.equal(v.short[3].facts, '$140 a month · 2 spots left');
+  const ph = load('Phone').v(); assert.equal(ph.f.name, v.f.name); assert.deepEqual(ph.f.three, v.f.three);
+  assert.deepEqual(ph.short.map((c) => [c.name, c.role, c.facts, c.fit]), v.short.map((c) => [c.name, c.role, c.facts, c.fit]));
+  assert.equal(v.f.cta, 'Book free intro · Sat 9:00 am'); v.f.book(); v = a.v(); assert.equal(v.f.cta, '✓ Intro booked · Sat 9:00 am'); assert.equal(v.f.booked, 'true');
+  assert.equal(v.f.saveLabel, '★ Saved'); v.f.save(); v = a.v(); assert.equal(v.f.saveLabel, '☆ Save');
+  v.short[0].pick(); v = a.v(); assert.equal(v.f.name, 'Leo Martins'); assert.equal(v.f.kick, '88% fit for you'); assert.ok(!v.f.toMaya);
+  assert.equal(v.short[0].name, 'Maya Okafor'); assert.equal(v.f.cta, 'Book free intro · Mon 7:30 am');
+  assert.equal(load('Light').v().f.name, 'Maya Okafor');
 }
 {
   const p = load('Profile').v(); assert.equal(p.fitBig, '94%'); assert.ok(p.results.every((r) => r.prog)); assert.ok(!p.hasOffer);
@@ -139,95 +144,51 @@ console.log('flows ok');
   v.toggleConsent(); v = a.v(); v.submit(); v = a.v(); assert.equal(on(v), 'sent'); assert.equal(v.stages[0].mark, '✓'); assert.equal(v.stages[1].mark, '2');
   v.approve(); v = a.v(); assert.equal(on(v), 'ready'); assert.equal(v.readyTitle, 'Two things left before you list.'); assert.ok(v.todo[2].sub.includes('$250'));
   v.list(); v = a.v(); assert.equal(on(v), 'ready');
-  v.todo[0].go(); v = a.v(); assert.equal(v.readyTitle, 'One thing left before you list.'); v.todo[1].go(); v = a.v(); assert.equal(v.listLabel, 'Put my page on the Board');
+  v.todo[0].go(); v = a.v(); assert.equal(v.readyTitle, 'One thing left before you list.'); v.todo[1].go(); v = a.v(); assert.equal(v.listLabel, 'List my page');
   v.list(); v = a.v(); assert.equal(on(v), 'live'); assert.ok(v.liveText.includes('40 clients at $250')); assert.ok(v.stages.every((s) => s.mark === '✓'));
 }
-// Clients: the counts add up, a filter narrows the table, and the side panel follows the row picked.
+// Clients: the phone's list. A view narrows it, and the card beside it follows the row picked.
 {
   const a = load('Clients'); let v = a.v();
-  assert.equal(v.rows.length, 18); assert.equal(v.sel.name, 'Dana K.'); assert.equal(v.hasMore, true);
-  const n = (i) => Number(v.filters[i].count); assert.equal(n(1) + n(2) + n(3) + n(4), n(0)); assert.equal(n(0), 38);
-  assert.equal(v.rows.filter((r) => r.from.startsWith('Shape')).length + v.rows.filter((r) => r.from.startsWith('Your list')).length, 18);
-  v.filters[1].pick(); v = a.v(); assert.equal(v.rows.length, 4); assert.equal(v.hasMore, false);
-  v.rows[1].pick(); v = a.v(); assert.equal(v.sel.name, 'Jo R.'); assert.equal(v.sel.stats[2].v, '0%'); assert.equal(v.rows[1].on, 'true');
-  v.filters[3].pick(); v = a.v(); assert.equal(v.rows.length, 3); assert.equal(v.sel.name, 'Chris B.'); assert.equal(v.sel.bars.length, 12);
+  assert.deepEqual(v.views.map((s) => s.label), ['Needs you · 12', 'On track · 26', 'All · 38']); assert.equal(v.rows.length, 12); assert.equal(v.more, false);
+  assert.deepEqual(v.rows.filter((r) => r.hasHead).map((r) => r.head), ['Reach out today', 'This week', 'New clients']); assert.equal(v.cx.name, 'Dana K.');
+  const ph = load('AppClients').v(); assert.deepEqual(ph.cl.views.map((s) => s.label), v.views.map((s) => s.label)); assert.deepEqual(ph.cl.rows.map((r) => [r.name, r.why]), v.rows.map((r) => [r.name, r.why]));
+  v.rows[1].open(); v = a.v(); assert.equal(v.cx.name, 'Jo R.'); assert.equal(v.cx.stats[2].v, '0%'); assert.equal(v.rows[1].on, 'true'); assert.equal(v.cx.lines[3].v, 'Your own list · 0% fee');
+  v.views[1].pick(); v = a.v(); assert.equal(v.rows.length, 6); assert.equal(v.more, true); assert.equal(6 + 20, 26);
+  v.views[2].pick(); v = a.v(); assert.equal(v.rows.length, 18); assert.equal(12 + 26, 38);
 }
-// Business: the money adds up, and the plan follows the lever.
+// Business: the money adds up, and it is the phone's.
 {
-  const a = load('Business'); let v = a.v();
-  assert.equal(v.planBig, '$6,072'); assert.ok(v.planBest.includes('Open 8 more spots'));
-  v.levers[2].pick(); v = a.v(); assert.equal(v.planBig, '$6,684'); assert.equal(v.planBest, 'This is the lever that moves it most.');
-  assert.equal(v.payouts.reduce((s, p) => s + Number(p.v.replace(/[$,]/g, '')), 0), 5460);
-  assert.equal(v.sources.reduce((s, b) => s + parseInt(b.v, 10), 0), 38); assert.equal(v.rank, '5');
-  assert.equal(4080 - 612 + 1992, 5460); assert.equal(Math.round(4080 * 0.15), 612); assert.equal(Math.round(4 * 180 * 0.85), 612); assert.equal(380 - Math.round(22 * 10 * 0.15), 347); assert.equal(Math.round(8 * 180 * 0.85), 1224);
+  const v = load('Business').v(); const n = (s) => Number(s.replace('−', '-').replace(/[$,]/g, ''));
+  assert.equal(v.lines.reduce((s, x) => s + n(x.v), 0), 5460); assert.equal(Math.round(4080 * 0.15), 612); assert.equal(22 + 16, 38);
+  assert.equal(v.payouts.reduce((s, p) => s + n(p.v), 0), 5460);
+  const ph = load('AppBusiness').v(); assert.deepEqual(ph.bz.lines.map((x) => x.v), v.lines.map((x) => x.v)); assert.deepEqual(ph.bz.payouts.map((p) => p.v), v.payouts.map((p) => p.v));
 }
-// The member's pages: Jo's numbers agree across them, and each page's one ticket does what it says.
+// The member's pages are the phone's tabs on a wide screen: the same figures on both, and each page's one action works.
 {
-  const sum = (list) => list.reduce((x, y) => x + y, 0);
+  const ph = load('AppHome').v();
   const a = load('MyToday'); let v = a.v();
-  assert.equal(v.offer, '+16 pts'); assert.equal(v.banked, 'nothing banked yet'); assert.equal(v.openLine, '5 open · 3 done'); assert.equal(v.mealsLine, '2 of 4 meals'); assert.equal(v.kcalLine, '950 kcal left today');
-  assert.equal(v.ord.mealsAct, 'Log snack'); assert.equal(v.ord.mealsFill, '2 of 4'); assert.ok(v.ord.mealsSub.startsWith('4:30 pm · Banana and peanut butter toast')); assert.equal(v.line.split(' ').length, 12);
-  assert.deepEqual(v.filled.map((f) => f.name.split(' · ')[0]), ['Lunch', 'Breakfast', 'Morning check-in']); assert.equal(v.filled[2].undo, false);
-  const todayMeals = () => { const w = a.v(); return [...w.filled.filter((f) => f.undo && !f.name.startsWith('Water')).map((f) => f.name).reverse(), w.ord.mealsOpen ? 'Snack · ' + w.ord.mealsSub.split(' · ')[1] : null, 'Dinner · Salmon, potatoes and broccoli'].filter(Boolean); };
-  const planned = todayMeals();
-  v.logNext(); v = a.v(); assert.equal(v.kcalLine, '640 kcal left today'); assert.equal(v.ord.mealsAct, 'Log dinner'); assert.equal(v.offer, '+16 pts'); assert.equal(v.filled.length, 4);
-  v.logNext(); v = a.v(); assert.equal(v.kcalLine, 'Today’s meals are all filled'); assert.equal(v.ord.mealsOpen, false); assert.equal(v.offer, '+14 pts'); assert.equal(v.banked, '+2 banked so far'); assert.equal(v.openLine, '4 open · 5 done');
-  v.filled[0].tap(); v = a.v(); assert.equal(v.ord.mealsAct, 'Log dinner'); assert.equal(v.offer, '+16 pts'); v.filled[0].tap(); v = a.v(); assert.equal(v.ord.mealsAct, 'Log snack'); assert.equal(v.mealsLine, '2 of 4 meals');
-  assert.equal(v.ord.waterFill, '1.5 of 2.5 L'); v.add250(); v = a.v(); assert.equal(v.ord.waterFill, '1.75 of 2.5 L'); assert.equal(v.ord.waterW, '70%');
-  v.add250(); v = a.v(); v.add250(); v = a.v(); v.add250(); v = a.v(); assert.equal(v.ord.waterOpen, false); assert.equal(v.offer, '+13 pts'); assert.equal(v.filled[0].name, 'Water · 2.5 L'); assert.equal(v.openLine, '4 open · 4 done');
-  v.filled[0].tap(); v = a.v(); assert.equal(v.ord.waterOpen, true); assert.equal(v.ord.waterFill, '2.25 of 2.5 L'); assert.equal(v.offer, '+16 pts');
-
+  assert.equal(v.items.length, 4); assert.deepEqual(v.items.map((x) => [x.who, x.when, x.title, x.pr]), ph.fd.items.map((x) => [x.who, x.when, x.title, x.pr]));
+  assert.deepEqual(v.items.map((x) => [x.k1, x.v1, x.k2, x.v2, x.k3, x.v3]), ph.fd.items.map((x) => [].concat.apply([], x.stats.map((s) => [s.k, s.v]))));
+  assert.equal(v.items[0].boosts, '14 boosts'); v.items[0].boost(); v = a.v(); assert.equal(v.items[0].boosts, '15 boosts'); assert.equal(v.items[0].on, 'true');
+  v.lenses[1].pick(); v = a.v(); assert.equal(v.items.length, 1); assert.equal(v.items[0].who, 'Jo Rivera');
+  assert.equal(v.days.map((d) => d.dow).join(''), 'MTWTFSS'); assert.equal(v.days.filter((d) => d.bg !== 'transparent').length, 2);
+  const k = load('MyWorkouts').v();
+  assert.deepEqual(k.moves, ph.mt.moves); assert.deepEqual(k.lifts, ph.mt.lifts); assert.deepEqual(k.deck, ph.mt.deck); assert.deepEqual(k.lifts.map((l) => l.c), ['110 kg', '135 kg', '66 kg', '41 kg']);
   const n = load('MyNutrition'); let w = n.v();
-  assert.equal(w.kcalLine, '950 kcal left today'); assert.equal(w.mealsLine, '2 of 4 meals filled'); assert.equal(w.dayHead, 'Today · Friday, Dec 4'); assert.equal(w.notToday, false); assert.ok(w.meals.every((m) => m.canLog && !m.fixed));
-  assert.deepEqual(w.meals.map((m) => m.slot + ' · ' + m.title), planned);
-  assert.deepEqual(w.meals.map((m) => m.label), ['✓ Filled', '✓ Filled', 'Log', 'Log']);
-  assert.equal(w.days[4].dow, 'Today'); assert.equal(w.days[4].h, '56%'); assert.equal(w.days[0].h, '100%'); assert.equal(w.days[5].h, '0%'); assert.equal(w.meters.length, 4); assert.equal(w.meters[1].v, '82 of 140 g'); assert.equal(w.meters[0].v, '1,200 of 2,150');
-  assert.equal(w.tk.open, true); assert.equal(w.tk.kicker, 'Next up · 4:30 pm'); assert.equal(w.tk.title, 'Snack'); assert.equal(w.tk.opts.length, 3); assert.equal(w.tk.opts[0].on, 'true'); assert.equal(w.tk.after, 'Leaves 640 kcal for today'); assert.equal(w.tk.cta, 'Log snack');
-  w.tk.opts[1].pick(); w = n.v(); assert.equal(w.meals[2].title, 'Cottage cheese and pineapple'); assert.equal(w.meals[2].note, 'Swapped. Rae approved this one.'); assert.equal(w.tk.opts[1].on, 'true'); assert.equal(w.meters[0].v, '1,200 of 2,130');
-  w.tk.opts[0].pick(); w = n.v(); assert.equal(w.meals[2].title, 'Banana and peanut butter toast');
-  w.meals[0].swap(); w = n.v(); assert.equal(w.meals[0].title, 'Eggs on sourdough with spinach'); assert.equal(w.meters[0].v, '1,190 of 2,140');
-  w.meals[0].swap(); w = n.v(); w.meals[0].swap(); w = n.v(); assert.equal(w.meals[0].title, 'Greek yogurt, oats and berries'); assert.equal(w.meals[0].note, '');
-  w.tk.go(); w = n.v(); assert.equal(w.tk.kicker, 'Next up · 8:00 pm'); assert.equal(w.tk.title, 'Dinner'); assert.equal(w.kcalLine, '640 kcal left today'); w.tk.go(); w = n.v(); assert.equal(w.tk.done, true); assert.equal(w.tk.open, false); assert.equal(w.tk.title, 'All four meals are filled'); assert.equal(w.kcalLine, 'Today’s meals are all filled'); assert.equal(w.days[4].h, '100%');
-  w.tk.undo(); w = n.v(); assert.equal(w.tk.open, true); w.meals[2].log(); w = n.v(); assert.equal(w.tk.title, 'Snack');
-  w.days[5].pick(); w = n.v(); assert.equal(w.notToday, true); assert.equal(w.dayHead, 'Saturday, Dec 5'); assert.equal(w.tk.away, true); assert.equal(w.tk.open, false); assert.equal(w.tk.title, 'Sat is not open yet'); assert.ok(w.meals.every((m) => !m.canLog && m.fixed && m.st === 'Planned')); assert.ok(w.kcalLine.startsWith('Sat’s plan')); assert.equal(w.mealsLine, '0 of 4 meals filled');
-  w.days[1].pick(); w = n.v(); assert.equal(w.kcalLine, 'Tue was filled in full'); assert.ok(w.meals.every((m) => m.st === 'Filled')); assert.equal(w.meters[0].w, '100%'); assert.equal(w.tk.title, 'Tue is closed');
-  w.toToday(); w = n.v(); assert.equal(w.notToday, false);
+  assert.equal(w.big, '2 of 4 meals'); assert.equal(w.left, '950'); assert.equal(w.big, ph.me2.big); assert.equal(w.left, ph.me2.left);
+  assert.deepEqual(w.menu.map((m) => [m.slot, m.time, m.what]), ph.me2.menu.map((m) => [m.slot, m.time, m.what]));
+  w.menu.find((m) => m.next).log(); w = n.v(); assert.equal(w.big, '3 of 4 meals'); assert.equal(w.left, '640'); assert.equal(w.w, '75%'); assert.ok(!w.menu.some((m) => m.next));
+  const m = load('Me').v();
+  assert.deepEqual(m.week, ph.mm.week); assert.deepEqual(m.week.map((s) => s.v), ['2 of 4', '1 h 56', '11,300 kg']); assert.deepEqual(m.bars, ph.mm.bars); assert.deepEqual(m.recent, ph.mm.recent);
+  assert.equal(5840 + 5460, 11300);
 
-  const k = load('MyWorkouts'); let x = k.v();
-  assert.equal(x.moves.length, 5); assert.equal(x.moves[0].load, '85 kg'); assert.equal(x.moves[0].d, '▼ 5 kg · your knee'); assert.equal(x.bars.length, 12); assert.equal(x.bars[11].h, '50%');
-  assert.equal(x.w5.open, true); assert.equal(x.w4.open, false); assert.equal(x.w5.days.filter((d) => d.status === 'Done').length, 2); assert.equal(x.w5.tally, '2 of 4');
-  assert.equal(sum([4, 3, 4, 4, 4, 4, 4, 4, 4, 3, 4].slice(-6)), 23); assert.equal(Math.round((23 / 24) * 100), 96); assert.equal(12 + 4 + 2, 18);
-  x.w4.toggle(); x = k.v(); assert.equal(x.w4.open, true); assert.equal(x.w5.open, false); x.w4.toggle(); x = k.v(); assert.equal(x.w4.open, false); assert.equal(x.w5.open, false);
-
-  const p = load('MyProgress'); let y = p.v();
-  assert.equal(y.markets.length, 8); assert.equal(y.name, 'Back squat'); assert.equal(y.big, '110 kg'); assert.equal(y.dText, '▲ 9 kg in 90 days'); assert.equal(y.note, 'It was 101 kg 90 days ago.'); assert.ok(y.winLabel.endsWith('90 days.'));
-  assert.equal(y.line.split(' ').length, 12); assert.equal(y.open, true); assert.equal(y.sent, false); assert.ok(y.ciSub.startsWith('Due today')); assert.equal(Math.round(100 * (1 + 3 / 30)), 110); assert.equal(Math.round(122.5 * 1.1), 135); assert.equal(Math.round(60 * 1.1), 66); assert.equal(Math.round(37.5 * 1.1), 41);
-  assert.equal(y.markets[0].v, '110 kg'); assert.equal(y.markets[1].v, '135 kg'); assert.equal(y.markets[5].d, '▼ 3 bpm'); assert.equal(y.markets[5].tone, y.markets[0].tone); assert.equal(y.markets[4].d, '▲ 0.3 h'); assert.equal(y.markets[6].v, '134 g'); assert.equal(y.markets[6].d, '▲ 13 g');
-  y.markets[7].pick(); y = p.v(); assert.equal(y.big, '68.2 kg'); assert.ok(y.note.startsWith('No verdict')); assert.equal(y.dText, '−0.4 kg in 90 days'); assert.notEqual(y.dTone, y.markets[0].tone); assert.equal(y.markets[7].on, 'true');
-  y.wins[2].pick(); y = p.v(); assert.equal(y.fromLabel, 'Nine months ago'); assert.equal(y.dText, '−0.7 kg in nine months'); y.wins[0].pick(); y = p.v(); assert.equal(y.line.split(' ').length, 5);
-  y.ratings[2].up(); y = p.v(); assert.equal(y.ratings[2].v, '7'); for (let i = 0; i < 12; i++) { y.ratings[2].down(); y = p.v(); } assert.equal(y.ratings[2].v, '1'); assert.equal(y.ratings.length, 6);
-  y.send(); y = p.v(); assert.equal(y.sent, true); assert.equal(y.open, false); assert.equal(y.ciSub, 'Sent today');
-
-  const t = load('MyTeam'); let z = t.v();
-  assert.equal(z.maya.stats.length, 3); assert.equal(z.maya.stats[0].v, '$180/mo'); assert.equal(z.rae.stats[0].v, '$140/mo'); assert.equal(z.maya.stats[2].v, '~2 h'); assert.equal(z.maya.rank, '5'); assert.equal(z.rae.rank, '6'); assert.equal(z.maya.score, '2,480'); assert.equal(z.rae.score, '3,120');
-  assert.equal(z.whos[0].on, 'true'); assert.equal(z.slots.length, 5); assert.equal(z.bk.title, 'A call with Maya'); assert.equal(z.bk.cta, 'Pick a time'); assert.equal(z.bk.asked, false); assert.equal(z.bk.note, 'Maya confirms it, usually within 2 h.');
-  z.bk.go(); z = t.v(); assert.equal(z.bk.asked, false);
-  const slot = z.slots[1].t; z.slots[1].pick(); z = t.v(); assert.equal(z.bk.cta, 'Request ' + slot); assert.equal(z.slots[1].on, 'true'); assert.equal(z.slots[1].note, '20 min');
-  z.bk.go(); z = t.v(); assert.equal(z.bk.asked, true); assert.equal(z.bk.cta, '✓ Asked for ' + slot); assert.equal(z.slots[1].note, 'Asked ✓'); assert.ok(z.bk.note.startsWith('Asked. Maya confirms it'));
-  z.rae.book(); z = t.v(); assert.equal(z.whos[1].on, 'true'); assert.equal(z.bk.title, 'A call with Rae'); assert.equal(z.bk.asked, false); assert.equal(z.bk.cta, 'Pick a time'); assert.equal(z.rae.on, 'true');
-  z.whos[0].pick(); z = t.v(); assert.equal(z.bk.asked, true);
-
-  const c = load('MyScore'); let q = c.v();
-  assert.equal(q.week.length, 4); assert.equal(sum(q.week.map((e) => Number(e.v))), 31); assert.deepEqual(q.week.map((e) => e.v), ['+16', '+6', '+6', '+3']); assert.equal(q.week[3].sub, 'back squat, 100 kg × 3'); assert.equal(q.chartGain, '▲ 355 in twelve weeks');
-  assert.equal(Math.round(((2340 - 2000) / 3000) * 100), 11); assert.equal(5000 - 2340, 2660);
-  assert.equal(q.standing[0].name, 'Jo R. · you'); assert.equal(q.standing[0].v, '+31'); assert.equal(q.standing[0].mv, '▲ 2'); assert.equal(q.standing[1].mv, '▼ 1'); assert.equal(q.standing[4].mv, '—');
-  q.scopes[2].pick(); q = c.v(); assert.equal(q.standing[4].rank, '212'); assert.equal(q.standing[3].v, ''); assert.equal(q.standing[3].mv, '');
-  q.wins[2].pick(); q = c.v(); assert.equal(q.chartGain, '▲ 2,340 since March'); q.wins[0].pick(); q = c.v(); assert.equal(q.line.split(' ').length, 5); assert.equal(q.vol.length, 5);
-  assert.equal(q.stake.v, '25 pts'); assert.equal(q.stake.line, 'Keep it and earn 25 · miss it and lose 25'); q.stake.up(); q = c.v(); assert.equal(q.acceptLabel, 'Accept with 30 pts on it'); q.accept(); q = c.v(); assert.equal(q.acceptLabel, '✓ Accepted with 30 pts on it');
-  q.stake.down(); q = c.v(); assert.equal(q.acceptLabel, 'Accept with 25 pts on it'); for (let i = 0; i < 9; i++) { q.stake.down(); q = c.v(); } assert.equal(q.stake.v, '5 pts'); for (let i = 0; i < 12; i++) { q.stake.up(); q = c.v(); } assert.equal(q.stake.v, '50 pts');
-
-  // The coach's side says the same about Jo.
-  const d = load('Dashboard').v(); const jo = d.clients.find((r) => r.name === 'Jo R.'); assert.equal(jo.week, '2 of 4'); assert.equal(jo.streak, '3 wk');
+  // The coach's Today is the phone's too, and says the same about Jo.
+  const d = load('Dashboard'); let x = d.v(); const pd = load('AppDash').v();
+  assert.deepEqual(x.three, pd.dn.three); assert.deepEqual(x.three.map((s) => s.v), ['38 of 42', '3', '6']);
+  assert.deepEqual(x.todo.map((t) => [t.t, t.s]), pd.ds.todo.map((t) => [t.t, t.s])); assert.deepEqual(x.needs.map((r) => [r.name, r.why]), pd.dn.needs.map((r) => [r.name, r.why]));
+  assert.deepEqual(x.feed.map((r) => [r.who, r.what]), pd.dn.feed.map((r) => [r.who, r.what])); assert.ok(x.feed[0].what.includes('100 kg × 3'));
+  x.feed[0].boost(); x = d.v(); assert.equal(x.feed[0].heart, '♥');
 }
 console.log('member pages ok');
 console.log('flow pages ok');

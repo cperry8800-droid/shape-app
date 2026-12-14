@@ -1,7 +1,8 @@
 # Coach Board preview: the build files
 
-Throwaway. These scripts write the click-through preview of the Coach Board idea (the coaches
-area restyled as a trading-style board). The preview is a Claude artifact, not product code:
+Throwaway. These scripts write the click-through preview that began as the Coach Board idea (the
+coaches area restyled as a trading-style board) and is now the simpler look the owner asked for
+on 2026-12-14, "a Strava for the gym". The preview is a Claude artifact, not product code:
 nothing here ships, and nothing in `public/`, `src/` or `mobile-app/` reads it. The design is
 not approved yet; no product code is written until the owner approves a design doc.
 
@@ -10,14 +11,15 @@ not approved yet; no product code is written until the owner approves a design d
 
 ## Layout
 
-- `orig/` the first six screens as first drawn. `build/patch.mjs` rewrites them, each replacement
-  required to match exactly once.
+- `orig/` the first six screens as first drawn. `build/patch.mjs` rewrites four of them (All
+  coaches, the two profiles, Make it yours), each replacement required to match exactly once.
+  The Board and the coach dashboard are no longer built from `orig/`: `web5.mjs` draws them.
 - `build/lib.mjs` shared pieces: the two website headers, the styles, the example coaches and
   their helpers (`LIB`, pasted into each screen's logic), and `page()`.
 - `build/web.mjs`, `web2.mjs`, `web3.mjs` the website screens written from scratch.
-- `build/web4.mjs` the member's own pages (Today, Workouts, Nutrition, Progress, Team, Score), for
-  the example member Jo, who is "Jo R." on Maya's Clients page and dashboard: her numbers agree
-  across both sides.
+- `build/web4.mjs` the member's own pages (Home, Train, Eat, Me: the phone's tabs on a wide
+  screen), for the example member Jo, who is "Jo R." on Maya's Clients page and Today.
+- `build/web5.mjs` Find a coach (`Main`, and `Light`), and the coach's Today, Clients and Business.
 - `build/app2.mjs` the phone's ways in (first open, create account, the first questions, sign in,
   apply to coach, review, getting listed) and the coach's Clients and Business; `app.mjs` pastes
   its markup and logic in.
@@ -37,7 +39,7 @@ not approved yet; no product code is written until the owner approves a design d
 ## Run
 
 ```bash
-cd prototypes/coach-board/build && node build.mjs && node check.mjs Main Light Quiet Coaches Profile ProfileNew Dashboard Customize Compare Calendar Program Leaderboard Challenges Watchlist Earn Flow Join Apply Login Clients Business MyToday MyWorkouts MyNutrition MyProgress MyTeam MyScore Phone AppProfile AppCompare AppCalendar AppLeaderboard AppChallenges AppDash AppMyPage AppWelcome AppJoin AppQuestions AppLogin AppCoachDoor AppApply AppReview AppReady AppClients AppBusiness AppHome AppTrain AppEat AppMe AppChat AppThread && node flows.mjs && node canvas.mjs
+cd prototypes/coach-board/build && node build.mjs && node check.mjs Main Light Coaches Profile ProfileNew Dashboard Customize Compare Calendar Program Leaderboard Challenges Watchlist Earn Flow Join Apply Login Clients Business MyToday MyWorkouts MyNutrition Me Phone AppProfile AppCompare AppCalendar AppLeaderboard AppChallenges AppDash AppMyPage AppWelcome AppJoin AppQuestions AppLogin AppCoachDoor AppApply AppReview AppReady AppClients AppBusiness AppHome AppTrain AppEat AppMe AppChat AppThread && node flows.mjs && node canvas.mjs
 ```
 
 Every artboard must print `ok`, and `flows.mjs` must end with `coach side ok`. A new artboard
@@ -60,13 +62,15 @@ to another artboard is a plain `<a href="Name.dc.html">`.
 - Each page's height in its markup, its `$preview` and its canvas frame is the height
   `still.mjs` measures, so nothing is cut off. Run it with `NATURAL=1` to measure a page without its
   own min-height, and measure the tallest state a page can reach.
-- Member pages and the coach's Today, Clients and Business keep the trading look but are set out
-  as pages, not terminals (the owner's calls, 2026-12-04: "a lot going on", then "section them off
-  a little better, not just have each page look like an exchange"). Each has a title, then named
-  sections that read top to bottom (`pTitle`, `pSection` in `lib.mjs`): sections sit 44px apart,
-  the panels inside one 16px. One panel a page takes the teal ring: the thing to act on. A number
-  is shown once on a page; what another page owns is a link. A list beside a chart is kept for
-  where the page is about numbers (Progress, Score, the Board, a coach's profile). ▲ is teal when a
-  number moved for the person, ▼ coral when it moved against them. Two things hold whatever the
-  skin (the builder's call; the owner can overrule it): body weight gets no colour and no verdict,
-  and food is only "filled" and "left", never over or under.
+- The website follows the phone (the owner, 2026-12-14: the phone became "a Strava for the gym",
+  then "simplify website so data matches"). The member's pages, Find a coach, and the coach's
+  Today, Clients and Business are each the phone's screen set out for a wide screen: a short
+  column of cards and lists, plain sentence-case labels, at most three numbers together, no ticker
+  and no chart wall (`CALM_CSS` and the `c*` helpers in `lib.mjs`). One card a page may take the
+  teal ring: the thing to do next. Their figures are the phone's own, and `flows.mjs` compares the
+  two: change a figure in `app*.mjs` and change it in `web4.mjs` or `web5.mjs`.
+- The other website pages (All coaches, a coach's profile, Compare, Calendar, Program, Leaderboard,
+  Challenges, Watchlist, Earn) still carry the trading look. They follow once the phone's versions
+  are simplified, the phone first (the owner: "need to focus on simplifying app first").
+- Two things hold whatever the look (the builder's call; the owner can overrule it): body weight
+  gets no colour and no verdict, and food is only "done" and "left", never over or under.
