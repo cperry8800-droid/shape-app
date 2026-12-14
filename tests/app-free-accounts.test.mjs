@@ -237,7 +237,7 @@ test('Home: a past-due account gets one row with Update your card, put away for 
   assert.equal(gate.bsPastDueNoticeShown({ pastDue: true, uid: 'u1', day: '2026-11-11', stamp: 'u1:2026-11-10' }), true);
   // Home draws it as a row under the score line (Home adds no plates).
   const home = CLIENT.slice(CLIENT.indexOf('function BSClientHome('), CLIENT.indexOf('<BSHomeDeck radio='));
-  assert.match(home, /<BSHomeScoreQuote [^\n]*\/>\n[\s\S]{0,300}<BSPastDueNotice \/>/);
+  assert.match(home, /<BSNoraHint t=\{t\} \/>\n[\s\S]{0,300}<BSPastDueNotice \/>/);
 });
 
 test('Settings: the plan card reads Free account and Join, or Payment didn’t go through and Update your card; Account reads Free / Member / Past due', () => {

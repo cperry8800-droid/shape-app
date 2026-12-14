@@ -571,8 +571,9 @@ test('the app station sits on Home for a signed-in member, after the check-ins, 
   // the check-ins, is under it too, and above the shortcuts.
   assert.ok(home.indexOf('<BSHomeTeam tour="hero-home"') > 0, 'Today\'s plan is gone from Home');
   assert.ok(home.indexOf('<BSMemberSetupStation') > home.indexOf('<BSHomeTeam tour="hero-home"'), 'under Today\'s plan');
-  assert.ok(home.indexOf('<BSHomeShortcutList') > 0, 'the shortcuts are gone from Home');
-  assert.ok(home.indexOf('<BSMemberSetupStation') < home.indexOf('<BSHomeShortcutList'), 'above the shortcuts');
+  // Home is the feed (owner, 2026-12-14): the station is the last of Home's own, above the Wall.
+  assert.ok(home.indexOf('</BSClientFeed>') > 0, 'Home is no longer the feed\'s page');
+  assert.ok(home.indexOf('<BSMemberSetupStation') < home.indexOf('</BSHomeType>') && home.indexOf('</BSHomeType>') < home.indexOf('</BSClientFeed>'), 'above the feed');
   const backend = read('mobile-app/src/services/shapeBackend.js');
   assert.match(backend, /fetch\(`\$\{apiBaseUrl \|\| ''\}\/api\/client\/onboarding`, \{ credentials: 'same-origin', headers: sessionsAuthHeaders\(\) \}\)/, 'Bearer in the installed app');
   assert.match(backend, /window\.ShapeMemberSetup = \{ get: getMemberSetup, setWeekOne: setMemberWeekOne \};/);

@@ -153,11 +153,13 @@ test('on every paper the app offers, all of the line holds 4.5:1', () => {
   }
 });
 
-test('member Home and coach Today draw it under the masthead, where the ticker was', () => {
+// Owner, 2026-12-14: the member's Home is the feed and draws no score line; the coach's Today keeps it.
+test('coach Today draws it under the masthead, where the ticker was, and the member Home no longer does', () => {
   const CLIENT = stripComments(readFileSync(join(ROOT, 'mobile-app/src/broadsheet/iosAppBroadsheetClient.jsx'), 'utf8'));
   const PROS = stripComments(readFileSync(join(ROOT, 'mobile-app/src/broadsheet/iosAppBroadsheetPros.jsx'), 'utf8'));
   const CHROME = readFileSync(join(ROOT, 'mobile-app/src/broadsheet/iosAppBroadsheet.jsx'), 'utf8');
-  assert.match(CLIENT, /<BSHomeScoreQuote score=\{homeScore\} tiers=\{SHAPE_SCORE_TIERS\} signedIn=\{bsHomeSignedIn\} onOpen=\{\(\) => goScore && goScore\(\)\} locale=\{bsCkLocale\(\)\} \/>/);
+  assert.doesNotMatch(CLIENT, /<BSHomeScoreQuote /, 'the score line is back on the member Home');
+  assert.match(CLIENT, /\{ key: 'score', label: 'Shape Score', onOpen: \(\) => goScore\?\.\(\) \},/, 'Home keeps a door to Shape Score');
   assert.match(PROS, /const coachScore = _bsUseLiveScore\(SHAPE_SCORE_PROFILES && SHAPE_SCORE_PROFILES\[role\]\);/);
   assert.match(PROS, /<BSHomeScoreQuote score=\{coachScore\} tiers=\{SHAPE_SCORE_TIERS_COACH\} signedIn=\{coachSignedIn\} onOpen=\{\(\) => onOpenScore\(\)\} locale=\{loc\} \/>/);
   // The coach ladder reaches the coach module through window, read when the module loads (after the client).

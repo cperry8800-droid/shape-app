@@ -94,6 +94,7 @@ import { BSCheckinCard, BSMorningPanel, bsCiLeadReason, bsCiIso, bsCiShift, BS_C
 import { BSWaterLine, bsWaterLineFocus } from './BSWaterLine.jsx';
 import { BSHomeHabitsRow, BSHomeShortcutList, BSHomeMoveRow } from './BSHomeSections.jsx';
 import { BSHomeDeck, BSHomeClimb, BSHomeWeekBars } from './BSHomeDeck.jsx';
+import { BSHomeWeekDots, BSHomeDoors } from './BSHomeWeekDots.jsx';
 import { BSHomeScoreQuote, bsQuoteInk } from './BSHomeScoreQuote.jsx';
 import { BSHomeTeam } from './BSHomeTeam.jsx';
 import { useBSHomeType, BSHomeType, BSHomeInvite, bsHomeCoachName } from './BSHomeCare.jsx';
@@ -4093,12 +4094,15 @@ function BSClientHome({ onProfile, sheet, goCalendar, goRadio, goTrain, goEat = 
   };
 
   // ── ANTI-ACCRETION CONTRACT ────────────────────────────────────────────
-  // Home's plates are the approved Home's (owner, 2026-11-17): This week, the goal, the invitation for a
-  // member with one coach, Today's plan, and the morning's. Do not add another. If it can't be a row, it
-  // lives on a tab and gets at most a row-door.
+  // Home is the feed (owner, 2026-12-14: "simplify shape home page more ... need a strava for the gym"):
+  // Today's plan, the week as a row of dots, the morning's panel, then the Wall. The score line, Shape
+  // Radio's box, the goal plate, the invitation, the shortcuts and the widgets left Home (a new member's
+  // first-30-days board stays, above the feed); each is still one tap away (Score, Goals, Progress and Habits under Settings → More, the
+  // grocery list on Eat, coaches on Coaches). Do not add a plate. If it can't be a row, it lives on a tab.
   // ────────────────────────────────────────────────────────────────────────
+  // The Wall follows Home's own top on the feed's page (BSClientFeed `embedded`).
   return (
-    <BSPage>
+    <BSClientFeed embedded onProfile={onProfile} role={tweaks.role || 'client'}>
       <BSMasthead
         layout="flag"
         // The Shape wordmark (shape-wordmark.svg, 7.5:1, cropped close; owner 2026-11-08), unchanged: the
@@ -4110,11 +4114,6 @@ function BSClientHome({ onProfile, sheet, goCalendar, goRadio, goTrain, goEat = 
       />
       {/* Once per device: a note under the ✦ saying it opens Nora (BSNoraHint.jsx). */}
       <BSNoraHint t={t} />
-
-      {/* THE SCORE LINE (owner, 2026-11-09: the ticker gave way to the Shape Score, as one slim line with no
-          box, "B1", so Shape Radio is the only box up top; BSHomeScoreQuote.jsx). Signed in, only the
-          member's own score once read. It opens the Score page. */}
-      <BSHomeScoreQuote score={homeScore} tiers={SHAPE_SCORE_TIERS} signedIn={bsHomeSignedIn} onOpen={() => goScore && goScore()} locale={bsCkLocale()} />
       {/* A membership whose renewal failed (owner, 2026-11-10): one row, put away for the day by its ×,
           with Update your card (the Stripe billing portal). A row, not a plate: Home adds no plates. */}
       <BSPastDueNotice />
@@ -4123,46 +4122,12 @@ function BSClientHome({ onProfile, sheet, goCalendar, goRadio, goTrain, goEat = 
 
       {/* Below the top bars, Home is set in its own type (BSHomeCare.jsx's BSHomeType: Saira, its weights as
           written). The pages Home opens keep their own type: they return above, and the steps history sits
-          outside. */}
+          outside. The feed under it keeps the Wall's own. */}
       <BSHomeType t={t}>
-      {/* ── THE TOP (owner, 2026-11-17, the approved Home): Shape Radio's box, then This week on its own
-          plate ("keep the week calendar towards the top"; a day picked there moves Today's plan below), then
-          the goal plate (BSHomeDeck.jsx): every figure the climb showed ("keep this"), titled by who the
-          member has hired, with their coaches at its foot. */}
-      <BSHomeDeck radio={<BSNowPlaying onOpen={goRadio} />}>
-        <BSHomeWeekBars
-          sessionsPlanned={bsHomeSessionsPlanned(livePlan)} plannedDays={bsHomeSessionsPlannedDays(livePlan)} planRead={planRead}
-          proteinTarget={ticker && typeof ticker.protein_target === 'number' ? ticker.protein_target : null}
-          stepGoal={stepsToday.goal} checkinsOn={checkinPrefOn}
-          onDay={(date) => goCalendar(date)} onMonth={() => goCalendar()}
-          // Steps under the strip is the Shape Steps page's door again (owner, 2026-11-04: "yes put it back
-          // on this week steps"), as Week so far's tile was: the page once steps have synced, else Integrations.
-          // Until the steps read answers, the page (it reads them itself): a member whose steps sync is never
-          // sent to Integrations by a tap in the first second (Codex P2 on #2601).
-          onSteps={() => {
-            if (stepsToday.hasData || !stepsToday.known) { setStepsHistory(true); return; }
-            try { window.dispatchEvent(new CustomEvent('shape:openIntegrations')); } catch (e) {}
-          }}
-              coaches={teamCoaches} picked={pickedDay} onPick={setPickedDay} />
-        <BSHomeClimb tour="hero-goal" demo={bsHomeSignedIn ? null : BS_GOALS_DEFAULT} docKg={bsGoalDocKg} isWeightGoal={bsPrimaryGoalIsWeight}
-          goalWords={(id) => bsPrimaryGoalLabel(id, tr)} onOpen={() => setGoalsPage(true)}
-          // The coaches on the goal: each opens their own page, and the open seat (one coach) the coaches
-          // of the other discipline.
-          coaches={teamCoaches} onCoach={openCoach} onSeat={(role) => goMarket?.(role)} />
-      </BSHomeDeck>
-
-      {/* ── THE INVITATION (owner, 2026-11-17: "i like this"), for a member with exactly one coach: what
-          adding a coach of the other discipline brings, and the way to them. It names no partner and
-          promises no joint review: a coach cannot yet name one (BSHomeCare.jsx's BSHomeInvite, which will
-          name the partner once coach pairing ships). "Not now" puts it away for a fortnight. */}
-      <BSHomeInvite coaches={teamCoaches} onFind={(role) => goMarket?.(role)} />
-
-      {/* ── TODAY'S PLAN (owner, 2026-11-17, the approved Home): one plate, a row a half, the trainer's
-          session for the picked day and the nutritionist's side, the food left and the next meal. It is
-          Team's two coach cards (owner, 2026-11-03: "so you dont have them twice") in rows: the session's
-          square, Log, each coach's Message and note are all still here (BSHomeTeam.jsx); with no coach it
-          reads Today, with Find a coach. Your crew is not on Home (owner, 2026-11-03: "dont need to see
-          them twice on home"; they are on the Wall). The hero-home tour anchor rides it. */}
+      {/* ── UP NEXT: Today's plan, first (owner, 2026-12-14). One plate, a row a half, the trainer's session
+          and the nutritionist's side, the food left and the next meal, each coach's Message and note, the
+          weekly check-in's line and the next booked session (BSHomeTeam.jsx); with no coach it reads Today,
+          with Find a coach. The hero-home tour anchor rides it. */}
       {(() => {
         const nextMeal = (() => {
           const open = selMeals.filter((m) => !mealLogged[m.id]).slice().sort((x, y) => mealMinutes(x) - mealMinutes(y));
@@ -4213,15 +4178,28 @@ function BSClientHome({ onProfile, sheet, goCalendar, goRadio, goTrain, goEat = 
         );
       })()}
 
-      {/* ── CHECK-INS — one plate under Today's plan, as the approved Home orders them (owner, 2026-11-17;
-          it sat above Team from 2026-11-03). One morning panel (owner, 2026-10-22, Option A): the check-in
-          card over water, then the day's habits (owner, 2026-11-03: "add daily habits in here instead of at
-          bottom"; 2026-11-17: "keep habits"). Water shows all day and whatever the Check-ins setting (owner,
-          2026-10-19), so with Check-ins off the panel holds water and the habits. */}
+      {/* ── THE WEEK, A DOT A DAY (BSHomeWeekDots.jsx): training this week and its count; a tap opens the
+          calendar, where the five bars a day are. */}
+      <BSHomeWeekDots
+        sessionsPlanned={bsHomeSessionsPlanned(livePlan)} plannedDays={bsHomeSessionsPlannedDays(livePlan)} planRead={planRead}
+        proteinTarget={ticker && typeof ticker.protein_target === 'number' ? ticker.protein_target : null}
+        stepGoal={stepsToday.goal} onOpen={() => goCalendar()} />
+      {/* The doors of what left Home, on one line (BSHomeWeekDots.jsx's BSHomeDoors). Steps opens the Shape
+          Steps page once steps have synced, else Integrations, as This week's line did (Codex P2 on #2601). */}
+      <BSHomeDoors doors={[
+        { key: 'progress', tour: 'hero-progress', label: tr('home:door.progress', { defaultValue: 'Progress' }), onOpen: () => setHomeProgressPage(true) },
+        { key: 'score', label: 'Shape Score', onOpen: () => goScore?.() },
+        { key: 'goal', tour: 'hero-goal', label: tr('home:door.goal', { defaultValue: 'Goal' }), onOpen: () => setGoalsPage(true) },
+        { key: 'steps', label: tr('home:week.gridSteps', { defaultValue: 'Steps' }), onOpen: () => {
+          if (stepsToday.hasData || !stepsToday.known) { setStepsHistory(true); return; }
+          try { window.dispatchEvent(new CustomEvent('shape:openIntegrations')); } catch (e) {}
+        } },
+      ]} />
+
+      {/* ── THE MORNING'S: one plate, the check-in's line over water and the day's habits (owner,
+          2026-10-22, Option A; 2026-11-17: "keep habits"). Water shows all day and whatever the Check-ins
+          setting (owner, 2026-10-19). Your move leads it only when the engine flags one. */}
       <BSMorningPanel>
-        {/* Your move: the engine's one move today, first in the panel, only when it flags one (owner,
-            2026-11-04: "ok add it"). The plan's own fallbacks (the session, the next meal, the habits) are
-            Today's plan's and the panel's already, so a day the engine flags nothing shows no row. */}
         {todayDirective && todayDirective.engine ? (
           <BSHomeMoveRow head={todayDirective.head} sub={todayDirective.sub} cta={todayDirective.cta} color={todayDirective.c} />
         ) : null}
@@ -4229,71 +4207,20 @@ function BSClientHome({ onProfile, sheet, goCalendar, goRadio, goTrain, goEat = 
         <BSWaterLine />
         <BSHomeHabitsRow tour="hero-habits" tweaks={tweaks} setTweak={setTweak} onOpen={() => setHabitsPage(true)} onTicked={bsScoreDirty} />
       </BSMorningPanel>
-      {/* The Weekly check-in is not here: it is the coach's form, a line of Today's plan with the coaches it
-          is for (BSHomeTeam.jsx), so Home asks for one check-in, the morning's (owner, 2026-11-11). */}
       {/* With Check-ins off, the quiet door to Your mornings: nothing is asked, the history still shows. */}
       <BSTodayNudge variant="row" onOpen={() => setMorningsPage(true)} />
 
       {/* ── YOUR FIRST 30 DAYS — the member's own board (client-onboarding review, fix 4), only while
           there is one: the membership's first 30 days. The tour ends here, on Home, so it is the
-          first-run screen after the screening. */}
+          first-run screen after the screening. It stays above the feed: it is a new member's only guide. */}
       {bsHomeSignedIn && (
         <BSMemberSetupStation onGoal={() => setGoalsPage(true)} onTrain={() => goTrain?.()} onCheckin={() => setCheckinPage(true)} onFindCoach={goMarket ? () => goMarket() : null} />
       )}
-
-      {/* ── SHORTCUTS — the doors Home does not already hold, as a plain list (owner, 2026-11-03, the Home
-          preview; 2026-11-17: "incorporate shortcuts still on home"): Shape Score as a link with no figures
-          (its progress is the profile's), Progress, the grocery list and Watch & apps, then the member's
-          coach (their own page) or their team (Coaches, where Your team lists them) when they have one.
-          Daily habits moved into the morning panel, Find a coach into Today's plan. Progress keeps its tour
-          anchor. */}
-      <BSHomeShortcutList title={tr('home:shortcut.title', { defaultValue: 'Shortcuts' })} rows={[
-        { key: 'score', label: 'Shape Score', sub: tr('home:shortcut.scoreSub', { defaultValue: 'Points and tier' }), onOpen: () => goScore?.() },
-        { key: 'progress', tour: 'hero-progress', label: tr('home:door.progress', { defaultValue: 'Progress' }), sub: tr('home:shortcut.progressSub', { defaultValue: 'Your record so far' }), onOpen: () => setHomeProgressPage(true) },
-        { key: 'grocery', label: tr('home:shortcut.groceryList', { defaultValue: 'Grocery list' }), sub: tr('home:shortcut.grocerySub', { defaultValue: 'This week’s shopping' }), onOpen: () => goEat('grocery') },
-        { key: 'devices', label: tr('home:shortcut.devices', { defaultValue: 'Watch & apps' }), sub: tr('home:shortcut.devicesSub', { defaultValue: 'Connect your steps and sleep' }), onOpen: () => goIntegrations?.() },
-        ...(homeCare.kind === 'one'
-          ? [{ key: 'coach', label: tr('home:shortcut.coach', { defaultValue: 'Your coach' }), sub: tr('home:care.coachPage', { defaultValue: '{name}’s page', name: bsHomeCoachName(tr, homeCare.only) }), onOpen: () => openCoach(homeCare.only) }]
-          : homeCare.kind !== 'none'
-            ? [{ key: 'team', label: homeCare.kind === 'team' ? tr('home:shortcut.team', { defaultValue: 'Your team' }) : tr('home:coaches.kicker', { defaultValue: 'Your coaches' }), sub: homeCare.coaches.map((c) => bsHomeCoachName(tr, c)).join(' + '), onOpen: () => goMarket?.() }]
-            : []),
-      ]} />
-
-      {/* THIS WEEK — (moved to top) */}
-
-      {/* ── HOME WIDGETS — user-added stats & blocks ─────────────── */}
-      {(() => {
-        const added = _bsHomeWidgets(tweaks);
-        const setList = (next) => setTweak('homeWidgets', _bsEncodeWidgets(next));
-        const remove = (k) => setList(added.filter(w => w.key !== k));
-        const add    = (k) => { if (!added.find(w => w.key === k)) setList([...added, { key: k, span: 2 }]); };
-        const setSpan = (k, span) => setList(added.map(w => w.key === k ? { ...w, span } : w));
-        const addedKeys = added.map(w => w.key);
-        return (
-          <>
-            {added.length > 0 && (
-              <>
-                <BSSection title={tr('home:widgets.title', { defaultValue: 'Your widgets' })} meta={tr('home:widgets.active', { defaultValue: '{count, plural, one {# active} other {# active}}', count: added.length })} />
-                <div style={{ padding: `${t.sectGap}px ${t.padX}px 4px`, display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)', gap: 10 }}>
-                  {added.map(w => (
-                    <div key={w.key} style={{ minWidth: 0, gridColumn: w.span === 1 ? 'span 2' : 'span 1' }}>
-                      <BSWidgetSlot widgetKey={w.key} onRemove={remove} />
-                    </div>
-                  ))}
-                </div>
-              </>
-            )}
-          </>
-        );
-      })()}
-
       </BSHomeType>
-
-      <BSFooter right={tr('home:footer.page', { defaultValue: 'Pg 1 of 1' })} />
       {stepsHistory && <BSStepsHistory onClose={() => setStepsHistory(false)} />}
       {showLogActivity && <BSLogActivity onClose={() => setShowLogActivity(false)} onSaved={() => { refreshAnalytics(); setTimeout(refreshAnalytics, 700); }} />}
       {showMood && <BSMoodSheet onClose={() => setShowMood(false)} onSaved={() => { refreshAnalytics(); setTimeout(refreshAnalytics, 700); }} />}
-    </BSPage>
+    </BSClientFeed>
   );
 }
 
@@ -22436,7 +22363,10 @@ const BS_CHAT_SIZES = Object.freeze({
   headMark: 40,
 });
 
-function BSClientFeed({ onProfile, role: roleProp, openRequest }) {
+// `embedded` (owner, 2026-12-14: Home is the feed, "a strava for the gym"): the Wall alone, under the
+// children its host passes (Home's own top), on this component's page, so a profile or a thread opened from
+// a post still takes the whole page. Embedded it shows no Chat masthead, no places and no composer bar.
+function BSClientFeed({ onProfile, role: roleProp, openRequest, embedded = false, children = null }) {
   const t = useBS();
   const tr = useShapeTr();
   useBSPresence(); // re-render avatars as people come online / go offline
@@ -23421,8 +23351,9 @@ function BSClientFeed({ onProfile, role: roleProp, openRequest }) {
 
   return (
     <BSPage>
+      {embedded ? children : null}
       {/* The masthead: the "CHAT" kicker and the place's name as the title, which opens the places. */}
-      <div style={{ padding: `${BS_MAST_TOP_CSS} ${t.padX}px 0` }}>
+      <div hidden={embedded} style={{ padding: `${BS_MAST_TOP_CSS} ${t.padX}px 0`, display: embedded ? 'none' : undefined }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             {BSLogo && <BSLogo size={window.BS_MAST_LOGO || 26} color={t.INK} />}
@@ -23824,7 +23755,7 @@ function BSClientFeed({ onProfile, role: roleProp, openRequest }) {
           )}
         </>
       )}
-      {tab === 'feed' && (
+      {tab === 'feed' && !embedded && (
         <>
           <input ref={feedPhotoRef} type="file" accept="image/*" onChange={onFeedPhotoFile} style={{ display: 'none' }} />
           <BSMessageComposer mag value={draft} onChange={setDraft} onSend={post} onPhoto={onFeedPhoto} photoBusy={photoBusy} onTag={() => { setTagOpen(true); setTagQuery(''); }} tags={tagged} onRemoveTag={removeTagged} onLog={canChatNow ? () => setShowLog(true) : null} pinned placeholder={tr('feed:composer.message', { defaultValue: 'Message…' })} />

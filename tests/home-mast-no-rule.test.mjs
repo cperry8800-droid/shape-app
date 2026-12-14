@@ -25,7 +25,10 @@ test('every Home that carries the score quote uses that masthead', () => {
     const src = read(f);
     const mast = src.indexOf('layout="flag"');
     const quote = src.indexOf('<BSHomeScoreQuote ');
-    assert.ok(mast > 0 && quote > mast, `${f}: the score quote no longer follows the flag masthead`);
+    // The member's Home no longer carries it (owner, 2026-12-14: Home is the feed; Shape Score is a door
+    // on Home's line and a row on Me). The coach's Today still does.
+    if (f.endsWith('iosAppBroadsheetClient.jsx')) assert.ok(mast > 0 && quote === -1, `${f}: the score quote is back on the member's Home`);
+    else assert.ok(mast > 0 && quote > mast, `${f}: the score quote no longer follows the flag masthead`);
     assert.ok(!src.includes('<BSTicker'), `${f}: the ticker is back`);
   }
 });

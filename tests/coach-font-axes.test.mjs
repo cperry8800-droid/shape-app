@@ -75,9 +75,10 @@ test('the coach pages share the one clean type; the member Home is set in Saira,
   // Home's type starts below the top bars and ends before the footer, as the clean area did.
   const open = body.indexOf('<BSHomeType t={t}>');
   const close = body.indexOf('</BSHomeType>');
-  // Shape Radio and the plates under it are its first piece.
-  assert.ok(open > body.indexOf('<BSHomeScoreQuote') && open < body.indexOf('<BSHomeDeck radio={<BSNowPlaying'), 'Home\'s type starts under the score quote, with the deck');
-  assert.ok(close > body.indexOf('<BSHomeShortcutList') && close < body.indexOf('<BSFooter'), 'Home\'s type ends before the footer');
+  // Today's plan is its first piece and the morning's plate its last; the feed under it keeps the Wall's
+  // own type (owner, 2026-12-14: Home is the feed).
+  assert.ok(open > body.indexOf('<BSPastDueNotice') && open < body.indexOf('<BSHomeTeam tour="hero-home"'), 'Home\'s type starts under the top bars, with Today\'s plan');
+  assert.ok(close > body.indexOf('<BSHomeHabitsRow') && close < body.indexOf('</BSClientFeed>'), 'Home\'s type ends before the feed');
   // Every word face of that theme is Saira, and its box is the clean area's (a weight stays as written,
   // where the app's "regular" setting would step it down), so a sheet Home opens keeps its weights too.
   const CARE = readFileSync(new URL('../mobile-app/src/broadsheet/BSHomeCare.jsx', import.meta.url), 'utf8');

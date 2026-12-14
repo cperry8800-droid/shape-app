@@ -698,8 +698,9 @@ test('Steps under the strip opens the Shape Steps page, in the picked day\'s lin
   assert.equal(doors(drive(D.BSHomeWeekBarsView, { w: { grid: GRID }, checkinsOn: true })).length, 0);
   // Home hands This week the old tile's door: the page once steps have synced, else Integrations.
   const client = readFileSync(join(ROOT, 'mobile-app', 'src', 'broadsheet', 'iosAppBroadsheetClient.jsx'), 'utf8');
-  const mount = client.slice(client.indexOf('<BSHomeWeekBars'), client.indexOf('</BSHomeDeck>'));
-  assert.match(mount, /onSteps=\{\(\) => \{\s*if \(stepsToday\.hasData \|\| !stepsToday\.known\) \{ setStepsHistory\(true\); return; \}\s*try \{ window\.dispatchEvent\(new CustomEvent\('shape:openIntegrations'\)\); \} catch \(e\) \{\}\s*\}\}/);
+  // (Owner, 2026-12-14: Home's week is a row of dots, so the door is Steps on Home's line of doors.)
+  const mount = client.slice(client.indexOf('<BSHomeDoors doors={['), client.indexOf('</BSMorningPanel>'));
+  assert.match(mount, /key: 'steps', label: tr\('home:week\.gridSteps', \{ defaultValue: 'Steps' \}\), onOpen: \(\) => \{\s*if \(stepsToday\.hasData \|\| !stepsToday\.known\) \{ setStepsHistory\(true\); return; \}\s*try \{ window\.dispatchEvent\(new CustomEvent\('shape:openIntegrations'\)\); \} catch \(e\) \{\}\s*\} \},/);
   assert.match(client, /\{stepsHistory && <BSStepsHistory onClose=\{\(\) => setStepsHistory\(false\)\} \/>\}/, 'the page is still mounted');
 });
 
@@ -1218,7 +1219,8 @@ test('Today\'s plan on another day with no coach and no session: the date heads 
 test('Home holds the picked day: the strip hands it up, and Today\'s plan reads that day\'s session and meals', () => {
   const client = readFileSync(join(ROOT, 'mobile-app', 'src', 'broadsheet', 'iosAppBroadsheetClient.jsx'), 'utf8');
   assert.match(client, /const \[pickedDay, setPickedDay\] = useStateBSC\(null\);/);
-  assert.match(client, /picked=\{pickedDay\} onPick=\{setPickedDay\} \/>/, 'the strip is Home’s');
+  // Owner, 2026-12-14: the week on Home is a row of dots that picks no day, so the plate reads today.
+  assert.doesNotMatch(client, /onPick=\{setPickedDay\}/, 'Home’s week picks a day again');
   assert.match(client, /const pickWorkout = pickToday \? selWorkout : \(liveWeek \? liveWeek\.workoutByIdx\[pickIdx\] : bsClientWorkoutForDay\(pickIdx\)\);/);
   assert.match(client, /const pickMeals = pickToday \? selMeals : mealsForIdx\(pickIdx\);/);
   assert.match(client, /dayLabel=\{`\$\{_dowShort\(pickDate\)\} \$\{pickDate\.getDate\(\)\}`\} today=\{pickToday\}/, 'the plate’s date is the picked one');

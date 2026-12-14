@@ -577,29 +577,28 @@ test('Home holds the check-in card, water and the daily habits in one morning pa
 // invitation for a member with one coach, Today's plan, the morning's plate, then the shortcuts. Still
 // standing from the Home of 2026-11-03: "the chart should just be goal progress", "remove your crew", and
 // Today's call off Home ("so you dont have them twice").
-test('Home reads: Shape Radio, This week, the goal, the invitation, Today\'s plan, the morning panel, then the shortcuts', () => {
+// Owner, 2026-12-14 ("simplify shape home page more ... need a strava for the gym"): Home is the feed.
+test('Home reads: Today\'s plan, the week\'s dots, the doors, the morning panel, then the Wall', () => {
   delete globalThis.ShapeAuth;
   const d = drive(BSClientHome, { onProfile() {}, goCalendar() {}, goRadio() {}, goTrain() {}, goEat() {}, goMarket() {}, goScore() {}, goChat() {}, goIntegrations() {}, tweaks: {}, setTweak() {} });
   const order = d.nodes();
   const at = (pred) => order.findIndex(pred);
   const fn = (name) => (n) => typeof n.type === 'function' && n.type.name === name;
-  const deck = at(fn('BSHomeDeck'));
-  const climb = at(fn('BSHomeClimb'));
-  const week = at(fn('BSHomeWeekBars'));
-  const invite = at(fn('BSHomeInvite'));
-  const checkin = at((n) => fn('BSTodayNudge')(n) && n.props.variant === 'bulletin');
+  const feed = at(fn('BSClientFeed'));
   const team = at(fn('BSHomeTeam'));
-  const shortcuts = at(fn('BSHomeShortcutList'));
-  assert.ok(deck >= 0, 'no deck');
-  // Shape Radio is a window global the shallow drive does not load, so its place is read from the source.
-  assert.match(readFileSync(join(ROOT, 'mobile-app/src/broadsheet/iosAppBroadsheetClient.jsx'), 'utf8'), /<BSHomeDeck radio=\{<BSNowPlaying onOpen=\{goRadio\} \/>\}>/, "Shape Radio is not the deck's first line");
-  assert.ok(week > deck && climb > week, 'This week, then the goal, under Shape Radio');
-  assert.ok(invite > climb && team > invite, 'the invitation under the goal, then Today\'s plan');
-  assert.ok(checkin > team && shortcuts > checkin, 'the morning panel under Today\'s plan, then the shortcuts');
-  assert.equal(order[climb].props.tour, 'hero-goal', "the tour's goal step anchors on the climb");
-  assert.equal(typeof order[climb].props.onOpen, 'function', 'the climb opens Your goals');
-  assert.equal(order.filter((n) => n.props && n.props.tour === 'hero-goal').length, 1, 'one goal anchor');
+  const dots = at(fn('BSHomeWeekDots'));
+  const doors = at(fn('BSHomeDoors'));
+  const checkin = at((n) => fn('BSTodayNudge')(n) && n.props.variant === 'bulletin');
+  assert.equal(feed, 0, 'Home is not the feed\'s page');
+  assert.equal(order[feed].props.embedded, true, 'the feed on Home is the Wall alone');
+  assert.ok(team > feed && dots > team && doors > dots && checkin > doors, 'Today\'s plan, the dots, the doors, then the morning panel');
   assert.equal(order[team].props.tour, 'hero-home', "the tour's Home step anchors on Today's plan");
+  assert.deepEqual(order[doors].props.doors.map((x) => [x.key, x.tour || null]), [['progress', 'hero-progress'], ['score', null], ['goal', 'hero-goal'], ['steps', null]]);
+  assert.ok(order[doors].props.doors.every((x) => typeof x.onOpen === 'function'), 'a door opens nothing');
+  assert.equal(typeof order[dots].props.onOpen, 'function', 'the dots open the calendar');
+  for (const gone of ['BSHomeDeck', 'BSHomeClimb', 'BSHomeWeekBars', 'BSHomeInvite', 'BSHomeShortcutList', 'BSHomeScoreQuote']) {
+    assert.equal(at(fn(gone)), -1, `${gone} is still on Home`);
+  }
   for (const gone of ['BSHomeGoal', 'BSHomeWeekSoFar', 'BSHomeCoaches', 'BSFocusLine', 'BSHomeWallBulletin']) {
     assert.equal(at(fn(gone)), -1, `${gone} is still on Home`);
   }
@@ -609,36 +608,25 @@ test('Home reads: Shape Radio, This week, the goal, the invitation, Today\'s pla
   // The signed-out preview is a member with a team: the sample's two coaches, their faces and her note.
   const sample = order[team].props;
   assert.deepEqual(sample.coaches.map((c) => [c.role, c.name]), [['trainer', 'Jordan Chen'], ['nutritionist', 'Dr. Maya Patel']]);
-  // The same two reach the week, the goal and the invitation (which a team never sees).
-  for (const i of [week, climb, invite]) assert.equal(order[i].props.coaches, sample.coaches, 'a section reads other coaches');
-  assert.equal(typeof order[climb].props.onCoach, 'function', "a coach on the goal opens nothing");
-  assert.equal(typeof order[climb].props.onSeat, 'function');
-  assert.equal(typeof order[invite].props.onFind, 'function');
-  // The shortcuts end on the team.
-  assert.deepEqual(order[shortcuts].props.rows.map((r) => r.key), ['score', 'progress', 'grocery', 'devices', 'team']);
-  assert.equal(order[shortcuts].props.rows[4].sub, 'Jordan + Maya');
   assert.ok(sample.coaches.every((c) => /\/faces\/coach-[a-z]+\.jpg$/.test(c.photo)), 'a sample coach without their face');
   assert.equal(sample.showFindCoach, false, 'Find a coach beside two coaches');
   assert.ok(sample.notes.some((n) => n.role === 'nutritionist' && n.who === 'Dr. Maya Patel'), "the sample's note");
 });
 
-// A day in Home's week opens the calendar on that day, where its plan is; Home itself stays on today.
-test("a day tapped in Home's week opens the calendar on that day, and Month opens the month", () => {
+// Home's week is a row of dots; a tap opens the calendar on today, where each day's plan is.
+test("Home's week of dots opens the calendar, and Home stays on today", () => {
   delete globalThis.ShapeAuth;
   const opened = [];
   const d = drive(BSClientHome, { onProfile() {}, goCalendar(day) { opened.push(day); }, goRadio() {}, goTrain() {}, goEat() {}, goMarket() {}, goScore() {}, goChat() {}, goIntegrations() {}, tweaks: {}, setTweak() {} });
-  const bars = () => d.nodes().find((n) => typeof n.type === 'function' && n.type.name === 'BSHomeWeekBars');
+  const dots = () => d.nodes().find((n) => typeof n.type === 'function' && n.type.name === 'BSHomeWeekDots');
   const team = () => d.nodes().find((n) => n.props && n.props.tour === 'hero-home');
-  assert.ok(bars(), 'no week on Home');
-  const day = new Date(2026, 8, 9);
-  bars().props.onDay(day);
+  assert.ok(dots(), 'no week on Home');
+  dots().props.onOpen();
   d.render();
   assert.equal(opened.length, 1);
-  assert.equal(opened[0], day, 'the calendar is handed the tapped day');
+  assert.equal(opened[0], undefined, 'the calendar opens on today');
   assert.ok(team(), 'Home stays on today: Team is still there');
-  bars().props.onMonth();
-  assert.equal(opened.length, 2);
-  assert.equal(opened[1], undefined, 'Month opens the calendar on today');
+  assert.equal(team().props.today, true, 'Today\'s plan reads today');
 });
 
 // The calendar the tap lands on, mounted for real: signed in, it opens on the day it is handed; with no

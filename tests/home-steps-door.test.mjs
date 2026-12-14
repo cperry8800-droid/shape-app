@@ -66,6 +66,7 @@ test('the steps read: unknown until it answers, then whether anything ever synce
 });
 
 test('Home opens the Shape Steps page until the read says nothing has synced, then Integrations', () => {
-  const mount = CLIENT.slice(CLIENT.indexOf('<BSHomeWeekBars'), CLIENT.indexOf('</BSHomeDeck>'));
-  assert.match(mount, /onSteps=\{\(\) => \{\s*if \(stepsToday\.hasData \|\| !stepsToday\.known\) \{ setStepsHistory\(true\); return; \}\s*try \{ window\.dispatchEvent\(new CustomEvent\('shape:openIntegrations'\)\); \} catch \(e\) \{\}\s*\}\}/);
+  // The door is Steps on Home's line of doors (owner, 2026-12-14: the week on Home is a row of dots).
+  const mount = CLIENT.slice(CLIENT.indexOf('<BSHomeDoors doors={['), CLIENT.indexOf('</BSMorningPanel>'));
+  assert.match(mount, /key: 'steps',[^\n]*onOpen: \(\) => \{\s*if \(stepsToday\.hasData \|\| !stepsToday\.known\) \{ setStepsHistory\(true\); return; \}\s*try \{ window\.dispatchEvent\(new CustomEvent\('shape:openIntegrations'\)\); \} catch \(e\) \{\}\s*\} \},/);
 });

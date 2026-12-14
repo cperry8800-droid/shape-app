@@ -633,6 +633,7 @@ function buildChecklist(config: ConfigGroup[], mobileBuild = false): ChecklistSe
       section: 'Waiting on the owner: what only the owner can do or decide. A PR that leaves one adds it here, and the PR that settles it deletes its line',
       items: [
         { label: 'The Exchange mail flow rule for the logo under Nora\'s support replies (#2479\'s Owner steps).', status: 'pending' },
+        { label: 'The simpler app (owner, 2026-12-14, "a strava for the gym"): try Home as the feed on staging; decide whether a new member\'s first-30-days board stays on Home; then steps 2 to 7 (Chat, Train, Eat, Me, Coaches, the coach side) follow one at a time.', status: 'pending' },
         { label: 'Push keys (#2385): `APNS_KEY_ID`, `APNS_TEAM_ID`, `APNS_PRIVATE_KEY` in Vercel; Firebase `shape-84d22`\'s `google-services.json` as secret `GOOGLE_SERVICES_JSON` (DEPLOY.md §10); then a native device pass, MusicKit sign-in included.', status: 'pending' },
         { label: 'Reconnect WHOOP on the account that connected it on 2 May (#2437: no refresh token).', status: 'pending' },
         { label: 'Decide: a buyer paying an open checkout from another tab (closing it means refunds).', status: 'pending' },
@@ -671,6 +672,23 @@ function buildChecklist(config: ConfigGroup[], mobileBuild = false): ChecklistSe
         { label: 'Decide the next care-team builds, each its own (the Home section below draws what exists today): coaches pairing up, so Home\'s invitation can name the partner; a weekly review signed by both coaches; and a team price, with how one payment reaches two coaches.', status: 'pending' },
         { label: 'Decide whether the example coach pages take the faces Home shows (the Home coaches section below): in the Preview, Jordan Chen\'s example page has a stock portrait that is not the face Home shows for him.', status: 'pending' },
         { label: 'Decide whether the 3D booth goes too (the Club Shape section below): its modules in public/newdesign/booth/, their tests, Nora\'s and the venue\'s models, and three in the app\'s dependencies are still in the repository, mounted by nothing since Club Shape left the website and the app.', status: 'pending' },
+      ],
+    },
+    {
+      section: 'Home is the feed (step 1 of 7 of the simpler app): Today\'s plan, the week as a row of dots, the morning\'s plate, then the Wall. No migration',
+      items: [
+        { label: 'Owner, 2026-12-14: "simplify shape home page more and overall app to be less busy. Need a strava for the gym", then "Plan the real app" and, on the plan\'s seven steps (Home, Chat, Train, Eat, Me, Coaches, the coach side), "Start Home". The target is the phone preview in prototypes/coach-board (app3.mjs)', status: 'done' },
+        { label: 'Now: the member\'s Home is the feed\'s page (BSClientFeed `embedded`). Today\'s plan is first, then This week as a dot a day for training with its count (BSHomeWeekDots.jsx; a tap opens the calendar), one line of doors (Progress, Shape Score, Goal, Steps), the morning\'s plate (check-in, water, habits), a new member\'s first-30-days board, then the Wall with its lens, who is training now and its filter', status: 'done' },
+        { label: 'Left Home: the score line, Shape Radio\'s now-playing box, the five bars a day and the day picked from them, the goal plate, the invitation to add a second coach, the shortcuts list, the widgets and the footer. Each still has a door: the line of doors, Settings → More, Eat (grocery), Coaches, the Radio tab\'s player', status: 'done' },
+        { label: 'Kept, against the plan as first written: the first-30-days board. It is a new member\'s only guide and the tour ends on it, so it stays above the feed for those 30 days. Say if it should go (Waiting on the owner)', status: 'pending' },
+        { label: 'Not built yet: the plan\'s "one slim line that shows only when something is due" for the morning check-in, water and habits. The morning\'s plate is as it was, three lines in one box', status: 'pending' },
+        { label: 'Not done: the Wall is still in Chat too, so it shows in two places until step 2 (Chat opens on Messages). The feed on Home has no composer bar; Log activity and Post a PR are in the Wall\'s own "Your best" block', status: 'pending' },
+        { label: 'Left in the code, unused on Home now: the score read (homeScore), openCoach, homeCare, the picked-day state, BSHomeDeck / BSHomeClimb / BSHomeWeekBars / BSHomeInvite / BSHomeShortcutList and the widget helpers. They go with step 5 (Me), which takes the goal and the shortcuts', status: 'pending' },
+        { label: 'The tour: its Progress and Goal steps now point at the two doors on Home\'s line; its words ("Trends & PRs", "What you\'re shaping toward") are unchanged', status: 'done' },
+        { label: 'Seen in Chromium on a local build at /m/ in the signed-out Preview at 390px: Today\'s plan, the dots, the doors, the morning\'s plate, then the Wall scrolling under them; no page errors', status: 'done' },
+        { label: 'Checked: tests/home-week-dots.test.mjs (new), and the Home tests rewritten for the new order: focus-layout, home-care, home-deck-team, home-steps-door, home-score-quote, home-sections, home-mast-no-rule, coach-font-axes, member-onboarding, nora-hint, app-free-accounts', status: 'done' },
+        { label: 'Not checked: a signed-in account (a member with one coach, a team, no coach), a phone or the installed app, a light paper, the 12 other languages on the new row, and opening a profile or a thread from a post on Home', status: 'pending' },
+        { label: 'OWNER: open the app\'s Home on the staging link: the plan for today on top, the week as dots, then the feed. Say what still feels busy', status: 'manual' },
       ],
     },
     {

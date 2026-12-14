@@ -346,5 +346,6 @@ test("the ticker is gone from Home and Settings: no strip, no filter, no editor"
   const client = readFileSync(join(ROOT, 'mobile-app', 'src', 'broadsheet', 'iosAppBroadsheetClient.jsx'), 'utf8');
   assert.equal(H.bsHomeTickerShown, undefined, 'the ticker filter is back');
   assert.doesNotMatch(client, /<BSTicker\b|BS_TICKER_METRICS|'client_ticker'|settings:ticker\./);
-  assert.match(client, /<BSHomeScoreQuote score=\{homeScore\} tiers=\{SHAPE_SCORE_TIERS\} signedIn=\{bsHomeSignedIn\} onOpen=\{\(\) => goScore && goScore\(\)\} locale=\{bsCkLocale\(\)\} \/>/);
+  // And the score line that took its place left the member's Home too (owner, 2026-12-14: Home is the feed).
+  assert.doesNotMatch(client, /<BSHomeScoreQuote /);
 });

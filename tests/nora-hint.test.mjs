@@ -102,9 +102,9 @@ test('Home places the note right under its masthead', () => {
   const home = CLIENT.slice(CLIENT.indexOf('function BSClientHome('));
   const mast = home.indexOf('<BSMasthead');
   const hint = home.indexOf('<BSNoraHint t={t} />');
-  // The score quote took the ticker's place under the masthead (owner, 2026-11-09).
-  const quote = home.indexOf('<BSHomeScoreQuote ');
-  assert.ok(mast > 0 && hint > mast && hint < quote, 'between the masthead and the score quote');
+  // The past-due row follows it; the score quote left Home (owner, 2026-12-14: Home is the feed).
+  const next = home.indexOf('<BSPastDueNotice />');
+  assert.ok(mast > 0 && hint > mast && next > hint, 'between the masthead and the rows under it');
   assert.match(CLIENT, /^import \{ BSNoraHint, bsNoraHintDone \} from '\.\/BSNoraHint\.jsx';$/m);
 });
 

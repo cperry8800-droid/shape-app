@@ -436,8 +436,8 @@ test('Home is set in Saira, with the app\'s mono for its small capitals: no Geis
   const home = client.slice(client.indexOf('function BSClientHome('), client.indexOf('// ─── helper: tweaks-backed widget list'));
   assert.match(home, /const t = useBSHomeType\(\);/);
   assert.doesNotMatch(home, /useBSClean\(\)|<BSCleanType/, 'Home is back in the coach pages\' type');
-  assert.ok(home.indexOf('<BSHomeType t={t}>') > home.indexOf('<BSHomeScoreQuote') && home.indexOf('<BSHomeType t={t}>') < home.indexOf('<BSHomeDeck radio='), 'Home\'s type starts under the score line');
-  assert.ok(home.indexOf('</BSHomeType>') > home.indexOf('<BSHomeShortcutList') && home.indexOf('</BSHomeType>') < home.indexOf('<BSFooter'), 'and ends before the footer');
+  assert.ok(home.indexOf('<BSHomeType t={t}>') > home.indexOf('<BSPastDueNotice') && home.indexOf('<BSHomeType t={t}>') < home.indexOf('<BSHomeTeam tour="hero-home"'), 'Home\'s type starts under the top bars');
+  assert.ok(home.indexOf('</BSHomeType>') > home.indexOf('<BSHomeHabitsRow') && home.indexOf('</BSHomeType>') < home.indexOf('</BSClientFeed>'), 'and ends before the feed');
   const type = drive(CARE.BSHomeType, { t, children: 'x' }).nodes()[0];
   assert.equal(type.type.name, 'BSCleanType', 'the box that keeps a weight as it is written');
   assert.equal(type.props.t, t);
@@ -478,18 +478,30 @@ test('Home\'s plate: an 18px corner, the dot grid and a hairline; flat on a dark
 
 // ── Home, in the approved order ──────────────────────────────────────────────
 
-test('Home reads top to bottom as the approved Home: Shape Radio, This week, the goal, the invitation, Today\'s plan, the morning\'s plate, the shortcuts', () => {
+// Owner, 2026-12-14: "simplify shape home page more ... need a strava for the gym". Home is the feed:
+// Today's plan, the week as a row of dots, the doors of what left, the morning's plate, then the Wall.
+test('Home reads top to bottom as the feed Home: Today\'s plan, the week\'s dots, the doors, the morning\'s plate, then the Wall', () => {
   const client = readFileSync(join(ROOT, 'mobile-app/src/broadsheet/iosAppBroadsheetClient.jsx'), 'utf8');
   const home = client.slice(client.indexOf('function BSClientHome('), client.indexOf('// ─── helper: tweaks-backed widget list'));
   const at = (s) => { const i = home.indexOf(s); assert.ok(i > 0, `${s} is gone from Home`); return i; };
-  const order = ['<BSHomeScoreQuote ', '<BSHomeDeck radio={<BSNowPlaying onOpen={goRadio} />}>', '<BSHomeWeekBars', '<BSHomeClimb tour="hero-goal"', '</BSHomeDeck>',
-    '<BSHomeInvite coaches={teamCoaches}', '<BSHomeTeam tour="hero-home"', '<BSMorningPanel>', '<BSHomeShortcutList'].map(at);
+  const order = ["<BSClientFeed embedded onProfile={onProfile} role={tweaks.role || 'client'}>", '<BSHomeTeam tour="hero-home"', '<BSHomeWeekDots', '<BSHomeDoors doors={[', '<BSMorningPanel>', '</BSClientFeed>'].map(at);
   assert.deepEqual(order, order.slice().sort((a, b) => a - b), 'Home is out of the approved order');
-  // The same coaches reach every section that speaks of them.
-  assert.match(home, /coaches=\{teamCoaches\} picked=\{pickedDay\} onPick=\{setPickedDay\} \/>/, 'This week does not know the coaches');
-  assert.match(home, /coaches=\{teamCoaches\} onCoach=\{openCoach\} onSeat=\{\(role\) => goMarket\?\.\(role\)\} \/>/, 'the goal does not know the coaches');
-  assert.match(home, /<BSHomeInvite coaches=\{teamCoaches\} onFind=\{\(role\) => goMarket\?\.\(role\)\} \/>/, 'the invitation opens the coaches of the missing discipline');
+  // What left Home with its plates. Each keeps a door: the line of doors, Settings → More, Eat, Coaches.
+  const drawn = stripComments(home.slice(home.indexOf('<BSClientFeed embedded')));
+  for (const gone of ['<BSHomeScoreQuote', '<BSHomeDeck', '<BSNowPlaying', '<BSHomeWeekBars', '<BSHomeClimb', '<BSHomeInvite', '<BSHomeShortcutList', '<BSWidgetSlot', '<BSFooter']) {
+    assert.ok(!drawn.includes(gone), `${gone} is back on Home`);
+  }
   assert.match(home, /<BSHomeTeam tour="hero-home" coaches=\{teamCoaches\} notes=\{notes\}/);
+  // The doors: Progress and the goal keep the tour's anchors, and Steps is the Shape Steps page's door.
+  const doors = home.slice(home.indexOf('<BSHomeDoors doors={['), home.indexOf(']} />', home.indexOf('<BSHomeDoors doors={[')));
+  assert.deepEqual([...doors.matchAll(/\{ key: '([a-z]+)'/g)].map((m) => m[1]), ['progress', 'score', 'goal', 'steps']);
+  assert.match(doors, /key: 'progress', tour: 'hero-progress'[^\n]*onOpen: \(\) => setHomeProgressPage\(true\)/);
+  assert.match(doors, /key: 'goal', tour: 'hero-goal'[^\n]*onOpen: \(\) => setGoalsPage\(true\)/);
+  // The feed is the Wall alone on Home: no Chat masthead, no composer bar, and Home's top as its children.
+  const feed = client.slice(client.indexOf('function BSClientFeed('), client.indexOf('function BSClientFeed(') + 400);
+  assert.match(feed, /function BSClientFeed\(\{ onProfile, role: roleProp, openRequest, embedded = false, children = null \}\) \{/);
+  assert.match(client, /<BSPage>\n\s+\{embedded \? children : null\}/);
+  assert.match(client, /\{tab === 'feed' && !embedded && \(/, 'the composer bar is on Home');
   // A coach's own page is Coaches opened on their listing; with no listing to open, Coaches itself.
   assert.match(home, /new CustomEvent\('shape:openMarket', \{ detail: \{ role: c\.role === 'nutritionist' \? 'nutritionist' : 'trainer', coachId: id \} \}\)/);
   // ⚠ The Preview's sample member has a team: a trainer and a nutritionist.
@@ -507,11 +519,6 @@ test('Home reads top to bottom as the approved Home: Shape Radio, This week, the
   const roster = market.slice(market.indexOf('const BSM_MARKETPLACE_COACHES = {'), market.indexOf('// ── Your team ──'));
   assert.match(roster, /Trainer: \[\n\s+\{ id: 't1', name: 'Jordan Chen',/);
   assert.match(roster, /Nutritionist: \[\n\s+\{ id: 'n1', name: 'Dr\. Maya Patel',/);
-  // The shortcuts keep their four, then the member's coach (their page) or their team.
-  const list = home.slice(home.indexOf('<BSHomeShortcutList'), home.indexOf(']} />', home.indexOf('<BSHomeShortcutList')));
-  assert.deepEqual([...list.matchAll(/\{ key: '([a-z]+)'/g)].map((m) => m[1]), ['score', 'progress', 'grocery', 'devices', 'coach', 'team']);
-  assert.match(list, /homeCare\.kind === 'one'\s*\? \[\{ key: 'coach', label: tr\('home:shortcut\.coach', \{ defaultValue: 'Your coach' \}\)[^\n]*onOpen: \(\) => openCoach\(homeCare\.only\) \}\]/);
-  assert.match(list, /: homeCare\.kind !== 'none'\s*\? \[\{ key: 'team', label: homeCare\.kind === 'team' \? tr\('home:shortcut\.team', \{ defaultValue: 'Your team' \}\)[^\n]*onOpen: \(\) => goMarket\?\.\(\) \}\]\s*: \[\]\),/);
   // ⚠ Nothing backs them yet, so Home draws none of them: a weekly review from both coaches, a named
   // partner, a team price.
   for (const f of ['BSHomeCare', 'BSHomeDeck', 'BSHomeTeam', 'BSHomeSections']) {
