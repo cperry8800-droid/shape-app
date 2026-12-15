@@ -75,5 +75,7 @@ to another artboard is a plain `<a href="Name.dc.html">`.
 - The other website pages (All coaches, Calendar, Program, Leaderboard, Challenges, Watchlist,
   Earn) still carry the trading look. They follow once the phone's versions
   are simplified, the phone first (the owner: "need to focus on simplifying app first").
+- Written reviews stay off a coach's page for now, on the phone and the website (the owner,
+  2026-12-15: "leave reviews off for now"). The rating and the count of reviews still show.
 - Two things hold whatever the look (the builder's call; the owner can overrule it): body weight
   gets no colour and no verdict, and food is only "done" and "left", never over or under.
