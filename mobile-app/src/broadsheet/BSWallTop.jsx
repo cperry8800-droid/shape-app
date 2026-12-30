@@ -238,6 +238,9 @@ function BSWallTypeTrack({ t, types, type, onType, typesLabel }) {
 // call, 2026-08-27: the preview is where the rail is reachable at all).
 export function BSWallTop(props) {
   const p = { people: [], lenses: [], types: [], ...props };
+  // On Home (owner, 2026-12-30: "as easy to navigate as possible", clean) the feed opens with its two
+  // tabs alone: who is online and the activity types are on Chat's Wall, one tap away.
+  if (p.lensOnly) p.people = [];
   const t = useBSClean();
   const tr = useShapeTr();
   const INK = t.INK;
@@ -284,7 +287,7 @@ export function BSWallTop(props) {
             <BSWtRowButton t={t} tone="teal" onClick={p.onShow} aria={tr('feed:rail.showAria', { defaultValue: 'Show the online members rail' })} label={tr('feed:rail.show', { defaultValue: 'Show' })} icon="plus" />
           </div>
         )}
-        {p.wall && <div style={{ marginTop: p.railOn && has ? 0 : 10 }}><BSWallTypeTrack t={t} types={p.types} type={p.type} onType={p.onType} typesLabel={p.typesLabel} /></div>}
+        {p.wall && !p.lensOnly && <div style={{ marginTop: p.railOn && has ? 0 : 10 }}><BSWallTypeTrack t={t} types={p.types} type={p.type} onType={p.onType} typesLabel={p.typesLabel} /></div>}
       </section>
     </BSCleanType>
   );

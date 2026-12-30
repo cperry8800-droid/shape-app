@@ -104,7 +104,7 @@ The rules and the code map. Every session loads it: when a rule changes, replace
   (account-bound, compare-and-set), `BSPlanDay.jsx`. Check-ins: one on Home, the Morning check-in
   (`BSCheckinCard.jsx`); the coach's Weekly check-in is a line on Team (`BSHomeTeam.jsx`), its page
   `BSWeeklyCheckin.jsx`. Home is the feed (owner, 2026-12-14, "a strava for the gym"): Today's plan, the week's dots
-  (`BSHomeWeekDots.jsx`), the morning's plate, then the Wall (`BSClientFeed` `embedded`); who the member pays is
+  (`BSHomeWeekDots.jsx`), the morning's plate, then the Wall (`BSClientFeed` `embedded`) under its two tabs alone; the bottom bar stays icons with no names (owner, 2026-12-30); who the member pays is
   `services/homeCare.mjs`. The live session (`BSWorkoutSession.jsx`) shows each exercise's how-to clip above
   its sets in all three views: the coach's own, else the catalog's stock `demo_url` (`services/exerciseDemo.mjs`,
   `window.ShapeExerciseDemos`). A profile photo is placed before it is saved (`BSAvatarPositioner.jsx`,

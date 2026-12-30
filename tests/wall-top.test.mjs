@@ -65,6 +65,20 @@ function props(over = {}) {
 
 const target = (b) => parseFloat(b.style.minHeight) >= 44 || parseFloat(b.style.height) >= 44;
 
+test('on Home the feed opens with its two tabs alone, whichever way the member left the online strip', async () => {
+  for (const railOn of [true, false]) {
+    const { p, calls } = props({ lensOnly: true, railOn });
+    const r = await render(React.createElement(TOP.BSWallTop, p));
+    try {
+      const buttons = [...r.host.querySelectorAll('button')];
+      assert.deepEqual(buttons.map((b) => b.textContent.trim()), ['Universal', 'Following']);
+      for (const s of ['[data-bs-wall-online]', '[data-bs-wall-face]', '[data-bs-wall-types]']) assert.equal(r.host.querySelector(s), null, s);
+      await React.act(async () => { buttons[1].click(); });
+      assert.deepEqual(calls.mode, ['following']);
+    } finally { await r.done(); }
+  }
+});
+
 test('B on the Wall: the lens, the count with Hide, a card per person, then the types', async () => {
   const { p, calls } = props();
   const r = await render(React.createElement(TOP.BSWallTop, p));

@@ -376,7 +376,7 @@ ${EXAMPLE}
 </div>`;
 
   // ───────────────────────── Coach: Clients ─────────────────────────
-  const clients = `${title('Clients', '38 of 42 spots')}
+  const clients = `${title('Clients')}
 <div class="sc">
 <div class="hs" style="padding-top: 6px">
 ${CHIPS('cl.views', 3)}

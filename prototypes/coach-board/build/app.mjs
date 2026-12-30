@@ -26,35 +26,47 @@ const FOR = (list, as, n, inner) => `<sc-for list="{{${list}}}" as="${as}" hint-
 ${inner}
 </sc-for>`;
 
-const title = (t, note) => `<div style="flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 16px 0">
-${IF('canBack', `<button class="bk" onClick="{{back}}" aria-label="Back" style="margin: 0 -4px 0 -12px">←</button>`)}
-<h1 style="margin: 0; font-size: 24px; font-weight: 600">${t}<span aria-hidden="true" style="color: var(--teal)">.</span></h1>
-<span class="l" style="margin-left: auto">${note}</span>
+// Every tab opens the same way: its name at the left, the same three tools at the right (Nora,
+// search, settings), no line above it. A page inside a tab has its own name and a Back instead
+// (backBar), so the top of the screen always says where you are (owner, 2026-12-30: "as easy to
+// navigate as possible" and clean).
+const TOOLS = `<span class="tl" aria-hidden="true"><span style="color: var(--teal)">✦</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path></svg></span><span>⚙</span></span>`;
+const title = (t, right = TOOLS) => `<div style="flex: none; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 4px 8px 4px 16px">
+<h1 style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.15">${t}<span aria-hidden="true" style="color: var(--teal)">.</span></h1>
+${right}
 </div>`;
 
 // Three places, not seven (owner, 2026-12-14: less busy). The leaderboard, compare and the
 // calendar are still there, one tap down from the list.
 const AREA = [['board', 'Find a coach'], ['challenges', 'Challenges'], ['watch', 'Saved · {{watchN}}']];
 const areaNav = (active) => `<nav aria-label="Coaches" class="hs" style="flex: none; padding-bottom: 10px">
-${AREA.map(([id, label]) => `<button class="c" onClick="{{nav.${id}}}"${id === (active === 'coaches' ? 'board' : active) ? ` style="${ON}"` : ''}>${label}</button>`).join('\n')}
+${AREA.map(([id, label]) => `<button class="c" onClick="{{nav.${id}}}"${id === active ? ` style="${ON}"` : ''}>${label}</button>`).join('\n')}
 </nav>`;
 
-const TAB_ON = ' style="color: var(--teal); box-shadow: inset 0 2px 0 var(--teal)"';
+// The bottom bar is the app's own (iosAppBroadsheet.jsx BSTabBar): a floating capsule, icons with
+// no names under them (owner, 2026-12-30: "leave the icons with no names"), the tab you are on in
+// an ink gem with its icon filled. The names are for a screen reader.
+const svg = (inner) => `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+const ICON = {
+  home: ['<path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.5V20h13V9.5"></path>', '<path fill="currentColor" d="M12 3 3.5 10.1V20.2c0 .4.4.8.8.8H9.6v-5.4h4.8V21h5.3c.4 0 .8-.4.8-.8V10.1z"></path>'],
+  train: ['<path d="M4 9v6M7 7.5v9M17 7.5v9M20 9v6M7 12h10"></path>', '<path stroke-width="3" d="M4 9.5v5M7.2 7.5v9M16.8 7.5v9M20 9.5v5M7 12h10"></path>'],
+  eat: ['<path d="M12 8c-1-2-4-2.4-5.6-.9C4 8.8 4.6 13 7 16.4c1 1.4 1.9 1.9 2.7 1.5.8-.4 1.8-.4 2.6 0 .8.4 1.7-.1 2.7-1.5 2.4-3.4 3-7.6.6-9.3C16 5.6 13 6 12 8Z"></path><path d="M12 8c0-1.8 1-3.2 3-3.7"></path>', '<path fill="currentColor" d="M12 8c-1-2-4-2.4-5.6-.9C4 8.8 4.6 13 7 16.4c1 1.4 1.9 1.9 2.7 1.5.8-.4 1.8-.4 2.6 0 .8.4 1.7-.1 2.7-1.5 2.4-3.4 3-7.6.6-9.3C16 5.6 13 6 12 8Z"></path><path d="M12 8c0-1.8 1-3.2 3-3.7"></path>'],
+  coaches: ['<path d="M3.8 9.8h3.4L16.5 5v13.6l-9.3-4.4H3.8z"></path><path d="M7.4 14.4l1.3 4.6h2.3l-1-3.4"></path><path d="M19.4 9.6a3.4 3.4 0 0 1 0 4.8"></path>', '<path fill="currentColor" d="M3.6 9.6h3.6L16.6 4.8v14l-9.4-4.4H3.6z"></path><path d="M7.4 14.4l1.3 4.6h2.3l-1-3.4"></path><path d="M19.4 9.6a3.4 3.4 0 0 1 0 4.8"></path>'],
+  chat: ['<path d="M4.5 5.5h15v10h-10l-4 3.5v-3.5h-1z"></path>', '<path fill="currentColor" d="M4.5 5.5h15v10h-10l-4 3.5v-3.5h-1z"></path>'],
+  me: ['<circle cx="12" cy="8.2" r="3.3"></circle><path d="M5.6 20c0-3.5 3-5.5 6.4-5.5S18.4 16.5 18.4 20"></path>', '<circle fill="currentColor" cx="12" cy="8.2" r="3.4"></circle><path fill="currentColor" d="M5.6 20c0-3.5 3-5.5 6.4-5.5S18.4 16.5 18.4 20z"></path>'],
+  today: ['<path d="M4.5 6.5h15v13h-15z"></path><path d="M4.5 10.5h15"></path><path d="M8.5 4v4M15.5 4v4"></path>', '<path fill="currentColor" d="M4.5 6.5h15v13h-15z"></path><path d="M8.5 4v4M15.5 4v4"></path><path stroke="var(--ink)" d="M5.5 10.5h13"></path>'],
+  clients: ['<circle cx="9" cy="8.4" r="2.8"></circle><path d="M3.6 19c0-3 2.4-4.7 5.4-4.7s5.4 1.7 5.4 4.7"></path><path d="M16 6.1a2.8 2.8 0 0 1 0 5.4"></path><path d="M17.2 14.5c2.2.5 3.5 2 3.5 4.4"></path>', '<circle fill="currentColor" cx="9" cy="8.4" r="2.9"></circle><path fill="currentColor" d="M3.6 19c0-3 2.4-4.7 5.4-4.7s5.4 1.7 5.4 4.7z"></path><path d="M16 6.1a2.8 2.8 0 0 1 0 5.4"></path><path d="M17.2 14.5c2.2.5 3.5 2 3.5 4.4"></path>'],
+  plans: ['<path d="M6.5 5.5h11v14h-11z"></path><path d="M9.2 5.5V4.2h5.6v1.3"></path><path d="M9 10h6M9 13.5h6M9 17h4"></path>', ''],
+};
+const tab = (key, label, to, active) => `<button ${to ? `onClick="{{nav.${to}}}"` : 'aria-disabled="true"'} aria-label="${label}"${key === active ? ' aria-current="page"' : ''}>${svg(ICON[key][key === active ? 1 : 0])}${key === 'chat' && to && active !== 'chat' ? `
+${IF('ch.unread', '<span class="bdg" aria-hidden="true"></span>', true)}
+` : ''}</button>`;
 const mTabs = (active) => `<nav aria-label="Shape" class="tb">
-<button onClick="{{nav.home}}"${active === 'home' ? TAB_ON : ''}>Home</button>
-<button onClick="{{nav.train}}"${active === 'train' ? TAB_ON : ''}>Train</button>
-<button onClick="{{nav.eat}}"${active === 'eat' ? TAB_ON : ''}>Eat</button>
-<button onClick="{{nav.board}}"${active === 'coaches' ? TAB_ON : ''}>Coaches</button>
-<button onClick="{{nav.chat}}"${active === 'chat' ? TAB_ON : ''}>Chat</button>
-<button onClick="{{nav.me}}"${active === 'me' ? TAB_ON : ''}>Me</button>
+${[['home', 'Home', 'home'], ['train', 'Train', 'train'], ['eat', 'Eat', 'eat'], ['coaches', 'Coaches', 'board'], ['chat', 'Chat', 'chat'], ['me', 'Me', 'me']].map(([k, l, to]) => tab(k, l, to, active)).join('\n')}
 </nav>`;
 const memberTabs = mTabs('coaches');
 const coachTabs = (active) => `<nav aria-label="Shape for coaches" class="tb">
-<button onClick="{{nav.dash}}"${active === 'today' ? TAB_ON : ''}>Today</button>
-<button onClick="{{nav.clients}}"${active === 'clients' ? TAB_ON : ''}>Clients</button>
-<button aria-disabled="true">Plans</button>
-<button aria-disabled="true">Chat</button>
-<button onClick="{{nav.mypage}}"${active === 'me' ? TAB_ON : ''}>Me</button>
+${[['today', 'Today', 'dash'], ['clients', 'Clients', 'clients'], ['plans', 'Plans', ''], ['chat', 'Chat', ''], ['me', 'Me', 'mypage']].map(([k, l, to]) => tab(k, l, to, active)).join('\n')}
 </nav>`;
 
 const backBar = (label, right = '') => `<div style="flex: none; display: flex; align-items: center; gap: 4px; min-height: 52px; padding: 0 12px 0 4px; border-bottom: 1px solid var(--rule)">
@@ -87,7 +99,7 @@ const MORE = (label, sub, handler) => `<button class="rw" onClick="{{${handler}}
 <span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">${label}</span><span style="display: block; font-size: 12.5px; color: var(--ink3)">${sub}</span></span>
 <span aria-hidden="true" style="flex: none; color: var(--teal)">›</span>
 </button>`;
-const board = `${title('Coaches', '')}
+const board = `${title('Coaches')}
 ${areaNav('board')}
 <div class="sc">
 <section class="p" style="margin: 0 16px; padding: 16px">
@@ -116,17 +128,16 @@ ${EXAMPLE}
 </div>
 ${memberTabs}`;
 
-const coaches = `${title('Coaches', '9 coaches')}
-${areaNav('coaches')}
+const coaches = `${backBar('All 9 coaches')}
 <div class="sc">
-${IF('landing.on', `<div class="p" style="display: flex; align-items: flex-start; gap: 8px; margin: 0 16px 12px; padding: 12px 4px 12px 14px; border-color: var(--teal)">
+${IF('landing.on', `<div class="p" style="display: flex; align-items: flex-start; gap: 8px; margin: 12px 16px 0; padding: 12px 4px 12px 14px; border-color: var(--teal)">
 <div style="flex: 1; min-width: 0">
 <div style="font-weight: 600; color: var(--teal)">{{landing.title}}</div>
 <div style="margin-top: 2px; font-size: 12.5px; line-height: 1.45; color: var(--ink2)">{{landing.sub}}</div>
 </div>
 <button class="bk" onClick="{{landing.dismiss}}" aria-label="Close" style="margin-top: -10px">×</button>
 </div>`)}
-<div class="hs" style="padding-bottom: 10px">
+<div class="hs" style="padding-top: 12px; padding-bottom: 10px">
 ${CHIPS('sorts', 4)}
 </div>
 <p style="margin: 0; padding: 0 16px 12px; font-size: 12.5px; line-height: 1.5; color: var(--ink3)">{{fitNote}}</p>
@@ -175,13 +186,10 @@ ${FOR('pf.stats', 's', 6, `<div>
 </div>`)}
 </div>
 <div style="${SECTION}">
-<div style="display: flex; align-items: baseline; gap: 10px">
-<span class="n" style="font-size: 28px; font-weight: 600; line-height: 1; color: {{pf.spotTone}}">{{pf.spotBig}}</span>
-<span style="color: var(--ink2)">{{pf.spotLabel}}</span>
-</div>
+${IF('pf.fullOn', `<div style="font-weight: 600">Full right now <span style="font-weight: 400; color: var(--ink2)">· {{pf.spotLabel}}</span></div>`)}
 ${IF('pf.slotsOn', `<div>
-<div class="l" style="margin-top: 16px">Open intro times · free, 20 minutes</div>
-<div class="hs" style="margin: 8px -16px 0">
+<h3 class="h2" style="font-size: 15px">Book a free 20-minute intro</h3>
+<div class="hs" style="margin: 10px -16px 0">
 ${FOR('pf.slots', 's', 5, `<button class="c" onClick="{{s.pick}}">{{s.label}}</button>`)}
 </div>
 </div>`, true)}
@@ -315,19 +323,14 @@ const LEG = (dash, k) => `<div style="display: flex; align-items: center; gap: 8
 <span style="flex: 1; min-width: 0; font-weight: 600">{{cp.${k}.name}}</span>
 <span class="n" style="font-size: 13px">{{cp.${k}.val}}</span>
 </div>`;
-const compare = `${title('Coaches', 'Side by side')}
-${areaNav('compare')}
+const compare = `${backBar('Compare two coaches')}
 <div class="sc">
-<div class="l" style="padding: 0 16px 6px">First coach</div>
+<div style="padding: 14px 16px 8px; color: var(--ink2)">Tap a coach to swap them in</div>
 <div class="hs">
-${CHIPS('cp.pickA', 9)}
-</div>
-<div class="l" style="padding: 12px 16px 6px">Second coach</div>
-<div class="hs">
-${CHIPS('cp.pickB', 9)}
+${CHIPS('cp.picks', 9)}
 </div>
 <section class="p" style="margin: 12px 16px 0">
-<div class="l" style="display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 12px 14px"><span>Side by side</span><span>{{cp.a.first}}</span><span>{{cp.b.first}}</span></div>
+<div class="l" style="display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 12px 14px"><span></span><span style="font-size: 15px; font-weight: 600; color: var(--ink)">{{cp.a.first}}</span><span style="font-size: 15px; font-weight: 600; color: var(--ink)">{{cp.b.first}}</span></div>
 ${FOR('cp.rows', 'r', 9, `<div style="display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: center; min-height: 44px; padding: 0 14px; border-top: 1px solid var(--rule)">
 <span style="font-size: 13px; color: var(--ink2)">{{r.k}}</span>
 <span class="n" style="font-size: 12.5px; color: {{r.aTone}}">{{r.a}}</span>
@@ -343,11 +346,10 @@ ${EXAMPLE}
 </div>
 ${memberTabs}`;
 
-const calendar = `${title('Coaches', 'December 2026')}
-${areaNav('calendar')}
+const calendar = `${backBar('What’s on')}
 <div class="sc">
-<div class="hs" style="padding-bottom: 4px">
-${CHIPS('cal.filters', 5)}
+<div class="hs" style="padding-top: 12px; padding-bottom: 4px">
+${CHIPS('cal.two', 2)}
 </div>
 ${FOR('cal.events', 'e', 8, `<div>
 ${IF('e.hasHead', `<div class="l" style="padding: 16px 16px 8px; color: var(--ink)">{{e.head}}</div>`, true)}
@@ -365,10 +367,10 @@ ${EXAMPLE}
 </div>
 ${memberTabs}`;
 
-const watch = `${title('Coaches', 'Yours')}
+const watch = `${title('Coaches')}
 ${areaNav('watch')}
 <div class="sc">
-<div class="l" style="padding: 0 16px 8px">Your watchlist</div>
+<div style="padding: 8px 16px; font-weight: 600; font-size: 16px">Saved coaches</div>
 ${FOR('wt.coaches', 'w', 3, `<div style="display: flex; align-items: center; border-top: 1px solid var(--rule)">
 <button onClick="{{w.open}}" style="flex: 1; min-width: 0; min-height: 60px; display: flex; align-items: center; gap: 10px; padding: 0 0 0 16px; background: none; border: 0; text-align: left">
 <span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">{{w.name}}</span><span style="display: block; font-size: 12px; color: var(--ink3)">{{w.sub}}</span></span>
@@ -376,8 +378,8 @@ ${FOR('wt.coaches', 'w', 3, `<div style="display: flex; align-items: center; bor
 </button>
 <button class="bk" onClick="{{w.drop}}" aria-label="{{w.dropAria}}" style="width: 52px; color: var(--teal)">★</button>
 </div>`)}
-${IF('wt.noCoaches', NOTE('Nothing watched yet. Press ☆ on a coach to keep an eye on them.'))}
-<div class="l" style="padding: 20px 16px 8px; border-top: 1px solid var(--rule)">Booked, alerts and reminders</div>
+${IF('wt.noCoaches', NOTE('No saved coaches yet. Press ☆ on a coach to save them.'))}
+<div style="padding: 22px 16px 8px; font-weight: 600; font-size: 16px">Booked and reminders</div>
 ${FOR('wt.notes', 'a', 3, `<div style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--rule)">
 <span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">{{a.title}}</span><span style="display: block; font-size: 12.5px; color: var(--ink2)">{{a.sub}}</span></span>
 <span class="l" style="flex: none; color: {{a.tone}}">{{a.tag}}</span>
@@ -388,7 +390,7 @@ ${EXAMPLE}
 ${memberTabs}`;
 
 // ───────────────────────── Coach screens ─────────────────────────
-const dash = `${title('Today', 'Maya Okafor')}
+const dash = `${title('Today')}
 <div class="sc">
 <section class="p" style="margin: 6px 16px 0; padding: 6px 14px">
 <div style="padding: 10px 0 6px; font-weight: 600; font-size: 16px">Do next</div>
@@ -421,7 +423,7 @@ ${EXAMPLE}
 ${coachTabs('today')}`;
 
 const thumb = (k, label) => `<button onClick="{{my.set.${k}}}" aria-label="${label}" style="flex: 1; min-width: 0; height: 64px; padding: 0; border: 2px solid {{my.bd.${k}}}; border-radius: 8px; overflow: hidden; background: none"><img src="${IMG[k]}" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover"></button>`;
-const mypage = `${backBar('Make it yours', `<button class="c" onClick="{{my.save}}" style="color: {{my.saveTone}}; border-color: {{my.saveBd}}">{{my.saveLabel}}</button>`)}
+const mypage = `${title('Me', `<span style="margin-left: auto; padding-right: 8px"><button class="c" onClick="{{my.save}}" style="color: {{my.saveTone}}; border-color: {{my.saveBd}}">{{my.saveLabel}}</button></span>`)}
 <div class="sc">
 <button class="rw" onClick="{{nav.business}}" style="min-height: 60px; border-top: 0; border-bottom: 1px solid var(--rule)">
 <span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">Business</span><span style="display: block; font-size: 12.5px; color: var(--ink2)">You keep $5,460 this month · next payout $1,320 on Friday</span></span>
@@ -442,18 +444,18 @@ ${FOR('my.chips', 'x', 5, CHIP('{{x.t}}'))}
 <div aria-hidden="true" style="display: flex; align-items: center; justify-content: center; min-height: 40px; margin-top: 12px; border-radius: 8px; background: var(--acc); color: #04211e; font-weight: 600">Book free intro</div>
 </div>
 </div>
-<div class="l" style="padding: 18px 16px 8px">Background photo</div>
+<div style="padding: 22px 16px 10px; font-weight: 600; font-size: 16px">Background photo</div>
 <div style="display: flex; gap: 8px; padding: 0 16px">
 ${thumb('a', 'Studio photo')}
 ${thumb('b', 'Gym photo')}
 ${thumb('c', 'Training photo')}
 <button onClick="{{my.set.none}}" style="flex: 1; min-width: 0; height: 64px; padding: 0; border: 2px solid {{my.bd.none}}; border-radius: 8px; background: var(--panel2); font-size: 12px">None</button>
 </div>
-<div class="l" style="padding: 18px 16px 8px">Your colour</div>
+<div style="padding: 22px 16px 10px; font-weight: 600; font-size: 16px">Your colour</div>
 <div style="display: flex; gap: 12px; padding: 0 16px">
 ${FOR('my.swatches', 's', 4, `<button onClick="{{s.pick}}" aria-label="{{s.name}}" style="width: 48px; height: 48px; padding: 0; border-radius: 50%; border: 3px solid {{s.bd}}; background: {{s.hex}}"></button>`)}
 </div>
-<div class="l" style="padding: 18px 16px 8px">What members see</div>
+<div style="padding: 22px 16px 10px; font-weight: 600; font-size: 16px">What members see</div>
 ${FOR('my.toggles', 'g', 5, `<button class="rw" onClick="{{g.flip}}" role="switch" aria-checked="{{g.on}}" style="min-height: 56px">
 <span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">{{g.label}}</span><span style="display: block; font-size: 12px; color: var(--ink3)">{{g.sub}}</span></span>
 <span aria-hidden="true" style="flex: none; position: relative; width: 44px; height: 26px; border-radius: 13px; background: {{g.track}}"><span style="position: absolute; top: 3px; left: {{g.x}}; width: 20px; height: 20px; border-radius: 50%; background: {{g.knob}}"></span></span>
@@ -466,19 +468,11 @@ ${FOR('my.toggles', 'g', 5, `<button class="rw" onClick="{{g.flip}}" role="switc
 ${coachTabs('me')}`;
 
 const CLIP = 'white-space: nowrap; overflow: hidden; text-overflow: ellipsis';
-const leaderboard = `${title('Coaches', 'Leaderboard')}
-${areaNav('leaderboard')}
+const leaderboard = `${backBar('Leaderboard')}
 <div class="sc">
-<div class="hs" style="padding-bottom: 12px">
+<div class="hs" style="padding-top: 12px; padding-bottom: 14px">
 ${CHIPS('lb.periods', 3)}
-<button class="c" onClick="{{lb.flipOnly}}" aria-pressed="{{lb.onlyOn}}" style="margin-left: auto; border-color: {{lb.onlyBd}}; color: {{lb.onlyInk}}">★ Watching</button>
-</div>
-<div style="display: flex; gap: 8px; padding: 0 16px 14px">
-${FOR('lb.podium', 'p', 3, `<button class="p" onClick="{{p.open}}" style="flex: 1; min-width: 0; padding: 12px 8px; text-align: center">
-<span class="n" style="display: block; font-size: 20px; font-weight: 600; color: {{p.rankTone}}">{{p.rank}}</span>
-<span style="display: block; margin-top: 4px; font-weight: 600; ${CLIP}">{{p.first}}</span>
-<span class="n" style="display: block; margin-top: 2px; font-size: 12px; color: var(--teal)">{{p.val}}</span>
-</button>`)}
+<button class="c" onClick="{{lb.flipOnly}}" aria-pressed="{{lb.onlyOn}}" style="margin-left: auto; border-color: {{lb.onlyBd}}; color: {{lb.onlyInk}}">★ Saved</button>
 </div>
 <div class="l" style="display: flex; gap: 10px; padding: 0 16px 8px"><span>{{lb.head}}</span><span style="margin-left: auto">{{lb.count}}</span></div>
 ${FOR('lb.rows', 'r', 9, `<div style="display: flex; align-items: center; border-top: 1px solid var(--rule)">
@@ -490,18 +484,15 @@ ${FOR('lb.rows', 'r', 9, `<div style="display: flex; align-items: center; border
 </button>
 <button class="bk" onClick="{{r.watch}}" aria-label="{{r.watchAria}}" style="width: 48px; color: {{r.watchTone}}">{{r.star}}</button>
 </div>`)}
-${IF('lb.none', NOTE('None of the coaches you watch are on this board yet.'))}
+${IF('lb.none', NOTE('None of your saved coaches are on this board yet.'))}
 ${NOTE('Ranked by Shape Score: what a coach gained in the window, or their total for All time.')}
 ${EXAMPLE}
 </div>
 ${memberTabs}`;
 
-const challenges = `${title('Coaches', 'Challenges')}
+const challenges = `${title('Coaches')}
 ${areaNav('challenges')}
 <div class="sc">
-<div class="hs" style="padding-bottom: 12px">
-${CHIPS('chl.tabs', 5)}
-</div>
 <div style="padding: 0 16px 16px">
 <section class="p" style="padding: 14px">
 <div style="display: flex; align-items: baseline; gap: 8px"><span class="l" style="color: var(--teal)">Featured</span><span class="n" style="margin-left: auto; font-size: 13px; color: var(--amber)">{{chl.f.clock}}</span></div>
@@ -517,7 +508,7 @@ ${CHIPS('chl.tabs', 5)}
 <div style="margin-top: 10px; font-size: 12.5px; color: var(--ink3)">{{chl.f.people}}</div>
 </section>
 </div>
-<div class="l" style="padding: 0 16px 8px">{{chl.head}}</div>
+<div style="padding: 4px 16px 8px; font-weight: 600; font-size: 16px">{{chl.head}}</div>
 ${FOR('chl.rows', 'k', 7, `<div style="display: flex; align-items: center; gap: 10px; padding: 8px 16px; border-top: 1px solid var(--rule)">
 <button onClick="{{k.open}}" style="flex: 1; min-width: 0; min-height: 60px; padding: 0; background: none; border: 0; text-align: left">
 <span style="display: block; font-weight: 600; line-height: 1.3">{{k.title}}</span>
@@ -530,7 +521,7 @@ ${EXAMPLE}
 </div>
 ${memberTabs}`;
 
-const MARKUP = Object.assign({ board, coaches, coach, book, program, leaderboard, challenges, compare, calendar, watch, dash, mypage }, more({ IF, FOR, title, backBar, CHIPS, SECTION, NOTE, EXAMPLE, KV, AVATAR, coachTabs }), more3({ IF, FOR, CHIPS, NOTE, EXAMPLE, KV, AVATAR, mTabs, backBar }));
+const MARKUP = Object.assign({ board, coaches, coach, book, program, leaderboard, challenges, compare, calendar, watch, dash, mypage }, more({ IF, FOR, title, backBar, CHIPS, SECTION, NOTE, EXAMPLE, KV, AVATAR, coachTabs }), more3({ IF, FOR, CHIPS, NOTE, EXAMPLE, KV, AVATAR, mTabs, backBar, title }));
 
 const LOGIC = `${LIB}
     const set = (o) => this.setState(o);
@@ -539,11 +530,11 @@ const LOGIC = `${LIB}
     const go = (to, extra) => () => set(Object.assign({ scr: to, hist: hist.concat([scr]) }, extra || {}));
     const top = (to) => () => set({ scr: to, hist: [] });
     // Where Back goes when a screen is the one the phone opened on.
-    const HOME = { dash: 'dash', mypage: 'dash', clients: 'dash', client: 'clients', addclient: 'clients', business: 'mypage', ready: 'dash', home: 'home', train: 'train', eat: 'eat', me: 'me', chat: 'chat', thread: 'chat', welcome: 'welcome', join1: 'welcome', join2: 'join1', inbox: 'join2', intent: 'intent', coaching: 'intent', health: 'coaching', login: 'welcome', coachdoor: 'join1', apply: 'coachdoor', sent: 'welcome' };
+    const HOME = { leaderboard: 'coaches', compare: 'coaches', calendar: 'coaches', dash: 'dash', mypage: 'dash', clients: 'dash', client: 'clients', addclient: 'clients', business: 'mypage', ready: 'dash', home: 'home', train: 'train', eat: 'eat', me: 'me', chat: 'chat', thread: 'chat', welcome: 'welcome', join1: 'welcome', join2: 'join1', inbox: 'join2', intent: 'intent', coaching: 'intent', health: 'coaching', login: 'welcome', coachdoor: 'join1', apply: 'coachdoor', sent: 'welcome' };
     const back = () => { if (scr === 'apply' && st.ap > 0) { set({ ap: st.ap - 1 }); return; } const h = hist.slice(); const to = h.length ? h.pop() : HOME[scr] || 'board'; set({ scr: to, hist: h }); };
     const is = {};
     /*SCREENS*/.forEach((k) => { is[k] = scr === k; });
-    const nav = { board: top('board'), coaches: top('coaches'), leaderboard: top('leaderboard'), challenges: top('challenges'), compare: top('compare'), calendar: top('calendar'), watch: top('watch'), dash: top('dash'), mypage: () => set({ scr: 'mypage', hist: ['dash'] }), clients: top('clients'), home: top('home'), train: top('train'), eat: top('eat'), me: top('me'), chat: top('chat'), business: () => set({ scr: 'business', hist: ['dash', 'mypage'] }) };
+    const nav = { board: top('board'), coaches: go('coaches'), leaderboard: go('leaderboard'), challenges: top('challenges'), compare: go('compare'), calendar: go('calendar'), watch: top('watch'), dash: top('dash'), mypage: () => set({ scr: 'mypage', hist: ['dash'] }), clients: top('clients'), home: top('home'), train: top('train'), eat: top('eat'), me: top('me'), chat: top('chat'), business: () => set({ scr: 'business', hist: ['dash', 'mypage'] }) };
     const chip = (label, on, pick) => ({ label, bd: on ? T : R, ink: on ? T : I2, bg: on ? 'var(--wash)' : 'transparent', pick });
     const kv = (k, v) => ({ k, v });
 /*PRE2*/
@@ -586,7 +577,7 @@ const LOGIC = `${LIB}
     const fLine = plot(sv, sr[0], sr[1], 330, 72, 6);
     const f = {
       ini: inits(cur.name), name: cur.name, role: cur.role + ' · ' + cur.city,
-      watch: flipWatch(cur.id), watchMark: watch[cur.id] ? '★' : '☆', watchTone: watch[cur.id] ? T : I, watchAria: (watch[cur.id] ? 'Stop watching ' : 'Watch ') + cur.name,
+      watch: flipWatch(cur.id), watchMark: watch[cur.id] ? '★' : '☆', watchTone: watch[cur.id] ? T : I, watchAria: (watch[cur.id] ? 'Remove from saved: ' : 'Save ') + cur.name,
       price: '$' + priceOf(cur), per: 'per ' + cur.per,
       week: cur.fresh ? 'Just listed' : full ? 'Full' : cur.wk ? '▲ ' + cur.wk + ' clients this week' : 'No change this week', tone: tone(cur),
       line: fLine, area: fill(fLine, 72), score: fmt(cur.score) + ' pts', chartLabel: 'Shape Score over the last 12 weeks for ' + cur.name,
@@ -647,7 +638,7 @@ const LOGIC = `${LIB}
     const pf = {
       name: cur.name, first, ini: inits(cur.name), role: cur.role + ' · ' + cur.city, tier: cur.tier, fit: cur.fit + '% fit', why: WHY[cur.id],
       pad: look.cover ? '110px' : '16px', fresh: cur.fresh,
-      watch: flipWatch(cur.id), watchMark: watch[cur.id] ? '★' : '☆', watchTone: watch[cur.id] ? T : I, watchAria: (watch[cur.id] ? 'Stop watching ' : 'Watch ') + cur.name,
+      watch: flipWatch(cur.id), watchMark: watch[cur.id] ? '★' : '☆', watchTone: watch[cur.id] ? T : I, watchAria: (watch[cur.id] ? 'Remove from saved: ' : 'Save ') + cur.name,
       hasOffer: !!cur.offer, offer: offerLine(cur),
       stats: [
         { k: 'Price', v: '$' + priceOf(cur), sub: cur.offer ? 'then $' + cur.offer.was : 'per ' + cur.per, tone: cur.offer ? A : I },
@@ -665,7 +656,7 @@ const LOGIC = `${LIB}
       spotBig: full ? 'Full' : String(left(cur)), spotTone: full ? C : left(cur) <= 4 ? A : I,
       spotLabel: full ? cur.waiting + ' on the waiting list' : 'spots left' + (look.show.clients ? ' of ' + cur.cap : ''),
       seatsOn: look.show.clients, seats: seatsOf(cur),
-      slotsOn: !full, slots: times.map((t, i) => ({ label: t, pick: go('book', { slot: i, mode: 'intro', step: 'pick' }) })),
+      fullOn: full, slotsOn: !full, slots: times.map((t, i) => ({ label: t, pick: go('book', { slot: i, mode: 'intro', step: 'pick' }) })),
       fitBig: cur.fit + '%',
       fitRows: [
         [cur.goal === myCat, cur.goal === myCat ? 'Coaches ' + myCat + ', your goal' : 'Coaches ' + cur.goal + ', not ' + myCat],
@@ -757,6 +748,8 @@ const LOGIC = `${LIB}
     const samePer = cur.per === cb.per;
     const short = [cur, cb].filter((c) => c.weeks < 12)[0];
     const cp = {
+      // One row of names: the two compared are lit, and a third one tapped takes the place of the first.
+      picks: COACHES.map((c) => chip(c.first, c.id === cur.id || c.id === cb.id, () => { if (c.id !== cur.id && c.id !== cb.id) set({ coach: cb.id, cmpB: c.id }); })),
       pickA: COACHES.map((c) => chip(c.first, c.id === cur.id, () => set({ coach: c.id, cmpB: c.id === cb.id ? cur.id : cb.id }))),
       pickB: COACHES.map((c) => chip(c.first, c.id === cb.id, () => set(c.id === cur.id ? { coach: cb.id, cmpB: c.id } : { cmpB: c.id }))),
       metrics: [['score', 'Shape Score'], ['clients', 'Clients']].map(([id, label]) => chip(label, id === cm, () => set({ cmetric: id }))),
@@ -784,6 +777,7 @@ const LOGIC = `${LIB}
     let lastDay = 0;
     const cal = {
       filters: [['all', 'Everything'], ['live', 'Live sessions'], ['launch', 'Launches'], ['challenge', 'Challenges'], ['watch', 'Coaches you watch']].map(([id, label]) => chip(label, id === calf, () => set({ calf: id }))),
+      two: [['all', 'Everything'], ['watch', 'From saved coaches']].map(([id, label]) => chip(label, id === calf, () => set({ calf: id }))),
       events: shown.map((e) => {
         const hasHead = e.day !== lastDay;
         lastDay = e.day;
@@ -807,7 +801,7 @@ const LOGIC = `${LIB}
       return {
         rank: x.rank, rankTone: x.rank <= 3 ? MEDAL[x.rank - 1] : I2, ini: inits(c.name), name: c.name, first: c.first, sub: c.tier + ' · ' + c.clients + ' clients',
         val: showVal(x.v, lbPeriod, 'score'), mv: c.fresh ? 'New' : mv > 0 ? '▲ ' + mv : mv < 0 ? '▼ ' + -mv : '—', mvTone: c.fresh ? A : mv > 0 ? T : mv < 0 ? C : G,
-        open: go('coach', { coach: c.id }), star: on ? '★' : '☆', watchTone: on ? T : I2, watchAria: (on ? 'Stop watching ' : 'Watch ') + c.name, watch: flipWatch(c.id),
+        open: go('coach', { coach: c.id }), star: on ? '★' : '☆', watchTone: on ? T : I2, watchAria: (on ? 'Remove from saved: ' : 'Save ') + c.name, watch: flipWatch(c.id),
       };
     };
     const lbRanked = board(lbPeriod, 'score', 'all');
@@ -851,7 +845,7 @@ const LOGIC = `${LIB}
     const wt = {
       coaches: watched.map((c) => ({
         name: c.name, sub: left(c) <= 0 ? 'Full · waiting list open' : left(c) + ' spots left · next intro ' + c.next,
-        move: move(c), tone: tone(c), open: go('coach', { coach: c.id }), drop: flipWatch(c.id), dropAria: 'Stop watching ' + c.name,
+        move: move(c), tone: tone(c), open: go('coach', { coach: c.id }), drop: flipWatch(c.id), dropAria: 'Remove from saved: ' + c.name,
       })),
       noCoaches: watched.length === 0, notes, noNotes: notes.length === 0,
     };
@@ -898,7 +892,7 @@ const LOGIC = `${LIB}
       set: { a: () => touch({ cover: 'a' }), b: () => touch({ cover: 'b' }), c: () => touch({ cover: 'c' }), none: () => touch({ cover: '' }) },
       bd: { a: sel(myCover === 'a'), b: sel(myCover === 'b'), c: sel(myCover === 'c'), none: sel(!myCover) },
       swatches: [['#e07a5f', 'Clay'], ['#34d6c5', 'Teal'], ['#d8b25a', 'Gold'], ['#8fb8ff', 'Sky']].map(([hex, name]) => ({ hex, name, bd: hex === myAccent ? I : 'transparent', pick: () => touch({ accent: hex }) })),
-      toggles: [['clients', 'Client count', 'How many you coach, and the seat map'], ['score', 'Shape Score', 'Your points and tier'], ['results', 'Client results', 'What your clients did, never their names'], ['reply', 'Reply time', 'How fast you usually answer'], ['stay', 'How long clients stay', 'Your average, in months']].map(([id, label, sub]) => {
+      toggles: [['clients', 'Client count', 'How many you coach'], ['score', 'Shape Score', 'Your points and tier'], ['results', 'Client results', 'What your clients did, never their names'], ['reply', 'Reply time', 'How fast you usually answer'], ['stay', 'How long clients stay', 'Your average, in months']].map(([id, label, sub]) => {
         const on = myShow[id];
         return { label, sub, on: on ? 'true' : 'false', track: on ? 'var(--acc)' : 'var(--seat)', x: on ? '21px' : '3px', knob: on ? '#04211e' : I2, flip: () => touch({ show: Object.assign({}, myShow, { [id]: !on }) }) };
       }),

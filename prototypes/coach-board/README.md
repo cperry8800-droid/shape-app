@@ -77,5 +77,11 @@ to another artboard is a plain `<a href="Name.dc.html">`.
   are simplified, the phone first (the owner: "need to focus on simplifying app first").
 - Written reviews stay off a coach's page for now, on the phone and the website (the owner,
   2026-12-15: "leave reviews off for now"). The rating and the count of reviews still show.
+- Finding your way (the owner, 2026-12-30: "as easy to navigate as possible", "clean", for the app).
+  Each tab opens with its name and the same three tools; a page inside a tab has its own name and a
+  Back (`backBar`) and no second menu; at most one row of buttons under a title; labels in sentence
+  case, one typeface. The bottom bar is the app's own, icons with no names under them (the owner:
+  "leave the icons with no names"); its names are `aria-label`s. "Saved" is the one word for a coach
+  you keep an eye on.
 - Two things hold whatever the look (the builder's call; the owner can overrule it): body weight
   gets no colour and no verdict, and food is only "done" and "left", never over or under.

@@ -342,3 +342,24 @@ console.log('coaches tab ok');
   v.nav.clients(); v = a.v(); assert.equal(v.cl.views.length, 3);
 }
 console.log('coach side ok');
+
+// Finding your way (owner, 2026-12-30: "as easy to navigate as possible"): a page inside a tab goes
+// Back to where it was opened from, one row of names picks the two coaches compared, Chat's two
+// places are two buttons, and the bottom bar is icons whose names only a screen reader hears.
+{
+  const a = load('Phone'); let v = a.v();
+  v.nav.coaches(); v = a.v(); assert.equal(on(v), 'coaches');
+  for (const k of ['leaderboard', 'compare', 'calendar']) { v.nav[k](); v = a.v(); assert.equal(on(v), k); v.back(); v = a.v(); assert.equal(on(v), 'coaches', 'Back from ' + k); }
+  v.nav.compare(); v = a.v();
+  const lit = () => v.cp.picks.filter((c) => c.ink === 'var(--teal)').map((c) => c.label);
+  assert.deepEqual(lit(), ['Maya', 'Leo']);
+  v.cp.picks.find((c) => c.label === 'Rae').pick(); v = a.v(); assert.deepEqual(lit(), ['Leo', 'Rae']); assert.equal(v.cp.b.first, 'Rae');
+  v.cp.picks.find((c) => c.label === 'Leo').pick(); v = a.v(); assert.deepEqual(lit(), ['Leo', 'Rae']);
+  v.nav.calendar(); v = a.v(); v.cal.two[1].pick(); v = a.v(); assert.ok(v.cal.events.length > 0 && v.cal.events.length < 8);
+  v.nav.chat(); v = a.v(); assert.equal(v.ch.unread, true); v.ch.tabs[1].pick(); v = a.v(); assert.ok(v.ch.is.channels); v.ch.tabs[0].pick(); v = a.v(); assert.ok(v.ch.is.team);
+  v.ch.threads[0].open(); v = a.v(); assert.equal(v.ch.unread, false);
+  const html = readFileSync(new URL('../project/Phone.dc.html', import.meta.url), 'utf8');
+  const bars = html.match(/<nav aria-label="Shape[^"]*" class="tb">[\s\S]*?<\/nav>/g); assert.ok(bars.length > 8);
+  for (const b of bars) { assert.ok(!/>[A-Z][a-z]+</.test(b), 'a name under an icon'); assert.equal((b.match(/<button/g) || []).length, (b.match(/aria-label="[A-Z]/g) || []).length - 1); }
+}
+console.log('finding your way ok');

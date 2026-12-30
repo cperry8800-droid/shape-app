@@ -502,6 +502,9 @@ test('Home reads top to bottom as the feed Home: Today\'s plan, the week\'s dots
   assert.match(feed, /function BSClientFeed\(\{ onProfile, role: roleProp, openRequest, embedded = false, children = null \}\) \{/);
   assert.match(client, /<BSPage>\n\s+\{embedded \? children : null\}/);
   assert.match(client, /\{tab === 'feed' && !embedded && \(/, 'the composer bar is on Home');
+  // Easy to navigate, clean (owner, 2026-12-30): under Home the feed opens with its two tabs alone.
+  assert.match(client, /<BSWallTop lensOnly=\{embedded\} wall=\{onWall\}/, "the feed's strip and chips are back on Home");
+  assert.match(client, /\{embedded \? null : railOn && feedType === 'all'/, 'the live story is back on Home');
   // A coach's own page is Coaches opened on their listing; with no listing to open, Coaches itself.
   assert.match(home, /new CustomEvent\('shape:openMarket', \{ detail: \{ role: c\.role === 'nutritionist' \? 'nutritionist' : 'trainer', coachId: id \} \}\)/);
   // ⚠ The Preview's sample member has a team: a trainer and a nutritionist.

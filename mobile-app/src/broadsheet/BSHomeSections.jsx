@@ -181,7 +181,12 @@ export function useBSHomeNextSession(coaches) {
 // (window._bsUseServerHabits), so a tick here is the page's tick. The rest open on the page; the title
 // opens it too. The signed-out preview shows the sample's habits, and a tick asks for an account (the
 // store's own gate).
+// Folded to its one line until the member opens it (owner, 2026-12-30: easy to navigate, clean), and it
+// stays as they left it on this device, so a member who ticks here every day opens it once.
 const BS_HS_HABIT_TICKS = 3;
+const BS_HS_HABITS_OPEN = 'bs_home_habits_open';
+function bsHabitsOpenRead() { try { return window.localStorage.getItem(BS_HS_HABITS_OPEN) === '1'; } catch (e) { return false; } }
+function bsHabitsOpenWrite(v) { try { window.localStorage.setItem(BS_HS_HABITS_OPEN, v ? '1' : '0'); } catch (e) {} }
 function useBSHomeHabitsFallback() { return { habits: [], status: 'ready', toggle: () => {} }; }
 export function BSHomeHabitsRow({ tweaks = {}, setTweak = () => {}, onOpen, tour, onTicked }) {
   const useHabits = (typeof window !== 'undefined' && window._bsUseServerHabits) || useBSHomeHabitsFallback;
@@ -207,13 +212,16 @@ export function BSHomeHabitsRowView({ habits = [], ready = true, onToggle, onOpe
   const ticks = list.slice(0, BS_HS_HABIT_TICKS);
   const more = list.length - ticks.length;
   const open = () => { if (typeof onOpen === 'function') onOpen(); };
+  const folds = ready && list.length > 0;
+  const [shown, setShown] = React.useState(bsHabitsOpenRead);
+  const flip = () => { const v = !shown; setShown(v); bsHabitsOpenWrite(v); };
   // A habit's line: its own words, and for a habit to avoid, "No" with it (smoking → No smoking). The
   // tick's own name is the habit as the member wrote it.
   const said = (h) => (h.type === 'avoid' ? tr('home:habits.avoidShort', { defaultValue: 'No {what}', what: h.name }) : h.name);
   const moreLabel = tr('home:habits.more', { defaultValue: '{count, plural, one {# more habit} other {# more habits}}', count: more });
   return (
     <div data-bs-home-habits="" data-tour={tour || undefined} style={{ marginTop: 14, paddingTop: 14, borderTop: `1px solid ${t.HAIR}` }}>
-      <button type="button" data-habits-head="" onClick={open} style={{ width: '100%', minHeight: 44, padding: 0, border: 0, background: 'transparent', cursor: 'pointer', textAlign: 'left', color: t.INK, display: 'flex', alignItems: 'center', gap: 10 }}>
+      <button type="button" data-habits-head="" onClick={folds ? flip : open} {...(folds ? { 'aria-expanded': shown } : {})} style={{ width: '100%', minHeight: 44, padding: 0, border: 0, background: 'transparent', cursor: 'pointer', textAlign: 'left', color: t.INK, display: 'flex', alignItems: 'center', gap: 10 }}>
         <span style={{ flex: 1, minWidth: 0 }}>
           <span style={{ display: 'block', fontFamily: t.DISPLAY, fontSize: 18, fontWeight: 700, lineHeight: 1.25 }}>{tr('home:slate.habitsHead', { defaultValue: 'Daily habits' })}</span>
           {!ready || !list.length ? (
@@ -221,9 +229,9 @@ export function BSHomeHabitsRowView({ habits = [], ready = true, onToggle, onOpe
           ) : null}
         </span>
         {ready && list.length ? <span data-habits-count="" style={{ flex: 'none', ...bsHomeMono(t, { fontWeight: 700, color: t.ACCENT, whiteSpace: 'nowrap' }) }}>{tr('home:focus.habitsDone', { defaultValue: '{done} of {total} done', done, total: list.length })}</span> : null}
-        {ready && !list.length ? <span aria-hidden="true" style={{ flex: 'none', color: t.INK50, fontSize: 20 }}>›</span> : null}
+        <span aria-hidden="true" data-habits-chevron="" style={{ flex: 'none', color: t.INK50, fontSize: 20, lineHeight: 1, transform: folds ? `rotate(${shown ? -90 : 90}deg)` : 'none' }}>›</span>
       </button>
-      {ready && ticks.length ? (
+      {folds && shown ? (
         <div style={{ marginTop: 6, display: 'flex', flexDirection: 'column', gap: 8 }}>
           {ticks.map((h) => (
             <div key={h.id} data-habit-row="" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -238,10 +246,10 @@ export function BSHomeHabitsRowView({ habits = [], ready = true, onToggle, onOpe
           ))}
         </div>
       ) : null}
-      {ready && more > 0 ? (
+      {folds && shown ? (
         <button type="button" data-habits-more="" onClick={open}
           style={{ width: '100%', minHeight: 44, marginTop: 4, padding: 0, border: 0, background: 'transparent', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 10, textAlign: 'left', fontFamily: t.DISPLAY, fontSize: 13, color: bsHomeInk(t, 0.66) }}>
-          <span style={{ flex: 1, minWidth: 0 }}>{moreLabel}</span>
+          <span style={{ flex: 1, minWidth: 0 }}>{more > 0 ? moreLabel : tr('marketplace:dir.seeAll', { defaultValue: 'See all' })}</span>
           <span aria-hidden="true" style={{ flex: 'none', color: t.INK50, fontSize: 20 }}>›</span>
         </button>
       ) : null}

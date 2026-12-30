@@ -4,12 +4,7 @@
 
 export const SCREENS3 = ['home', 'train', 'eat', 'me', 'chat', 'thread'];
 
-export const more3 = ({ IF, FOR, CHIPS, NOTE, EXAMPLE, KV, AVATAR, mTabs, backBar }) => {
-  const MAST = (kicker, h) => `<div style="flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 16px 0">
-<div style="flex: 1; min-width: 0"><div class="l">${kicker}</div><h1 style="margin: 2px 0 0; font-size: 24px; font-weight: 600; line-height: 1.15">${h}<span aria-hidden="true" style="color: var(--teal)">.</span></h1></div>
-<span class="l" aria-hidden="true" style="font-size: 16px; letter-spacing: 0; color: var(--teal)">✦</span>
-<span class="l" aria-hidden="true" style="font-size: 16px; letter-spacing: 0">⚙</span>
-</div>`;
+export const more3 = ({ IF, FOR, CHIPS, NOTE, EXAMPLE, KV, AVATAR, mTabs, backBar, title }) => {
   const CARD = 'margin: 12px 16px 0; padding: 14px';
   const LINK = (label, sub, handler) => `<${handler ? `button onClick="{{${handler}}}"` : 'div'} class="rw" style="min-height: 56px">
 <span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">${label}</span><span style="display: block; font-size: 12.5px; color: var(--ink3)">${sub}</span></span>
@@ -50,7 +45,7 @@ ${FOR('mw.days', 'd', 7, `<span style="display: grid; place-items: center; width
 </div>`);
   const HEAD = (t) => `<div style="padding: 20px 16px 8px; font-weight: 600; font-size: 16px">${t}</div>`;
 
-  const home = `${MAST('Fri 4 Dec', 'Home')}
+  const home = `${title('Home')}
 <div class="sc">
 <section class="p" style="${CARD}; margin-top: 6px">
 <div style="font-size: 12.5px; color: var(--ink2)">Up next · 6:00 pm · from Maya</div>
@@ -62,18 +57,16 @@ ${FOR('mw.days', 'd', 7, `<span style="display: grid; place-items: center; width
 ${DOTS}
 <span style="margin-left: auto; font-size: 12.5px; color: var(--ink2); text-align: right">2 of 4 this week<br>23-day streak</span>
 </div>
-<div style="display: flex; gap: 6px; padding: 14px 16px 12px">
-${CHIPS('fd.lenses', 2)}
-</div>
+<div style="height: 14px"></div>
 ${FOR('fd.items', 'x', 4, ACT('x'))}
 ${EXAMPLE}
 </div>
 ${mTabs('home')}`;
 
-  const train = `${MAST('Lower-body strength · week 5 of 8', 'Train')}
+  const train = `${title('Train')}
 <div class="sc">
 <section class="p" style="${CARD}; margin-top: 6px">
-<div style="font-size: 12.5px; color: var(--ink2)">Today · 6:00 pm · from Maya</div>
+<div style="font-size: 12.5px; color: var(--ink2)">Today · 6:00 pm · week 5 of 8</div>
 <h2 class="h2" style="margin-top: 4px; font-size: 22px; line-height: 1.2">Lower body: squat day</h2>
 <div style="margin-top: 12px">
 ${FOR('mt.moves', 'x', 5, `<div style="display: flex; gap: 12px; padding: 9px 0; border-top: 1px solid var(--rule)"><span style="flex: 1; min-width: 0">{{x.name}}</span><span style="flex: none; color: var(--ink2)">{{x.sets}}</span></div>`)}
@@ -89,7 +82,7 @@ ${EXAMPLE}
 </div>
 ${mTabs('train')}`;
 
-  const eat = `${MAST('Fri 4 Dec · from Rae', 'Eat')}
+  const eat = `${title('Eat')}
 <div class="sc">
 <section class="p" style="${CARD}; margin-top: 6px">
 <div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 22px; font-weight: 600">{{me2.big}}</span><span style="margin-left: auto; color: var(--ink2)">{{me2.left}} kcal left</span></div>
@@ -109,11 +102,11 @@ ${EXAMPLE}
 </div>
 ${mTabs('eat')}`;
 
-  const me = `<div class="sc">
-<div style="display: flex; align-items: center; gap: 12px; padding: 20px 16px 4px">
+  const me = `${title('Me')}
+<div class="sc">
+<div style="display: flex; align-items: center; gap: 12px; padding: 6px 16px 4px">
 <span aria-hidden="true" style="${AVATAR(56, 18)}; border-radius: 50%; background: var(--wash); color: var(--teal)">JR</span>
-<div style="flex: 1; min-width: 0"><h1 style="margin: 0; font-size: 22px; font-weight: 600; line-height: 1.15">Jo Rivera</h1><div style="margin-top: 2px; font-size: 13px; color: var(--ink2)">Brooklyn, NY · 142 workouts</div></div>
-<span class="l" aria-hidden="true" style="font-size: 16px; letter-spacing: 0">⚙</span>
+<div style="flex: 1; min-width: 0"><h2 class="h2" style="font-size: 20px; line-height: 1.15">Jo Rivera</h2><div style="margin-top: 2px; font-size: 13px; color: var(--ink2)">Brooklyn, NY · 142 workouts</div></div>
 </div>
 ${HEAD('This week')}
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 16px">
@@ -140,74 +133,30 @@ ${EXAMPLE}
 ${mTabs('me')}`;
 
   // ───────────────────────── Chat ─────────────────────────
-  const chat = `<div style="flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 16px 0">
-<button onClick="{{ch.flipSheet}}" aria-label="{{ch.placeAria}}" aria-expanded="{{ch.sheetOn}}" style="flex: 1; min-width: 0; min-height: 44px; padding: 0; background: none; border: 0; text-align: left"><span class="l" style="display: block">Chat · {{ch.elsewhere}}</span><span style="display: block; margin-top: 2px; font-size: 24px; font-weight: 600; line-height: 1.15">{{ch.place}}<span aria-hidden="true" style="color: var(--teal)">.</span> <span aria-hidden="true" style="font-size: 14px; color: var(--ink3)">{{ch.caret}}</span></span></button>
-<span class="l" aria-hidden="true" style="font-size: 16px; letter-spacing: 0; color: var(--teal)">✦</span>
-<span class="l" aria-hidden="true" style="font-size: 16px; letter-spacing: 0">⚙</span>
-</div>
+  // Its two places are two buttons, side by side: nothing is behind a menu.
+  const chat = `${title('Chat')}
 <div class="sc">
-${IF('ch.sheet', `<section class="p" style="margin: 6px 16px 12px; overflow: hidden">
-<div class="l" style="padding: 12px 14px 8px">Go to</div>
-${FOR('ch.places', 'p', 2, `<button class="rw" onClick="{{p.pick}}" style="min-height: 56px; background: {{p.bg}}">
-<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; color: {{p.ink}}">{{p.label}}</span><span style="display: block; font-size: 12.5px; color: var(--ink3)">{{p.sub}}</span></span>
-<span class="l" style="flex: none; color: {{p.tone}}">{{p.tag}}</span>
-</button>`)}
-</section>`)}
-${IF('ch.is.wall', `<div>
-<div class="hs" style="padding-top: 6px; padding-bottom: 10px">
-${CHIPS('ch.lenses', 2)}
-<span class="c" style="margin-left: auto; color: var(--teal)">＋ Post a PR</span>
+<div style="display: flex; gap: 6px; padding: 0 16px 12px">
+${CHIPS('ch.tabs', 2)}
+<span class="c" style="margin-left: auto; border-color: transparent; color: var(--teal)">＋ New</span>
 </div>
-<section class="p" style="margin: 0 16px; padding: 14px">
-<div class="l" style="display: flex; align-items: center; gap: 6px; color: var(--teal)">Live now<span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: var(--teal)"></span></div>
-<div style="display: flex; align-items: center; gap: 10px; margin-top: 8px">
-<span aria-hidden="true" style="${AVATAR(36, 13)}">KD</span>
-<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">Kai D. is on set 3 of 5</span><span style="display: block; font-size: 12.5px; color: var(--ink3)">24 min in · resting</span></span>
-<button class="c" onClick="{{ch.boost}}" style="color: {{ch.boostTone}}; border-color: {{ch.boostBd}}">{{ch.boostLabel}}</button>
-</div>
-<div style="margin-top: 10px; font-size: 12.5px; color: var(--ink2)">Also training: Mia V., Noor A.</div>
-</section>
-<div class="hs" role="group" aria-label="Filter by activity type" style="padding-top: 12px; padding-bottom: 4px">
-${CHIPS('ch.types', 6)}
-</div>
-${FOR('ch.posts', 'x', 6, `<div style="display: flex; gap: 10px; padding: 12px 8px 12px 16px; border-top: 1px solid var(--rule)">
-<span aria-hidden="true" style="${AVATAR(36, 13)}; background: {{x.avBg}}; color: {{x.avInk}}">{{x.ini}}</span>
-<span style="flex: 1; min-width: 0">
-<span style="display: flex; align-items: baseline; gap: 8px"><span style="font-weight: 600">{{x.who}}</span><span class="l">{{x.role}}</span><span class="l" style="margin-left: auto">{{x.when}}</span></span>
-<span style="display: block; margin-top: 3px; line-height: 1.4">{{x.what}}</span>
-<span class="l" style="display: block; margin-top: 6px; color: {{x.tone}}">{{x.tag}}</span>
-</span>
-<button class="bk" onClick="{{x.like}}" aria-label="{{x.likeAria}}" style="width: 48px; height: 48px; font-size: 13px; color: {{x.likeTone}}"><span class="n">{{x.heart}} {{x.likes}}</span></button>
-</div>`)}
-${IF('ch.noPosts', NOTE('Nothing of that kind from the people you follow yet.'))}
-</div>`, true)}
 ${IF('ch.is.team', `<div>
-<div style="display: flex; align-items: center; gap: 6px; padding: 6px 16px 10px">
-${CHIPS('ch.who', 3)}
-<span class="c" style="margin-left: auto; color: var(--teal)">＋ New</span>
-</div>
-<div class="l" style="padding: 0 16px 8px">{{ch.threadCount}}</div>
 ${FOR('ch.threads', 't', 3, `<button class="rw" onClick="{{t.open}}" style="align-items: flex-start; padding-top: 12px; padding-bottom: 12px">
-<span aria-hidden="true" style="${AVATAR(40, 14)}; background: var(--wash); color: var(--teal)">{{t.ini}}</span>
+<span aria-hidden="true" style="${AVATAR(40, 14)}; border-radius: 50%; background: var(--wash); color: var(--teal)">{{t.ini}}</span>
 <span style="flex: 1; min-width: 0">
 <span style="display: flex; align-items: baseline; gap: 8px"><span style="font-weight: 600">{{t.name}}</span><span class="l">{{t.kind}}</span><span class="l" style="margin-left: auto">{{t.when}}</span></span>
 <span style="display: block; margin-top: 3px; font-size: 13px; line-height: 1.4; color: {{t.ink}}">{{t.last}}</span>
 </span>
 <span class="l" style="flex: none; align-self: center; color: var(--teal)">{{t.badge}}</span>
 </button>`)}
-<div style="padding: 14px 16px 0"><span class="c" style="width: 100%; color: var(--ink2)">Start a conversation</span></div>
 </div>`)}
 ${IF('ch.is.channels', `<div>
-<div style="padding: 6px 16px 12px"><input class="in" type="search" placeholder="Search channels…" aria-label="Search channels" style="margin-top: 0; min-height: 44px; font-size: 14px"></div>
-<div class="l" style="display: flex; padding: 0 16px 8px"><span>The channels</span><span style="margin-left: auto">3 channels</span></div>
 ${FOR('ch.channels', 'k', 3, `<div style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-top: 1px solid var(--rule)">
 <span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600"># {{k.name}}</span><span style="display: block; font-size: 12.5px; color: var(--ink3)">{{k.sub}}</span></span>
 <span class="l" style="flex: none; color: var(--teal)">{{k.badge}}</span>
 ${IF('k.canJoin', `<button class="c" onClick="{{k.join}}" style="color: {{k.joinTone}}; border-color: {{k.joinBd}}">{{k.joinLabel}}</button>`)}
 </div>`)}
-<div style="padding: 14px 16px 0"><span class="c" style="width: 100%; color: var(--ink2)">Create channel</span></div>
 </div>`)}
-${IF('ch.is.other', NOTE('{{ch.otherNote}}'))}
 ${EXAMPLE}
 </div>
 ${mTabs('chat')}`;
@@ -297,6 +246,8 @@ export const LOGIC3 = `
     const threadsShown = THREADS.filter((t) => cwho === 'all' || (cwho === 'coaches') === (t[3] === 'coach'));
     const joinedCh = st.joinedCh || {};
     const ch = {
+      unread: teamNew > 0,
+      tabs: PLACES.map(([id, label]) => chip(label, id === cplace, () => set({ cplace: id }))),
       place: PLACES.find((p) => p[0] === cplace)[1], placeAria: PLACES.find((p) => p[0] === cplace)[1] + '. Choose another place in Chat',
       elsewhere: teamNew && cplace !== 'team' ? '1 unread elsewhere' : 'you are here',
       sheet: !!st.csheet, sheetOn: st.csheet ? 'true' : 'false', caret: st.csheet ? '▴' : '▾', flipSheet: () => set({ csheet: !st.csheet }),

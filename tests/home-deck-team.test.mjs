@@ -1078,6 +1078,29 @@ const HABITS = [
   { id: 'h5', name: 'Stretch', type: 'do', history: [] },
 ];
 const ticks = (d) => d.nodes().filter((n) => n.type === 'button' && n.props['data-habit-tick']);
+const habitsHead = (d) => d.nodes().find((n) => n.type === 'button' && n.props['data-habits-head'] != null);
+const unfold = (d) => d.click('Daily habits');
+
+test('Daily habits is one line until it is opened, and stays as the member left it', () => {
+  signIn();
+  const kept = new Map();
+  const had = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: (k) => (kept.has(k) ? kept.get(k) : null), setItem: (k, v) => { kept.set(k, String(v)); } } });
+  try {
+    const d = drive(S.BSHomeHabitsRowView, { habits: HABITS, todayIso: '2026-10-22' });
+    assert.equal(habitsHead(d).props['aria-expanded'], false);
+    assert.equal(ticks(d).length, 0, 'folded: no ticks');
+    assert.match(d.text, /^Daily habits2 of 5 done/, 'the count still shows');
+    unfold(d);
+    assert.equal(habitsHead(d).props['aria-expanded'], true);
+    assert.equal(ticks(d).length, 3);
+    // The next visit opens it as it was left.
+    const again = drive(S.BSHomeHabitsRowView, { habits: HABITS, todayIso: '2026-10-22' });
+    assert.equal(ticks(again).length, 3);
+    unfold(again);
+    assert.equal(ticks(drive(S.BSHomeHabitsRowView, { habits: HABITS, todayIso: '2026-10-22' })).length, 0);
+  } finally { if (had) Object.defineProperty(globalThis, 'localStorage', had); else delete globalThis.localStorage; signOut(); }
+});
 
 test('Daily habits: how many are done today, the first three a row each with its tick, and the rest on the page', () => {
   signIn();
@@ -1087,6 +1110,7 @@ test('Daily habits: how many are done today, the first three a row each with its
     const d = drive(S.BSHomeHabitsRowView, { habits: HABITS, ready: true, todayIso: '2026-10-22', tour: 'hero-habits', onToggle: (id) => toggled.push(id), onOpen: () => { opened += 1; } });
     assert.equal(d.nodes()[0].props['data-tour'], 'hero-habits');
     assert.match(d.text, /^Daily habits2 of 5 done/);
+    unfold(d);
     const list = ticks(d);
     assert.deepEqual(list.map((b) => [b.props['data-habit-tick'], b.props['aria-pressed'], b.props['aria-label']]), [
       ['done', true, 'Drink 3 glasses of water'],
@@ -1106,11 +1130,10 @@ test('Daily habits: how many are done today, the first three a row each with its
     assert.match(textOf(more), /^2 more habits/);
     assert.ok(more.props.style.minHeight >= 44);
     more.props.onClick();
-    d.nodes().find((n) => n.type === 'button' && /^Daily habits/.test(textOf(n))).props.onClick();
-    assert.equal(opened, 2, 'the rest and the title open the Habits page');
-    // Three or fewer: no more to open.
-    const three = drive(S.BSHomeHabitsRowView, { habits: HABITS.slice(0, 3), todayIso: '2026-10-22' });
-    assert.ok(!three.nodes().some((n) => n.props && n.props['data-habits-more'] != null));
+    assert.equal(opened, 1, 'the last line opens the Habits page');
+    // Three or fewer: the last line is still the page's door, with no count.
+    const three = unfold(drive(S.BSHomeHabitsRowView, { habits: HABITS.slice(0, 3), todayIso: '2026-10-22' }));
+    assert.match(textOf(three.nodes().find((n) => n.props && n.props['data-habits-more'] != null)), /^See all/);
     // Still reading: a dash, no ticks. None yet: add the first.
     const reading = drive(S.BSHomeHabitsRowView, { habits: [], ready: false, todayIso: '2026-10-22' });
     assert.match(reading.text, /Daily habits—/);
@@ -1118,6 +1141,10 @@ test('Daily habits: how many are done today, the first three a row each with its
     const empty = drive(S.BSHomeHabitsRowView, { habits: [], ready: true, todayIso: '2026-10-22' });
     assert.match(empty.text, /Daily habitsAdd your first/);
     assert.equal(ticks(empty).length, 0);
+    let first = 0;
+    const none = drive(S.BSHomeHabitsRowView, { habits: [], ready: true, todayIso: '2026-10-22', onOpen: () => { first += 1; } });
+    habitsHead(none).props.onClick();
+    assert.equal(first, 1, 'with no habit the title opens the page to add one');
   } finally { signOut(); }
 });
 
@@ -1133,6 +1160,7 @@ test('signed out, Daily habits shows the sample\'s habits as today\'s ticks', ()
     const d = drive(S.BSHomeHabitsRowView, { habits: [], ready: true, todayIso: '2026-10-22' });
     const done = rows.filter((h) => h.pattern[3] === 1).length;
     assert.match(d.text, new RegExp(`^Daily habits${done} of ${rows.length} done`));
+    unfold(d);
     const list = ticks(d);
     assert.deepEqual(list.map((b) => b.props['aria-label']), rows.slice(0, 3).map((h) => h.name));
     assert.deepEqual(list.map((b) => b.props['data-habit-tick']), rows.slice(0, 3).map((h) => (h.pattern[3] === 1 ? 'done' : 'open')));

@@ -22365,7 +22365,8 @@ const BS_CHAT_SIZES = Object.freeze({
 
 // `embedded` (owner, 2026-12-14: Home is the feed, "a strava for the gym"): the Wall alone, under the
 // children its host passes (Home's own top), on this component's page, so a profile or a thread opened from
-// a post still takes the whole page. Embedded it shows no Chat masthead, no places and no composer bar.
+// a post still takes the whole page. Embedded it shows no Chat masthead, no places and no composer bar, and
+// (owner, 2026-12-30: easy to navigate, clean) no online strip, type chips or live story: the two tabs, then posts.
 function BSClientFeed({ onProfile, role: roleProp, openRequest, embedded = false, children = null }) {
   const t = useBS();
   const tr = useShapeTr();
@@ -23380,7 +23381,7 @@ function BSClientFeed({ onProfile, role: roleProp, openRequest, embedded = false
           railOn is Settings → Preferences → "Online members" and the inline ×; hideRail and showRail are
           apply-then-persist, and neither is gated on sign-in (owner call, 2026-08-27: the preview is where
           the rail is reachable at all, and a demo tap writes the demo mirror key only). */}
-      <BSWallTop wall={onWall} railOn={railOn} people={railPeople} count={liftingNow}
+      <BSWallTop lensOnly={embedded} wall={onWall} railOn={railOn} people={railPeople} count={liftingNow}
         face={railFace} onFace={openRailPerson} onHide={hideRail} onShow={showRail}
         lenses={wallLenses} mode={feedMode} onMode={switchFeedMode}
         types={wallTypes} type={feedType} onType={setFeedType} typesLabel={tr('feed:type.filterAria', { defaultValue: 'Filter by activity type' })} />
@@ -23682,7 +23683,7 @@ function BSClientFeed({ onProfile, role: roleProp, openRequest, embedded = false
                   right now opens the Wall, with their live set and a boost. The rail's people (real ones
                   signed in, the preview's signed out), under All in Universal only (presence is not
                   filtered by follows), and hidden with the rail by the member's "Online members" choice. */}
-              {railOn && feedType === 'all' && feedMode === 'universal' ? (
+              {embedded ? null : railOn && feedType === 'all' && feedMode === 'universal' ? (
                 <BSWallTrainingNow people={railPeople} demo={!loggedIn}
                   avatar={(p) => <BSFacetAvatar flat size={24} c={t.INK} initial={bsInitials(p.name)} photo={railPhotoOf(p)} showRank={false} BG={t.PAPER} />}
                   onBoost={(p) => setBoostFor({ ...p, photoUrl: railPhotoOf(p), _profile: railProfileOf(p) })}

@@ -89,15 +89,24 @@ a:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid va
 .hs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 16px}
 .hs::-webkit-scrollbar{display:none}
 .p{background:var(--panel);border:1px solid var(--rule);border-radius:10px}
-.l{font:500 10px/1.3 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
-.n{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+.l{font-size:12.5px;line-height:1.35;color:var(--ink3)}
+.n{font-variant-numeric:tabular-nums}
 .c{flex:none;border:1px solid var(--rule);background:transparent;border-radius:8px;min-height:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;white-space:nowrap}
 .cta{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:50px;border:0;border-radius:10px;background:var(--acc);color:#04211e;font-weight:600;font-size:16px}
 .bk{flex:none;width:44px;height:44px;background:none;border:0;font-size:20px}
 .h2{margin:0;font-size:16px;font-weight:600}
 .rw{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:10px 16px;text-align:left;background:none;border:0;border-top:1px solid var(--rule)}
-.tb{flex:none;display:flex;border-top:1px solid var(--rule);background:var(--panel)}
-.tb>*{flex:1;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;background:none;border:0;font-size:11px;font-weight:500;color:var(--ink3)}`;
+.scr{position:relative}
+.scr:has(.tb) .sc{padding-bottom:88px;box-sizing:border-box}
+.tb{position:absolute;left:24px;right:24px;bottom:18px;z-index:5;display:flex;height:52px;padding:0 6px;box-sizing:border-box;border-radius:999px;border:1px solid rgba(234,243,242,.16);background:rgba(7,13,16,.95);box-shadow:0 8px 26px rgba(0,0,0,.5)}
+.tb>*{position:relative;flex:1;min-width:44px;display:grid;place-items:center;padding:0;background:none;border:0;color:var(--ink2)}
+.tb svg{position:relative;display:block}
+.tb [aria-current]{color:var(--bg)}
+.tb [aria-current]::before{content:"";position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:27%;background:var(--ink);transform:rotate(45deg)}
+.tb [aria-disabled]{opacity:.45}
+.tb .bdg{position:absolute;top:8px;left:calc(50% + 5px);width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 2px var(--bg)}
+.tl{flex:none;display:flex;align-items:center;gap:2px;margin-left:auto}
+.tl>*{display:grid;place-items:center;width:40px;height:44px;font-size:17px;color:var(--ink2)}`;
 
 // The example coaches and the helpers that read them. Pasted into each new screen's logic.
 export const LIB = `
