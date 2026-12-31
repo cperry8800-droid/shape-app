@@ -1,32 +1,34 @@
 // Shared pieces for the Coach Board preview: one head, one stylesheet per surface, the
 // site and coach headers, and the example data every new screen reads.
 
-export const FONT = '<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">';
+export const FONT = '<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700&display=swap" rel="stylesheet">';
 
 const LOGO = '<svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M2 1l9 5-9 5z" style="fill: currentColor"></path><path d="M20 8l-8 4.5 8 4.5z" style="fill: var(--teal)"></path></svg>SHAPE';
 const LOGO_STYLE = 'display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 15px; letter-spacing: .34em';
 const HEADER_STYLE = 'display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; padding: 6px 20px; border-bottom: 1px solid var(--rule)';
 const ON = ' style="color: var(--ink); box-shadow: inset 0 -2px 0 var(--teal)"';
 
-// The visitor's header: the four places in the coaches area, and the way into the coach's side.
+// The visitor's header: the phone's three places in the Coaches area (Find a coach, Challenges,
+// Saved), and the way into the coach's side. All coaches, the leaderboard, Compare and What's on
+// are a click down from Find a coach, so they light it.
+const UNDER = { coaches: 'board', leaderboard: 'board', compare: 'board', calendar: 'board' };
 export const webHeader = (active) => {
-  const item = (id, label, href) => `<a class="k" href="${href}"${id === active ? ON : ''}>${label}</a>`;
-  return `<header style="${HEADER_STYLE}">
+  const at = UNDER[active] || active;
+  const item = (id, label, href) => `<a class="k" href="${href}"${id === at ? ON : ''}>${label}</a>`;
+  return `<header style="border-bottom: 1px solid var(--rule)">
+<div style="width: 100%; max-width: 1040px; box-sizing: border-box; margin: 0 auto; padding: 6px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px">
 <a href="Main.dc.html" style="${LOGO_STYLE}">
 ${LOGO}</a>
 <nav aria-label="Coaches" style="display: flex; flex-wrap: wrap">
 ${item('board', 'Find a coach', 'Main.dc.html')}
-${item('coaches', 'All coaches', 'Coaches.dc.html')}
-${item('leaderboard', 'Leaderboard', 'Leaderboard.dc.html')}
 ${item('challenges', 'Challenges', 'Challenges.dc.html')}
-${item('calendar', 'Calendar', 'Calendar.dc.html')}
-${item('compare', 'Compare', 'Compare.dc.html')}
-${item('watchlist', 'Watchlist', 'Watchlist.dc.html')}
+${item('saved', 'Saved', 'Saved.dc.html')}
 </nav>
 <div style="margin-left: auto; display: flex; align-items: center; gap: 8px">
-<a class="c" href="Earn.dc.html" style="min-height: 40px${active === 'earn' ? '; border-color: var(--teal); color: var(--teal)' : ''}">For coaches</a>
-<a class="c" href="Login.dc.html" style="min-height: 40px${active === 'login' ? '; border-color: var(--teal); color: var(--teal)' : ''}">Log in</a>
-<a class="c" href="Join.dc.html" style="min-height: 40px; font-weight: 600; border-color: var(--teal); color: var(--teal); background: var(--wash)">Join free</a>
+<a class="k" href="Earn.dc.html"${active === 'earn' ? ON : ''}>For coaches</a>
+<a class="k" href="Login.dc.html">Log in</a>
+<a class="c" href="Join.dc.html" style="font-weight: 600; border-color: var(--teal); color: var(--teal); background: var(--wash)">Join free</a>
+</div>
 </div>
 </header>`;
 };
@@ -67,8 +69,8 @@ textarea{font:inherit;color:inherit}
 a:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .bd{--bg:#070d10;--panel:#0d161a;--panel2:#15242a;--rule:#213339;--ink:#eaf3f2;--ink2:#a9bcbb;--ink3:#8399a0;--teal:#34d6c5;--wash:rgba(52,214,197,.13);--amber:#e3a94a;--coral:#f0806e;--on:#04211e;--seat:#2b4047}
 .p{background:var(--panel);border:1px solid var(--rule);border-radius:8px}
-.l{font:500 10.5px/1.3 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
-.n{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+.l{font-size:12.5px;line-height:1.35;color:var(--ink3)}
+.n{font-variant-numeric:tabular-nums}
 .c{border:1px solid var(--rule);background:transparent;border-radius:6px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;box-sizing:border-box}
 .c:hover{border-color:var(--teal)}
 .k{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;font-weight:500;color:var(--ink2)}
@@ -307,6 +309,6 @@ ${logic}
 </html>
 `;
 
-export const FOOT = `<footer style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 20px; border-top: 1px solid var(--rule)">
-<span class="l" style="margin-left: auto">Example data · numbers made up for the mockup</span>
+export const FOOT = `<footer style="border-top: 1px solid var(--rule)">
+<div style="width: 100%; max-width: 1040px; box-sizing: border-box; margin: 0 auto; padding: 12px 24px"><span class="l">Example data · numbers made up for the mockup</span></div>
 </footer>`;

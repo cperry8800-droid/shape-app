@@ -227,20 +227,14 @@ ${FOOT}
       },
     };`,
 });
-export const PROFILE_H = 1250;
-export const PROFILE_NEW_H = 1160;
+export const PROFILE_H = 1265;
+export const PROFILE_NEW_H = 1180;
 export const profile = coachPage('maya', 'A coach’s page', PROFILE_H, '#e07a5f');
 export const profileNew = coachPage('nadia', 'The page of a coach who just listed', PROFILE_NEW_H, '#d8b25a');
 
 // ───────────────────────── Compare ─────────────────────────
 // Two coaches and one table. ✓ marks the better of the two on each line.
-export const COMPARE_H = 1140;
-const PICK = (label, list) => `<div>
-<div style="${SMALL}">${label}</div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px">
-${CHIPS(list, 9)}
-</div>
-</div>`;
+export const COMPARE_H = 1080;
 const OPEN = (file) => `<a class="c" href="${file}" style="width: 100%; justify-content: center; min-height: 44px">See {{s.first}}’s page</a>`;
 export const compare = page({
   title: 'Compare two coaches',
@@ -251,12 +245,15 @@ export const compare = page({
 ${webHeader('compare')}
 
 <main style="${NARROW}">
+<a href="Coaches.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin-bottom: -20px; color: var(--ink2)">← All coaches</a>
 ${TITLE('Compare', 'Two coaches, side by side.')}
 
-<section class="p" style="padding: 20px; display: flex; flex-direction: column; gap: 16px">
-${PICK('First coach', 'pickA')}
-${PICK('Second coach', 'pickB')}
-</section>
+<div>
+<div style="color: var(--ink2)">Pick a coach to swap them in</div>
+<div role="group" aria-label="Pick a coach to swap them in" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px">
+${CHIPS('picks', 9)}
+</div>
+</div>
 
 <section class="p" style="overflow: hidden">
 <div class="g" style="min-height: 60px"><span style="${SMALL}">Side by side</span><span style="font-weight: 600">{{a.name}}</span><span style="font-weight: 600">{{b.name}}</span></div>
@@ -288,14 +285,14 @@ ${FOOT}
     const samePer = a.per === b.per;
     const side = (c) => ({ first: c.first, name: c.name, toMaya: c.id === 'maya', toNadia: c.id === 'nadia', noPage: c.id !== 'maya' && c.id !== 'nadia' });
     return {
-      pickA: COACHES.map((c) => chip(c.first, c.id === a.id, () => set({ a: c.id, b: c.id === b.id ? a.id : b.id }))),
-      pickB: COACHES.map((c) => chip(c.first, c.id === b.id, () => set(c.id === a.id ? { a: b.id, b: c.id } : { b: c.id }))),
+      // One row of names, as on the phone: the two compared are lit, and a third one picked takes the place of the first.
+      picks: COACHES.map((c) => chip(c.first, c.id === a.id || c.id === b.id, () => { if (c.id !== a.id && c.id !== b.id) set({ a: b.id, b: c.id }); })),
       a: side(a), b: side(b), sides: [side(a), side(b)],
       rows: [
         crow('Fit for you', a.fit + '%', b.fit + '%', a.fit, b.fit, true),
         crow('Price', '$' + priceOf(a) + '/' + a.per, '$' + priceOf(b) + '/' + b.per, samePer ? priceOf(a) : null, samePer ? priceOf(b) : null, false),
         crow('Clients', a.clients + ' of ' + a.cap, b.clients + ' of ' + b.cap),
-        crow('New this week', a.wk ? '▲ ' + a.wk : '—', b.wk ? '▲ ' + b.wk : '—', a.wk, b.wk, true),
+        crow('New this week', String(a.wk), String(b.wk), a.wk, b.wk, true),
         crow('Spots left', left(a) <= 0 ? 'Full' : String(left(a)), left(b) <= 0 ? 'Full' : String(left(b)), left(a), left(b), true),
         crow('Rating', a.rating == null ? 'New' : a.rating + '/10', b.rating == null ? 'New' : b.rating + '/10', a.rating, b.rating, true),
         crow('Replies in', a.reply, b.reply, a.replyH, b.replyH, false),
@@ -307,7 +304,7 @@ ${FOOT}
 
 // ───────────────────────── Make it yours ─────────────────────────
 // The coach's side of her page: a photo, a colour, and five switches for what members see.
-export const CUSTOMIZE_H = 980;
+export const CUSTOMIZE_H = 995;
 const THUMB = (k, label) => `<button onClick="{{my.set.${k}}}" aria-label="${label}" aria-pressed="{{my.on.${k}}}" style="flex: 1; min-width: 0; height: 64px; padding: 0; overflow: hidden; border: 2px solid {{my.bd.${k}}}; border-radius: 8px; background: var(--panel2)"><img src="${IMG[k]}" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover"></button>`;
 export const customize = page({
   title: 'Make it yours',

@@ -1,22 +1,22 @@
 # Coach Board preview: the build files
 
-Throwaway. These scripts write the click-through preview that began as the Coach Board idea (the
-coaches area restyled as a trading-style board) and is now the simpler look the owner asked for
-on 2026-12-14, "a Strava for the gym". The preview is a Claude artifact, not product code:
-nothing here ships, and nothing in `public/`, `src/` or `mobile-app/` reads it. The design is
-not approved yet; no product code is written until the owner approves a design doc.
+Throwaway. These scripts write the click-through preview of the new website and app. It began as
+the coaches area restyled as a trading-style board; the owner dropped that idea on 2026-12-31
+("forget the liquid idea, just need to simplify"), and every page now has one simple look, "a Strava
+for the gym" (2026-12-14). The preview is a Claude artifact, not product code: nothing here ships,
+and nothing in `public/`, `src/` or `mobile-app/` reads it. No website code is written until the
+owner approves a design doc.
 
 - The artifact: "Shape Coach Board mockups", slug `4b10ac26-e2a0-4bda-a82a-d76badf8cb72`.
 - All data in it is made up and says so on every screen.
 
 ## Layout
 
-- `orig/` the first six screens as first drawn. `build/patch.mjs` rewrites one of them (All
-  coaches), each replacement required to match exactly once. The rest are no longer built from
-  `orig/`: `web5.mjs` and `web6.mjs` draw them.
 - `build/lib.mjs` shared pieces: the two website headers, the styles, the example coaches and
   their helpers (`LIB`, pasted into each screen's logic), and `page()`.
-- `build/web.mjs`, `web2.mjs`, `web3.mjs` the website screens written from scratch.
+- `build/web2.mjs` All coaches, Leaderboard, Challenges, Saved, What's on (`Calendar`), a program and
+  Coach on Shape (`Earn`).
+- `build/web3.mjs` the flow map, Join free, Apply to coach and Log in.
 - `build/web4.mjs` the member's own pages (Home, Train, Eat, Me: the phone's tabs on a wide
   screen), for the example member Jo, who is "Jo R." on Maya's Clients page and Today.
 - `build/web5.mjs` Find a coach (`Main`, and `Light`), and the coach's Today, Clients and Business.
@@ -41,10 +41,10 @@ not approved yet; no product code is written until the owner approves a design d
 ## Run
 
 ```bash
-cd prototypes/coach-board/build && node build.mjs && node check.mjs Main Light Coaches Profile ProfileNew Dashboard Customize Compare Calendar Program Leaderboard Challenges Watchlist Earn Flow Join Apply Login Clients Business MyToday MyWorkouts MyNutrition Me Phone AppProfile AppCompare AppCalendar AppLeaderboard AppChallenges AppDash AppMyPage AppWelcome AppJoin AppQuestions AppLogin AppCoachDoor AppApply AppReview AppReady AppClients AppBusiness AppHome AppTrain AppEat AppMe AppChat AppThread && node flows.mjs && node canvas.mjs
+cd prototypes/coach-board/build && node build.mjs && node check.mjs Main Light Coaches Profile ProfileNew Dashboard Customize Compare Calendar Program Leaderboard Challenges Saved Earn Flow Join Apply Login Clients Business MyToday MyWorkouts MyNutrition Me Phone AppProfile AppCompare AppCalendar AppLeaderboard AppChallenges AppDash AppMyPage AppWelcome AppJoin AppQuestions AppLogin AppCoachDoor AppApply AppReview AppReady AppClients AppBusiness AppHome AppTrain AppEat AppMe AppChat AppThread && node flows.mjs && node canvas.mjs
 ```
 
-Every artboard must print `ok`, and `flows.mjs` must end with `coach side ok`. A new artboard
+Every artboard must print `ok`, and `flows.mjs` must end with `finding your way ok`. A new artboard
 goes in `build.mjs`, in the `check.mjs` list above, and in `canvas.mjs`.
 
 ## Publish
@@ -64,17 +64,17 @@ to another artboard is a plain `<a href="Name.dc.html">`.
 - Each page's height in its markup, its `$preview` and its canvas frame is the height
   `still.mjs` measures, so nothing is cut off. Run it with `NATURAL=1` to measure a page without its
   own min-height, and measure the tallest state a page can reach.
+- No trading look, anywhere (the owner, 2026-12-31: "forget the liquid idea, just need to simplify").
+  No ticker, table of figures, chart wall, up and down arrows, countdown tile or capitals in a
+  typewriter face, and no trading words (the Board, watching, watchlist).
 - The website follows the phone (the owner, 2026-12-14: the phone became "a Strava for the gym",
-  then "simplify website so data matches"). The member's pages, Find a coach, and the coach's
-  Today, Clients, Business and Make it yours, a coach's page and Compare are each the phone's
-  screen set out for a wide screen: a short
-  column of cards and lists, plain sentence-case labels, at most three numbers together, no ticker
-  and no chart wall (`CALM_CSS` and the `c*` helpers in `lib.mjs`). One card a page may take the
-  teal ring: the thing to do next. Their figures are the phone's own, and `flows.mjs` compares the
-  two: change a figure in `app*.mjs` and change it in `web4.mjs`, `web5.mjs` or `web6.mjs`.
-- The other website pages (All coaches, Calendar, Program, Leaderboard, Challenges, Watchlist,
-  Earn) still carry the trading look. They follow once the phone's versions
-  are simplified, the phone first (the owner: "need to focus on simplifying app first").
+  then "simplify website so data matches"). Every page past sign-up is the phone's screen set out for
+  a wide screen: a short column of cards and lists, plain sentence-case labels, at most three numbers
+  together, at most one row of buttons under a title (`CALM_CSS` and the `c*` helpers in `lib.mjs`).
+  One card a page may take the teal ring: the thing to do next. The visitor's menu is the phone's
+  three places (Find a coach, Challenges, Saved); the leaderboard, Compare and What's on are under
+  All coaches, each with a way back. The figures are the phone's own, and `flows.mjs` compares the
+  two: change a figure in `app*.mjs` and change it in the website's file.
 - Written reviews stay off a coach's page for now, on the phone and the website (the owner,
   2026-12-15: "leave reviews off for now"). The rating and the count of reviews still show.
 - Finding your way (the owner, 2026-12-30: "as easy to navigate as possible", "clean", for the app).

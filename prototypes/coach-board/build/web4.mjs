@@ -85,7 +85,7 @@ ${IF('x.hasPr', `<div style="display: flex; align-items: center; gap: 10px; marg
 </div>
 </article>`;
 
-export const myToday = page4('Member: Home', 1605, 'home', `${TITLE('Home', 'Friday, December 4')}
+export const myToday = page4('Member: Home', 1545, 'home', `${TITLE('Home', 'Friday, December 4')}
 
 <div style="${COLS}">
 <div style="${COL}">
@@ -96,9 +96,6 @@ ${H2('Lower body: squat day')}
 <a class="cta" href="MyWorkouts.dc.html" style="max-width: 280px; margin-top: 16px">See tonight’s workout</a>
 </section>
 
-<div role="group" aria-label="Whose workouts" style="display: flex; gap: 6px; margin-top: 8px">
-${FOR('lenses', 's', 2, `<button class="c" onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="border-color: {{s.bd}}; color: {{s.ink}}; background: {{s.bg}}">{{s.label}}</button>`)}
-</div>
 ${FOR('items', 'x', 4, ACT)}
 </div>
 
@@ -116,7 +113,6 @@ ${STAT('Streak', '23 days')}
 </aside>
 </div>`, `
     const boosted = st.boosts || {};
-    const lens = st.flens || 'following';
     const FEED = [
       ['f1', 'Jo Rivera', 'Monday · with Maya', 'Lower body: heavy squat', [['Time', '58 min'], ['Volume', '5,840 kg'], ['Sets', '18']], 'Squat · 100 kg × 3', 14, 3, true],
       ['f2', 'Kai D.', '3 hours ago · with Maya', 'Lower body', [['Time', '55 min'], ['Volume', '6,120 kg'], ['Sets', '20']], '', 6, 1, false],
@@ -124,8 +120,7 @@ ${STAT('Streak', '23 days')}
       ['f4', 'Tess W.', 'Yesterday', 'Easy 5 km before work', [['Time', '28:40'], ['Distance', '5.0 km'], ['Pace', '5:44 /km']], '', 9, 0, false],
     ];
     return {
-      lenses: [['following', 'Following'], ['you', 'You']].map(([id, label]) => chip(label, id === lens, () => set({ flens: id }))),
-      items: FEED.filter((f) => lens === 'following' || f[8]).map(([id, who, when, title, s, pr, boosts, comments, mine]) => ({
+      items: FEED.map(([id, who, when, title, s, pr, boosts, comments, mine]) => ({
         ini: inits(who), who, when, title, k1: s[0][0], v1: s[0][1], k2: s[1][0], v2: s[1][1], k3: s[2][0], v3: s[2][1], hasPr: !!pr, pr,
         comments: comments === 1 ? '1 comment' : comments + ' comments',
         avBg: mine ? 'var(--wash)' : 'var(--panel2)', avInk: mine ? T : I,

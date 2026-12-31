@@ -107,9 +107,9 @@ ${KEY('today', 'stays as it is, so it is not drawn here')}
 ${LANE('Member', 'Just looking', 'No account. Everything on this row is open to anyone.', [
     ['today', 'Home page', 'Shape’s home page. In the menu, Marketplace becomes Coaches.'],
     ['look', 'Find a coach', 'Their best fit first, then a short list by fit. One button books a free intro.', [['Find a coach', 'Main.dc.html']]],
-    ['fresh', 'Look around', 'Every coach in one table, the leaderboard, challenges, the calendar, two coaches side by side.', [['All coaches', 'Coaches.dc.html'], ['Leaderboard', 'Leaderboard.dc.html'], ['Challenges', 'Challenges.dc.html'], ['Calendar', 'Calendar.dc.html'], ['Compare', 'Compare.dc.html']]],
+    ['fresh', 'Look around', 'Every coach in one list, and from there the leaderboard, two coaches side by side, and what’s on. Challenges has its own place in the menu.', [['All coaches', 'Coaches.dc.html'], ['Leaderboard', 'Leaderboard.dc.html'], ['Compare', 'Compare.dc.html'], ['What’s on', 'Calendar.dc.html'], ['Challenges', 'Challenges.dc.html']]],
     ['look', 'A coach’s page', 'Their own photo and colour, six plain facts, your fit, client results, and the program behind a result.', [['Profile', 'Profile.dc.html'], ['See the program', 'Program.dc.html']]],
-    ['look', 'Shape asks for an account', 'At the first thing that needs one: booking an intro, hiring, watching a coach, joining a challenge.', [['Join free', 'Join.dc.html']]],
+    ['look', 'Shape asks for an account', 'At the first thing that needs one: booking an intro, hiring, saving a coach, joining a challenge.', [['Join free', 'Join.dc.html']]],
   ])}
 
 ${LANE('Member', 'Joins', 'A free account and no card, the same as today.', [
@@ -117,13 +117,13 @@ ${LANE('Member', 'Joins', 'A free account and no card, the same as today.', [
     ['today', 'Confirm email', 'A link in their inbox, then they are signed in.'],
     ['look', 'Back where they were', 'The intro they were booking is booked. It is the last step of Join free.'],
     ['look', 'Their own area', 'The phone’s tabs on a wide screen: Home is a feed of workouts with one thing up next. Train, Eat and Me each do one job. Log in lands them here.', [['Home', 'MyToday.dc.html'], ['Train', 'MyWorkouts.dc.html'], ['Eat', 'MyNutrition.dc.html'], ['Me', 'Me.dc.html'], ['Log in', 'Login.dc.html']]],
-    ['fresh', 'Back to coaches', 'The coaches they watch and their alerts, the challenges they joined, what is coming up.', [['Watchlist', 'Watchlist.dc.html'], ['Calendar', 'Calendar.dc.html']]],
+    ['fresh', 'Back to coaches', 'The coaches they saved, their alerts and reminders, and what is coming up.', [['Saved', 'Saved.dc.html'], ['What’s on', 'Calendar.dc.html']]],
   ])}
 
 ${LANE('Coach', 'Just looking', 'No account. A coach deciding whether Shape is worth it.', [
     ['today', 'Home page', 'Shape’s home page, then For coaches in the menu.'],
-    ['look', 'For coaches', 'What they would keep each month, with the fee rules as they are: 0% on their own clients, 15% on clients from Shape.', [['What you would earn', 'Earn.dc.html']]],
-    ['fresh', 'See the field', 'The leaderboard is open to them, and so is any coach’s page.', [['Leaderboard', 'Leaderboard.dc.html'], ['A coach’s page', 'Profile.dc.html']]],
+    ['look', 'For coaches', 'What they would keep each month, with the fee rules as they are: 0% on their own clients, 15% on clients from Shape.', [['Coach on Shape', 'Earn.dc.html']]],
+    ['fresh', 'See who coaches here', 'The leaderboard is open to them, and so is any coach’s page.', [['Leaderboard', 'Leaderboard.dc.html'], ['A coach’s page', 'Profile.dc.html']]],
     ['look', 'Apply', 'The button on For coaches leads here.', [['Apply to coach', 'Apply.dc.html']]],
   ])}
 
@@ -146,7 +146,7 @@ ${LANE('In the app', 'Member', 'The tabs stay Home, Train, Eat, Coaches, Chat, M
 ${LANE('In the app', 'Coach', 'The tabs stay Today, Clients, Plans, Chat, Me.', [
     ['look', 'Apply to coach', 'What they would keep, then seven steps: Role, You, Credentials, Documents, Specialty, Rates, Review.', [['Coach on Shape', 'AppCoachDoor.dc.html'], ['Apply', 'AppApply.dc.html']]],
     ['look', 'Shape reviews, then listing', 'The same review as on the website. Then payouts, a photo and a price put the page among the coaches.', [['Application sent', 'AppReview.dc.html'], ['Getting listed', 'AppReady.dc.html']]],
-    ['look', 'Today', 'What to do next, the live feed from their page, and the numbers.', [['Today', 'AppDash.dc.html']]],
+    ['look', 'Today', 'What to do next, who needs them, and what their clients just trained.', [['Today', 'AppDash.dc.html']]],
     ['look', 'Clients', 'Who needs the coach today, and which clients pay Shape’s fee.', [['Clients', 'AppClients.dc.html']]],
     ['look', 'Me: Make it yours, Business', 'Their look, cover photo and words, and the money. Plans and Chat stay as today.', [['Make it yours', 'AppMyPage.dc.html'], ['Business', 'AppBusiness.dc.html']]],
   ])}
@@ -186,7 +186,7 @@ ${plainHeader('Already have an account?', 'Log in', 'Login.dc.html')}
 <section style="flex: 1 1 380px; min-width: 0; padding-top: 10px">
 <span class="l" style="display: inline-block; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 20px; color: var(--teal)">Free account · no card</span>
 <h1 style="margin: 18px 0 0; font-size: 48px; font-weight: 600; line-height: 1.04; letter-spacing: -.01em">Join Shape.<br><span style="color: var(--teal)">Find your coach.</span></h1>
-<p style="margin: 16px 0 0; max-width: 460px; font-size: 16px; line-height: 1.5; color: var(--ink2)">A free account is all it takes to book an intro, hire a coach, watch a coach or join a challenge.</p>
+<p style="margin: 16px 0 0; max-width: 460px; font-size: 16px; line-height: 1.5; color: var(--ink2)">A free account is all it takes to book an intro, hire a coach, save a coach or join a challenge.</p>
 
 <div class="p" style="max-width: 460px; box-sizing: border-box; margin-top: 20px; padding: 14px 16px; border-color: var(--teal)">
 <div class="l" style="color: var(--teal)">You were in the middle of this</div>
@@ -283,7 +283,7 @@ ${NAV('back', 'create', 'Create account')}
 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px">
 <a class="cta" href="Profile.dc.html" style="flex: 1 1 200px; width: auto">Back to Maya’s page →</a>
 <a class="c" href="Main.dc.html" style="flex: 1 1 160px; justify-content: center; min-height: 48px; font-weight: 600">Find a coach →</a>
-<a class="c" href="Watchlist.dc.html" style="flex: 1 1 160px; justify-content: center; min-height: 48px; font-weight: 600">Your watchlist →</a>
+<a class="c" href="Saved.dc.html" style="flex: 1 1 160px; justify-content: center; min-height: 48px; font-weight: 600">Your saved coaches →</a>
 </div>
 <p style="margin: 16px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--ink3)">Your own Today, Workouts and Nutrition open from here too. This preview shows them for Jo, a member nine months in: <a href="MyToday.dc.html" style="color: var(--teal)">Jo’s Today →</a></p>
 <button class="c" onClick="{{restart}}" style="margin-top: 14px; color: var(--ink2)">Start the sign-up again</button>
@@ -454,7 +454,7 @@ ${NAV('back', 'submit', 'Send application')}
 <div>
 <div class="l" style="color: var(--teal)">✓ Sent</div>
 <h2 style="margin: 8px 0 0; font-size: 26px; font-weight: 600; line-height: 1.2">Application submitted.</h2>
-<p style="margin: 10px 0 0; max-width: 480px; line-height: 1.55; color: var(--ink2)">Our team reviews your credentials, usually in 2 to 3 business days. You get an email either way, and nothing shows on the Board until you are approved.</p>
+<p style="margin: 10px 0 0; max-width: 480px; line-height: 1.55; color: var(--ink2)">Our team reviews your credentials, usually in 2 to 3 business days. You get an email either way, and nothing shows on Shape until you are approved.</p>
 <div style="margin-top: 20px; padding: 14px 16px; border: 1px dashed var(--rule); border-radius: 8px">
 <div class="l">In this preview</div>
 <button class="cta" onClick="{{approve}}" style="margin-top: 10px">Skip ahead: Shape approved me →</button>

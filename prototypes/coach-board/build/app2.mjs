@@ -1,7 +1,7 @@
 // The app's ways in, and the coach's Clients and Business: first open, create account, the
 // first questions, sign in, apply to coach, Shape's review, getting listed. Each mirrors the
 // live app's steps (BSFirstRun, BSFirstRunSteps, iosAppBroadsheetProviderApply, BSProClients,
-// BSCoachBusiness) in the Board look. The client names and the money are the website pages'.
+// BSCoachBusiness) in the preview's own look. The client names and the money are the website pages'.
 
 export const SCREENS2 = ['welcome', 'join1', 'join2', 'inbox', 'intent', 'coaching', 'health', 'login', 'coachdoor', 'apply', 'sent', 'ready', 'clients', 'client', 'addclient', 'business'];
 
@@ -351,7 +351,7 @@ ${IF('rd.waiting', `<div style="padding: 16px 16px 0">
 <p style="margin: 8px 0 0; line-height: 1.5; color: var(--ink2)">Members can’t find or subscribe to you until your listing has:</p>
 </div>`, true)}
 ${IF('rd.live', `<div style="padding: 16px 16px 0">
-<div class="l" style="color: var(--teal)">Live · on the Board, marked New</div>
+<div class="l" style="color: var(--teal)">Live · marked New</div>
 <h2 class="h2" style="margin-top: 6px; font-size: 22px; line-height: 1.2">Your listing is in the marketplace.</h2>
 <p style="margin: 8px 0 0; line-height: 1.5; color: var(--ink2)">{{rd.liveText}}</p>
 </div>`)}
@@ -371,7 +371,7 @@ ${IF('rd.live', `<div style="display: flex; flex-direction: column; gap: 8px; pa
 <p style="margin: 6px 0 0; line-height: 1.5; color: var(--ink2)">Clients you coached before Shape pay no Shape fee. List them by the email they use on Shape. You can add or remove people until 2 Feb 2027, 60 days from joining; after that the list is fixed.</p>
 <button class="c" onClick="{{rd.toList}}" style="width: 100%; margin-top: 10px">List my existing clients</button>
 </section>
-${NOTE('Everyone else who signs up through Shape, from the Board, your link or an invite, pays Shape’s 15%.')}
+${NOTE('Everyone else who signs up through Shape, from Find a coach, your link or an invite, pays Shape’s 15%.')}
 ${EXAMPLE}
 </div>`;
 
@@ -460,7 +460,7 @@ ${EXAMPLE}
 <div class="sc">
 <div style="padding: 18px 16px 0">
 <div style="font-size: 12.5px; color: var(--ink2)">You keep this month</div>
-<div style="display: flex; align-items: baseline; gap: 10px; margin-top: 4px"><span style="font-size: 36px; font-weight: 600; line-height: 1">$5,460</span><span style="font-size: 13px; color: var(--teal)">▲ $380 on last month</span></div>
+<div style="display: flex; align-items: baseline; gap: 10px; margin-top: 4px"><span style="font-size: 36px; font-weight: 600; line-height: 1">$5,460</span><span style="font-size: 13px; color: var(--teal)">$380 more than last month</span></div>
 </div>
 <section class="p" style="margin: 16px 16px 0; padding: 14px">
 <div style="font-size: 16px; line-height: 1.4">The next payout, <b style="font-weight: 600">$1,320</b>, lands Friday.</div>
@@ -650,8 +650,8 @@ export const LOGIC2 = `
       levers: Object.keys(LEVERS).map((id) => ({ label: LEVERS[id][0], gain: '+$' + fmt(LEVERS[id][1]), on: id === lever ? 'true' : 'false', bd: id === lever ? T : R, ink: id === lever ? T : I, bg: id === lever ? 'var(--wash)' : 'transparent', pick: () => set({ lever: id }) })),
       planBig: '$' + fmt(5460 + LEVERS[lever][1]), planText: LEVERS[lever][2],
       planBest: lever === bestLever ? 'This is the lever that moves it most.' : 'The lever that moves it most is “' + LEVERS[bestLever][0] + '”.',
-      sources: bars([['Your own list', 16, 'var(--ink3)', ' clients'], ['The Board', 9, T, ' clients'], ['All coaches and search', 7, T, ' clients'], ['Challenges', 4, T, ' clients'], ['The leaderboard', 2, T, ' clients']], 16),
-      funnel: bars([['Saw you on the Board', 1940], ['Opened your page', 212], ['Booked an intro', 9], ['Became a client', 3]], 1940),
+      sources: bars([['Your own list', 16, 'var(--ink3)', ' clients'], ['Find a coach', 9, T, ' clients'], ['All coaches and search', 7, T, ' clients'], ['Challenges', 4, T, ' clients'], ['The leaderboard', 2, T, ' clients']], 16),
+      funnel: bars([['Saw you on Find a coach', 1940], ['Opened your page', 212], ['Booked an intro', 9], ['Became a client', 3]], 1940),
       rank: String(board('week', 'score', 'all').find((x) => x.c.id === 'maya').rank),
     };
 `;

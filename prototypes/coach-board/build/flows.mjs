@@ -97,13 +97,12 @@ const on = (v) => Object.keys(v.is).find((k) => v.is[k]);
   // Compare is the phone's table, line for line.
   const cw = load('Compare'); v = cw.v(); const ca = load('AppCompare'); w = ca.v();
   const lines = (l) => l.map((r) => [r.k, r.a, r.b, r.aTone, r.bTone]);
-  assert.equal(v.rows.length, 9); assert.deepEqual(lines(v.rows), lines(w.cp.rows)); assert.deepEqual(v.pickA.map((x) => x.label), w.cp.pickA.map((x) => x.label));
+  assert.equal(v.rows.length, 9); assert.deepEqual(lines(v.rows), lines(w.cp.rows)); assert.deepEqual(v.picks.map((x) => [x.label, x.on]), w.cp.picks.map((x) => [x.label, x.on || (x.bd === 'var(--teal)' ? 'true' : 'false')]));
   assert.equal(v.a.name, 'Maya Okafor'); assert.equal(v.b.name, 'Leo Martins'); assert.equal(v.rows[0].a, '94% ✓'); assert.equal(v.rows[1].b, '$105/session ✓');
   assert.ok(v.sides[0].toMaya && v.sides[1].noPage);
-  v.pickB[8].pick(); v = cw.v(); w.cp.pickB[8].pick(); w = ca.v(); assert.equal(v.b.name, 'Nadia Chen'); assert.ok(v.sides[1].toNadia); assert.deepEqual(lines(v.rows), lines(w.cp.rows));
-  assert.equal(v.rows[1].a, '$120/session'); assert.equal(v.rows[1].b, '$95/month');
-  v.pickA[8].pick(); v = cw.v(); assert.equal(v.a.name, 'Nadia Chen'); assert.equal(v.b.name, 'Maya Okafor');
-  v.pickB[8].pick(); v = cw.v(); assert.equal(v.a.name, 'Maya Okafor'); assert.equal(v.b.name, 'Nadia Chen');
+  // A third coach picked takes the place of the first, on both.
+  v.picks[8].pick(); v = cw.v(); w.cp.picks[8].pick(); w = ca.v(); assert.equal(v.a.name, 'Leo Martins'); assert.equal(v.b.name, 'Nadia Chen'); assert.ok(v.sides[1].toNadia); assert.deepEqual(lines(v.rows), lines(w.cp.rows));
+  assert.equal(v.rows[1].a, '$105/session'); assert.equal(v.rows[1].b, '$95/month'); v.picks[1].pick(); v = cw.v(); assert.equal(v.a.name, 'Leo Martins');
   // Make it yours: the phone's photos, colours and five switches; a switch takes its fact off the page.
   const mw = load('Customize'); v = mw.v(); w = load('AppMyPage').v();
   assert.deepEqual(v.my.toggles.map((g) => g.label), w.my.toggles.map((g) => g.label)); assert.deepEqual(v.my.swatches.map((x) => [x.hex, x.name]), w.my.swatches.map((x) => [x.hex, x.name]));
@@ -112,44 +111,46 @@ const on = (v) => Object.keys(v.is).find((k) => v.is[k]);
   v.my.toggles[0].flip(); v = mw.v(); v.my.toggles[2].flip(); v = mw.v(); assert.deepEqual(v.my.stats.map((x) => x.k), ['Price', 'Rating', 'Replies in', 'Clients stay']); assert.ok(!v.my.resultsOn);
   v.my.swatches[2].pick(); v = mw.v(); assert.equal(v.acc, '#d8b25a'); v.my.set.none(); v = mw.v(); assert.ok(!v.my.cov.any); assert.equal(v.my.on.none, 'true');
   v.my.save(); v = mw.v(); assert.equal(v.my.saveLabel, '✓ Saved'); v.my.set.b(); v = mw.v(); assert.equal(v.my.saveLabel, 'Save');
-  const c = load('Coaches'); v = c.v(); assert.equal(v.rows.filter((r) => r.toMaya).length, 1); assert.equal(v.rows.filter((r) => r.plain).length, 12);
-  v.sorts[1].pick(); v = c.v(); assert.equal(v.rows[0].fit, '94%'); assert.equal(v.rows[13].fit, '44%');
+  // All coaches is the phone's list, in the phone's three orders.
+  const c = load('Coaches'); v = c.v(); const pc = load('Phone'); w = pc.v();
+  const list = (l) => l.map((x) => [x.name, x.role, x.facts, x.fit]);
+  assert.equal(v.list.length, 9); assert.deepEqual(v.sorts.map((x) => x.label), w.sorts.map((x) => x.label)); assert.equal(v.list.filter((x) => x.plain).length, 7);
+  for (const i of [0, 1, 2]) { v.sorts[i].pick(); v = c.v(); w.sorts[i].pick(); w = pc.v(); assert.deepEqual(list(v.list), list(w.list)); }
+  assert.equal(v.list[0].name, 'Nadia Chen'); v.sorts[1].pick(); v = c.v(); assert.equal(v.list[8].name, 'Priya Natarajan');
 }
 console.log('flows ok');
 
-// The pages added for the leaderboard, challenges, the watchlist and a coach's earnings.
+// Leaderboard, Challenges, Saved, What's on, a program and Coach on Shape say what the phone's screens say.
 {
-  const web = (name) => { const a = load(name); return a; };
-  // Leaderboard: the window, the metric and the watching filter each change the ranking shown.
-  let a = web('Leaderboard'), v = a.v();
-  assert.equal(v.rows.length, 12); assert.equal(v.podium.length, 3); assert.equal(v.rows[0].rank, 1); assert.equal(v.podium[0].name, v.rows[0].name);
-  assert.equal(v.valHead, 'Gained · 7 days'); assert.ok(v.rows[0].val.startsWith('+') && v.rows[0].val.endsWith(' pts'));
-  assert.deepEqual(v.mine.map((m) => m.name).sort(), ['Maya Okafor', 'Priya Natarajan', 'Rae Lindqvist']);
-  v.periods[2].pick(); v = a.v(); assert.equal(v.valHead, 'Shape Score'); assert.equal(v.rows[0].name, 'Tomás Reyes'); assert.equal(v.rows[0].val, '7,980 pts');
-  v.metrics[2].pick(); v = a.v(); assert.equal(v.valHead, 'Kept · 90 days'); assert.ok(/%$/.test(v.rows[0].val)); assert.equal(v.rows[11].val, '—');
-  assert.equal(v.rows[0].mv, '—');
-  v.roles[2].pick(); v = a.v(); assert.equal(v.rows.length, 3); assert.equal(v.count, '3 of 22');
-  v.roles[0].pick(); v = a.v(); v.views[1].pick(); v = a.v(); assert.equal(v.rows.length, 3); assert.ok(v.rows.every((r) => r.star === '★'));
-  v.rows[0].watch(); v = a.v(); assert.equal(v.rows.length, 2); v.rows[0].watch(); v = a.v(); v.rows[0].watch(); v = a.v(); assert.ok(v.none && v.noMine);
-  // Challenges: joining counts you in, the tabs narrow the list, the pager walks the featured ones.
-  a = web('Challenges'); v = a.v();
-  assert.equal(v.cards.length, 8); assert.equal(v.f.title, 'Desk-back 14'); assert.equal(v.pager, '1 of 3'); assert.equal(v.f.people, '233 joined');
-  v.f.join(); v = a.v(); assert.equal(v.f.joinLabel, '✓ You’re in'); assert.equal(v.f.people, '234 joined'); assert.equal(v.cards[0].people, '234 joined');
-  v.next(); v = a.v(); assert.equal(v.pager, '2 of 3'); assert.equal(v.f.title, 'December 10K build'); assert.equal(v.f.pct, 'Not started yet'); assert.equal(v.f.clockK, 'Starts in');
-  v.prev(); v = a.v(); v.prev(); v = a.v(); assert.equal(v.pager, '3 of 3');
-  v.tabs[4].pick(); v = a.v(); assert.equal(v.cards.length, 1); assert.equal(v.pager, '1 of 1'); assert.equal(v.gridHead, 'Mobility'); v.next(); v = a.v(); assert.equal(v.pager, '1 of 1');
-  // Watchlist: drop one, add one, turn an alert on.
-  a = web('Watchlist'); v = a.v();
-  assert.equal(v.rows.length, 3); assert.equal(v.count, '3 watched'); assert.ok(v.feed.length >= 3 && v.soon.length >= 2);
-  const before = v.rows.map((r) => r.name); v.rows[0].drop(); v = a.v(); assert.equal(v.rows.length, 2); assert.ok(v.add.some((c) => c.label === before[0]));
-  v.add[0].pick(); v = a.v(); assert.equal(v.rows.length, 3);
-  const r0 = v.rows.find((r) => r.alertLabel === 'Alert me'); r0.alert(); v = a.v(); assert.equal(v.rows.find((r) => r.name === r0.name).alertLabel, '✓ Alert on');
-  // Earnings: 10 brought at $150 and 2 a month from Shape, a year out.
-  a = web('Earn'); v = a.v();
-  assert.equal(v.big, '$' + (150 * 10 + 150 * 24 * 0.85).toLocaleString('en-US')); assert.equal(v.bars.length, 12); assert.ok(v.feeLine.includes('34 clients') && v.feeLine.includes('nothing on the 10'));
-  v.brings[0].pick(); v = a.v(); assert.ok(!v.feeLine.includes('you brought')); assert.equal(v.big, '$' + (150 * 24 * 0.85).toLocaleString('en-US'));
-  v.horizons[2].pick(); v = a.v(); assert.equal(v.bars.length, 12); assert.equal(v.lastLabel, 'Month 24'); assert.equal(v.bars[11].f, '15%');
-  // App: the leaderboard opens any coach it ranks, and a joined challenge shows under Watching.
+  let a = load('Leaderboard'), v = a.v(), p = load('AppLeaderboard'), w = p.v();
+  const rank = (l) => l.map((r) => [r.rank, r.name, r.sub, r.val, r.star]);
+  for (const i of [0, 1, 2]) { v.periods[i].pick(); v = a.v(); w.lb.periods[i].pick(); w = p.v(); assert.equal(v.rows.length, 12); assert.deepEqual(rank(v.rows), rank(w.lb.rows)); assert.equal(v.head, w.lb.head); assert.equal(v.count, w.lb.count); }
+  assert.equal(v.rows[0].name, 'Tomás Reyes'); assert.equal(v.rows[0].val, '7,980 pts');
+  v.flipOnly(); v = a.v(); assert.equal(v.rows.length, 3); assert.ok(v.rows.every((r) => r.star === '★'));
+  for (const left of [2, 1, 0]) { v.rows[0].save(); v = a.v(); assert.equal(v.rows.length, left); } assert.ok(v.none);
+  a = load('Challenges'); v = a.v(); w = load('AppChallenges').v();
+  const ch = (k) => [k.title, k.coach, k.people, k.clock];
+  assert.deepEqual(ch(v.f), ch(w.chl.f)); assert.deepEqual(v.rows.map(ch), w.chl.rows.map(ch)); assert.equal(v.f.progress, '2,870 of 3,000 sessions, together');
+  v.f.join(); v = a.v(); assert.equal(v.f.joinLabel, '✓ You’re in'); assert.equal(v.f.people, '234 joined'); v.rows[1].join(); v = a.v(); assert.equal(v.rows[1].joinShort, '✓ In');
+  a = load('Saved'); v = a.v(); p = load('Phone'); p.v().nav.watch(); w = p.v();
+  assert.deepEqual(v.coaches.map((c) => [c.name, c.sub]), w.wt.coaches.map((c) => [c.name, c.sub])); assert.deepEqual(v.notes.map((n) => [n.title, n.sub]), w.wt.notes.map((n) => [n.title, n.sub]));
+  v.coaches[0].save(); v = a.v(); assert.equal(v.coaches.length, 2); v.notes[0].off(); v = a.v(); assert.equal(v.notes.length, 1); v.notes[0].off(); v = a.v(); assert.ok(v.noNotes);
+  v.coaches[0].save(); v = a.v(); v.coaches[0].save(); v = a.v(); assert.ok(v.noCoaches);
+  a = load('Calendar'); v = a.v(); p = load('AppCalendar'); w = p.v();
+  const ev = (e) => [e.time, e.kind, e.title, e.coach, e.note, e.remLabel];
+  assert.deepEqual(v.events.map(ev), w.cal.events.map(ev)); v.two[1].pick(); v = a.v(); w.cal.two[1].pick(); w = p.v(); assert.equal(v.events.length, 4); assert.deepEqual(v.events.map(ev), w.cal.events.map(ev));
+  v.events[1].remind(); v = a.v(); assert.equal(v.events[1].remLabel, '✓ Set');
+  a = load('Program'); v = a.v(); p = load('AppProfile'); w = p.v(); w.pf.results[0].toProg(); w = p.v();
+  assert.equal(v.name, w.pg.name); assert.equal(v.meta, w.pg.meta); assert.equal(v.buyLabel, w.pg.buyLabel); assert.deepEqual(v.facts, w.pg.facts);
+  assert.deepEqual(v.moves.map((m) => [m.hasHead, m.head, m.name, m.sets]), w.pg.moves.map((m) => [m.hasHead, m.head, m.name, m.sets])); assert.deepEqual(v.results.map((r) => [r.a, r.c]), w.pg.results.map((r) => [r.a, r.c]));
+  v.buy(); v = a.v(); assert.equal(v.buyLabel, '✓ It is in your Train tab');
+  a = load('Earn'); v = a.v(); p = load('AppCoachDoor'); w = p.v();
+  for (const i of [0, 1, 2]) { v.prices[i].pick(); v = a.v(); w.cd.prices[i].pick(); w = p.v(); assert.equal(v.big, w.cd.big); assert.deepEqual(v.lines.map((x) => [x.k, x.v]), w.cd.lines.map((x) => [x.k, x.v])); }
+  v.prices[1].pick(); v = a.v(); assert.equal(v.big, '$4,560');
+}
+{
+  let a, v;
+  // App: the leaderboard opens any coach it ranks, and a joined challenge shows in Saved.
   a = load('AppLeaderboard'); v = a.v();
   assert.equal(on(v), 'leaderboard'); assert.equal(v.lb.rows.length, 12); assert.equal(v.lb.podium.length, 3); assert.equal(v.lb.head, 'Points gained, last 7 days');
   const jonas = v.lb.rows.find((r) => r.name === 'Jonas Weber'); jonas.open(); v = a.v(); assert.equal(on(v), 'coach'); assert.equal(v.pf.name, 'Jonas Weber'); assert.ok(v.pf.why && !String(v.pf.why).includes('undefined'));
@@ -213,7 +214,6 @@ console.log('flows ok');
   assert.equal(v.items.length, 4); assert.deepEqual(v.items.map((x) => [x.who, x.when, x.title, x.pr]), ph.fd.items.map((x) => [x.who, x.when, x.title, x.pr]));
   assert.deepEqual(v.items.map((x) => [x.k1, x.v1, x.k2, x.v2, x.k3, x.v3]), ph.fd.items.map((x) => [].concat.apply([], x.stats.map((s) => [s.k, s.v]))));
   assert.equal(v.items[0].boosts, '14 boosts'); v.items[0].boost(); v = a.v(); assert.equal(v.items[0].boosts, '15 boosts'); assert.equal(v.items[0].on, 'true');
-  v.lenses[1].pick(); v = a.v(); assert.equal(v.items.length, 1); assert.equal(v.items[0].who, 'Jo Rivera');
   assert.equal(v.days.map((d) => d.dow).join(''), 'MTWTFSS'); assert.equal(v.days.filter((d) => d.bg !== 'transparent').length, 2);
   const k = load('MyWorkouts').v();
   assert.deepEqual(k.moves, ph.mt.moves); assert.deepEqual(k.lifts, ph.mt.lifts); assert.deepEqual(k.deck, ph.mt.deck); assert.deepEqual(k.lifts.map((l) => l.c), ['110 kg', '135 kg', '66 kg', '41 kg']);

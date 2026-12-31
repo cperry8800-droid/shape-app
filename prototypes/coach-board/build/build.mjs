@@ -1,7 +1,5 @@
 // Writes every artboard of the click-through into ../project.
 import { writeFileSync, mkdirSync } from 'node:fs';
-import * as patch from './patch.mjs';
-import * as web from './web.mjs';
 import * as web2 from './web2.mjs';
 import * as web3 from './web3.mjs';
 import * as web4 from './web4.mjs';
@@ -14,17 +12,17 @@ const out = (name, text) => { writeFileSync(new URL('../project/' + name + '.dc.
 
 out('Main', web5.main);
 out('Light', web5.light);
-out('Coaches', patch.coaches());
+out('Coaches', web2.coaches);
 out('Profile', web6.profile);
 out('ProfileNew', web6.profileNew);
 out('Dashboard', web5.dashboard);
 out('Customize', web6.customize);
 out('Compare', web6.compare);
-out('Calendar', web.calendar);
-out('Program', web.program);
+out('Calendar', web2.calendar);
+out('Program', web2.program);
 out('Leaderboard', web2.leaderboard);
 out('Challenges', web2.challenges);
-out('Watchlist', web2.watchlist);
+out('Saved', web2.savedPage);
 out('Earn', web2.earn);
 out('Flow', web3.flow);
 out('Join', web3.join);
@@ -36,10 +34,10 @@ out('MyToday', web4.myToday);
 out('MyWorkouts', web4.myWorkouts);
 out('MyNutrition', web4.myNutrition);
 out('Me', web4.me);
-out('Phone', app('board', 'Shape app, the Coach Board'));
+out('Phone', app('board', 'Shape app, Coaches'));
 out('AppProfile', app('coach', 'Shape app, a coach’s page'));
 out('AppCompare', app('compare', 'Shape app, compare two coaches'));
-out('AppCalendar', app('calendar', 'Shape app, the coach calendar'));
+out('AppCalendar', app('calendar', 'Shape app, what’s on'));
 out('AppLeaderboard', app('leaderboard', 'Shape app, the coach leaderboard'));
 out('AppChallenges', app('challenges', 'Shape app, challenges'));
 out('AppDash', app('dash', 'Shape app, the coach’s Today'));

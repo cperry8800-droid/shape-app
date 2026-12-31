@@ -123,7 +123,7 @@ ${OFFER('{{f.offer}}')}
 </section>
 <div style="padding: 20px 16px 8px; font-weight: 600; font-size: 16px">More coaches for you</div>
 ${FOR('short', 'c', 4, COACH_ROW)}
-${MORE('All 9 coaches', 'Sort by fit, price or open spots', 'nav.coaches')}
+${MORE('All 9 coaches', 'Sort by fit or open spots', 'nav.coaches')}
 ${EXAMPLE}
 </div>
 ${memberTabs}`;
@@ -138,7 +138,7 @@ ${IF('landing.on', `<div class="p" style="display: flex; align-items: flex-start
 <button class="bk" onClick="{{landing.dismiss}}" aria-label="Close" style="margin-top: -10px">×</button>
 </div>`)}
 <div class="hs" style="padding-top: 12px; padding-bottom: 10px">
-${CHIPS('sorts', 4)}
+${CHIPS('sorts', 3)}
 </div>
 <p style="margin: 0; padding: 0 16px 12px; font-size: 12.5px; line-height: 1.5; color: var(--ink3)">{{fitNote}}</p>
 ${FOR('list', 'c', 9, COACH_ROW)}
@@ -271,7 +271,7 @@ ${IF('bk.done', `<div style="padding-top: 28px; text-align: center">
 <h2 class="h2" style="margin-top: 6px; font-size: 22px; line-height: 1.25">{{bk.doneTitle}}</h2>
 <p style="margin: 10px auto 0; max-width: 32ch; line-height: 1.55; color: var(--ink2)">{{bk.doneText}}</p>
 <button class="cta" onClick="{{back}}" style="margin-top: 24px">Done</button>
-<button class="c" onClick="{{nav.watch}}" style="width: 100%; margin-top: 8px">See it under Watching</button>
+<button class="c" onClick="{{nav.watch}}" style="width: 100%; margin-top: 8px">See it in Saved</button>
 <button class="c" onClick="{{bk.cancel}}" style="width: 100%; margin-top: 8px; color: var(--ink2)">{{bk.cancelLabel}}</button>
 </div>`)}
 </div>`;
@@ -374,7 +374,6 @@ ${areaNav('watch')}
 ${FOR('wt.coaches', 'w', 3, `<div style="display: flex; align-items: center; border-top: 1px solid var(--rule)">
 <button onClick="{{w.open}}" style="flex: 1; min-width: 0; min-height: 60px; display: flex; align-items: center; gap: 10px; padding: 0 0 0 16px; background: none; border: 0; text-align: left">
 <span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">{{w.name}}</span><span style="display: block; font-size: 12px; color: var(--ink3)">{{w.sub}}</span></span>
-<span class="n" style="flex: none; font-size: 13px; color: {{w.tone}}">{{w.move}}</span>
 </button>
 <button class="bk" onClick="{{w.drop}}" aria-label="{{w.dropAria}}" style="width: 52px; color: var(--teal)">★</button>
 </div>`)}
@@ -480,7 +479,7 @@ ${FOR('lb.rows', 'r', 9, `<div style="display: flex; align-items: center; border
 <span class="n" style="flex: none; width: 22px; font-weight: 600; color: {{r.rankTone}}">{{r.rank}}</span>
 <span aria-hidden="true" style="${AVATAR(34, 12)}">{{r.ini}}</span>
 <span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; ${CLIP}">{{r.name}}</span><span style="display: block; font-size: 12px; color: var(--ink3); ${CLIP}">{{r.sub}}</span></span>
-<span style="flex: none; text-align: right"><span class="n" style="display: block; font-size: 13px; font-weight: 600; color: var(--teal)">{{r.val}}</span><span class="n" style="display: block; font-size: 11.5px; color: {{r.mvTone}}">{{r.mv}}</span></span>
+<span style="flex: none; text-align: right"><span class="n" style="display: block; font-size: 13px; font-weight: 600; color: var(--teal)">{{r.val}}</span></span>
 </button>
 <button class="bk" onClick="{{r.watch}}" aria-label="{{r.watchAria}}" style="width: 48px; color: {{r.watchTone}}">{{r.star}}</button>
 </div>`)}
@@ -605,11 +604,10 @@ const LOGIC = `${LIB}
     const sort = st.sort || 'fit';
     const by = {
       fit: (a, b) => b.fit - a.fit,
-      trending: (a, b) => b.wk - a.wk || b.clients - a.clients,
-      filling: (a, b) => left(a) - left(b),
-      listed: (a, b) => (b.fresh ? 1 : 0) - (a.fresh ? 1 : 0) || b.wk - a.wk,
+      open: (a, b) => left(b) - left(a) || b.fit - a.fit,
+      listed: (a, b) => (b.fresh ? 1 : 0) - (a.fresh ? 1 : 0) || b.fit - a.fit,
     };
-    const sorts = [['fit', 'Best fit'], ['trending', 'Trending'], ['filling', 'Filling fast'], ['listed', 'Just listed']].map(([id, label]) => chip(label, id === sort, () => set({ sort: id })));
+    const sorts = [['fit', 'Best fit'], ['open', 'Most open spots'], ['listed', 'Just listed']].map(([id, label]) => chip(label, id === sort, () => set({ sort: id })));
     const list = COACHES.slice().sort(by[sort]).map((c) => {
       const cv = series(c, 'clients');
       const cr = span(cv);
@@ -761,7 +759,7 @@ const LOGIC = `${LIB}
         crow('Fit for you', cur.fit + '%', cb.fit + '%', cur.fit, cb.fit, true),
         crow('Price', '$' + priceOf(cur) + '/' + cur.per, '$' + priceOf(cb) + '/' + cb.per, samePer ? priceOf(cur) : null, samePer ? priceOf(cb) : null, false),
         crow('Clients', cur.clients + ' of ' + cur.cap, cb.clients + ' of ' + cb.cap),
-        crow('New this week', cur.wk ? '▲ ' + cur.wk : '—', cb.wk ? '▲ ' + cb.wk : '—', cur.wk, cb.wk, true),
+        crow('New this week', String(cur.wk), String(cb.wk), cur.wk, cb.wk, true),
         crow('Spots left', left(cur) <= 0 ? 'Full' : String(left(cur)), left(cb) <= 0 ? 'Full' : String(left(cb)), left(cur), left(cb), true),
         crow('Rating', cur.rating == null ? 'New' : cur.rating + '/10', cb.rating == null ? 'New' : cb.rating + '/10', cur.rating, cb.rating, true),
         crow('Replies in', cur.reply, cb.reply, cur.replyH, cb.replyH, false),

@@ -22,7 +22,7 @@ export const SET = `
 
 // ───────────────────────── Coaches ─────────────────────────
 // The best fit, then four more by fit. Picking one puts that coach in the card.
-const BOARD_H = 1050;
+const BOARD_H = 1065;
 const board = (light) => page({
   title: light ? 'Coaches, light' : 'Coaches',
   css: CSS,
@@ -58,7 +58,7 @@ ${FACE('{{c.ini}}', 44)}
 <span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">{{c.name}}</span><span class="t2 ell">{{c.role}}</span><span style="display: block; margin-top: 2px; font-size: 12.5px; color: {{c.factsTone}}">{{c.facts}}</span></span>
 <span style="flex: none; text-align: right"><span style="display: block; font-size: 18px; font-weight: 600; color: {{c.fitTone}}">{{c.fit}}</span><span class="t2">fit</span></span>
 </button>`)}
-<a class="rw" href="Coaches.dc.html">${TWO('All 9 coaches', 'Sort by fit, price or open spots')}${GO}</a>`)}
+<a class="rw" href="Coaches.dc.html">${TWO('All 9 coaches', 'Sort by fit or open spots')}${GO}</a>`)}
 </main>
 
 ${FOOT}
@@ -139,7 +139,7 @@ const CLIENTS = `
     const BK = { need: ['Reach out today', A], watch: ['This week', I2], fresh: ['New clients', T], ok: ['On track', G] };
 `;
 
-export const dashboard = coachPage('Coach: Today', 950, 'today', `${TITLE('Today', 'Friday, December 4 · Maya Okafor')}
+export const dashboard = coachPage('Coach: Today', 965, 'today', `${TITLE('Today', 'Friday, December 4 · Maya Okafor')}
 
 <div style="${COLS}">
 <div style="${COL}">
@@ -170,7 +170,7 @@ ${LIST('Your clients trained', '', FOR('feed', 'x', 3, `<div class="rw">${FACE('
 
 // ───────────────────────── Coach: Clients ────────────────────────
 // A list with one line of why, grouped by how soon they need her. Picking one shows that client.
-export const clients = coachPage('Coach: Clients', 1750, 'clients', `${TITLE('Clients', '38 of 42 spots')}
+export const clients = coachPage('Coach: Clients', 1765, 'clients', `${TITLE('Clients', '38 of 42 spots')}
 
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <div role="group" aria-label="Which clients" style="display: flex; flex-wrap: wrap; gap: 6px">
@@ -226,13 +226,13 @@ ${KV('cx.lines', 4)}
 
 // ───────────────────────── Coach: Business ───────────────────────
 // What she keeps this month, how it adds up, and when it lands. The planner stays as it is today.
-export const business = coachPage('Coach: Business', 740, 'business', `${TITLE('Business', 'What you keep, and when it lands.')}
+export const business = coachPage('Coach: Business', 750, 'business', `${TITLE('Business', 'What you keep, and when it lands.')}
 
 <div style="${COLS}">
 <div style="${COL}">
 <section class="p" style="padding: 20px">
 <div style="font-size: 13px; color: var(--ink2)">You keep this month</div>
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-top: 6px"><span style="font-size: 44px; font-weight: 600; line-height: 1">$5,460</span><span style="color: var(--teal)">▲ $380 on last month</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-top: 6px"><span style="font-size: 44px; font-weight: 600; line-height: 1">$5,460</span><span style="color: var(--teal)">$380 more than last month</span></div>
 </section>
 ${LIST('How it adds up', '', `${KV('lines', 3)}
 <div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 20px; border-top: 1px solid var(--rule); font-weight: 600"><span>You keep</span><span>$5,460</span></div>`)}
